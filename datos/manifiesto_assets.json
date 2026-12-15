@@ -1,0 +1,3148 @@
+{
+ "apk_sha256": "4800eac5d52807a7c0d0b4f3e41489a1ce68de7baa0d50b8aa79c4207ebf6bf4",
+ "rebuild_commit": "ea762ba46f684356e9870844dc7ba25a06571a0e",
+ "archivos": [
+  {
+   "dest": "ammo/arrow.webp",
+   "src": "diffuse.high.en-6accmq3cibzapohpcaolgxfm2xyo2uka.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ammo/bolt.webp",
+   "src": "diffuse.high.en-y32r5f7eg6a7wqh2r3zhzvq7h74a7stu.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ammo/flaming_arrow.webp",
+   "src": "diffuse.high.en-fagetvyw5tehzsw46efieddoinwlfawx.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ammo/flaming_rock.webp",
+   "src": "diffuse.high.en-l63cpgtxmxaeawr3huj4rrsvd34wed3k.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ammo/heal_shot.webp",
+   "src": "diffuse.high.en-nadvzmbwws6b2myixb7nezucm7q4x4dn.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ammo/rock.webp",
+   "src": "diffuse.high.en-qlrzskwkmnad4xr2cgnheisgcwip7dhv.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "audio/arrow_volley.ogg",
+   "src": "arrow_volley-oyesotvj4nu2mwkl6o6ue2hwwqcg7ufh.ogg",
+   "op": "copiar",
+   "sha256": "a27e38be22595b488a95a3cadb1a714122c73a9593fdc4c7d74d44903af91401"
+  },
+  {
+   "dest": "audio/coin_pickup.ogg",
+   "src": "pickup_gold-yosko2aajbxftmnjeenmomh4qjqalkou.ogg",
+   "op": "copiar",
+   "sha256": "90152279919662351e415c88d00fd019c6cecec4db504494c3cfce842e9f0a4a"
+  },
+  {
+   "dest": "audio/fx_catapult_volley.ogg",
+   "src": "catapult_volley-zqxz2cnati7r44wuo22nibhtgzszysbc.ogg",
+   "op": "copiar",
+   "sha256": "0ecc9e5771a86f1ba757ee7792a78115e7c41e9f7f94f0cb5ac76a9655ea180d"
+  },
+  {
+   "dest": "audio/fx_chainsaw_cut_very_short_01.ogg",
+   "src": "chainsaw_cut_very_short_01-ikxh75rrt3hyypipd6onxaz5w2gy4ild.ogg",
+   "op": "copiar",
+   "sha256": "bb07bd57ba9b30b2ff59e883675de43dbd4312bab6a90a09a7bd9ea5d3b76a0b"
+  },
+  {
+   "dest": "audio/fx_chainsaw_cut_very_short_02.ogg",
+   "src": "chainsaw_cut_very_short_02-6csmaibpclft3myovgayr4eryxkmv5lv.ogg",
+   "op": "copiar",
+   "sha256": "bd7d4126001acf0c49cf722c6529ca5a79820ce43cf1d88c1efd45e9625e3ae8"
+  },
+  {
+   "dest": "audio/fx_chainsaw_cut_very_short_03.ogg",
+   "src": "chainsaw_cut_very_short_03-uwy2e6hkjsdufqyuh6dik6ujvh7yc7wp.ogg",
+   "op": "copiar",
+   "sha256": "6347a2dcae857358ff3fe90b1fee60a1dd327a09ccd27ac461914ed9ebf9b3e6"
+  },
+  {
+   "dest": "audio/fx_chainsaw_cut_very_short_04.ogg",
+   "src": "chainsaw_cut_very_short_04-7khf4becbmbjxgsh6dzgjiv7564o2hjk.ogg",
+   "op": "copiar",
+   "sha256": "042cc0a6c9845bccaa4a304276660f6da582d83cbb6f74bd8f66c8672fc1fad7"
+  },
+  {
+   "dest": "audio/fx_chainsaw_cut_very_short_05.ogg",
+   "src": "chainsaw_cut_very_short_05-hpnrntqpatqhlqzokdfwcxvew73d3qcg.ogg",
+   "op": "copiar",
+   "sha256": "3738f68b5258ef63248f3dbca60afaf365631e61ecd993f3cb2a9da260ebce0c"
+  },
+  {
+   "dest": "audio/fx_chainsaw_cut_very_short_06.ogg",
+   "src": "chainsaw_cut_very_short_06-qq5pigauyrkcs7puku2hikyo26hjr262.ogg",
+   "op": "copiar",
+   "sha256": "6d72dcf77ce60737a24ecf3c2b6fd38e2902117fa30c592828848857ee66fd16"
+  },
+  {
+   "dest": "audio/fx_chainsaw_cut_very_short_07.ogg",
+   "src": "chainsaw_cut_very_short_07-uzxho26h6teiv3bfae5fagqrp3rgcxoc.ogg",
+   "op": "copiar",
+   "sha256": "c25edb4acd0a74b6f43964f0b814f847c0169b768a79e9ce8da59337d6cd676d"
+  },
+  {
+   "dest": "audio/fx_chainsaw_cut_very_short_08.ogg",
+   "src": "chainsaw_cut_very_short_08-wzt5zg23kxhtsi3qn4draufxdrxxokmu.ogg",
+   "op": "copiar",
+   "sha256": "5e746b76bf5e8a1cd1e4a4685d0d2669625d68ee70f5b6f1f64ffec150a10ed9"
+  },
+  {
+   "dest": "audio/fx_deathcoaster_special_attack_loop.ogg",
+   "src": "deathcoaster_special_attack_loop-3k2kzkckn2siw43zvhxyoh3dvbr27zry.ogg",
+   "op": "copiar",
+   "sha256": "56bd6114c85a0785db747b45f86d13ce3b58d5ead146341e470eff962bc677dc"
+  },
+  {
+   "dest": "audio/fx_explosive_boulder_01.ogg",
+   "src": "explosive_boulder_01-viq7schahx32g4unpebwvspufpexuruk.ogg",
+   "op": "copiar",
+   "sha256": "ed27ea550acadfee9625a92822ebf3f0e0d26286ae599a3bd8e3ccea0d30ff40"
+  },
+  {
+   "dest": "audio/fx_explosive_boulder_02.ogg",
+   "src": "explosive_boulder_02-bgjwdxxthtr2vshvhlcjwpovwdyg4mzr.ogg",
+   "op": "copiar",
+   "sha256": "6209a4882b62e99270229bbc773743a38b53fae5569a7a6de269c518d407c553"
+  },
+  {
+   "dest": "audio/fx_explosive_boulder_03.ogg",
+   "src": "explosive_boulder_03-xuyyquqpxzh3hoasul7afppg2a5i3ven.ogg",
+   "op": "copiar",
+   "sha256": "a96f0981a27f3e740228660e8f5c92aa6812e23fdcdf9657bcb4bfbeaecdf2fc"
+  },
+  {
+   "dest": "audio/fx_gallop_1.ogg",
+   "src": "gallop-1-v5df6bglk46aq6hd6ejfhsfxr7tinr5i.ogg",
+   "op": "copiar",
+   "sha256": "d82e9456671f807a9557c57c72a91c075111d7ef2687735ad48598051236e16b"
+  },
+  {
+   "dest": "audio/fx_generic_hit_1.ogg",
+   "src": "Generic_Hit_1-5qn57illjjm7jefdhzveld5moimyijcd.ogg",
+   "op": "copiar",
+   "sha256": "21bca3317246c2638fe9a8a607986e7a3c532d1aa4ff964ab867b4686598c91c"
+  },
+  {
+   "dest": "audio/fx_generic_hit_2.ogg",
+   "src": "Generic_Hit_2-3vpfavajh2hhmaunj5zyaobscay25ako.ogg",
+   "op": "copiar",
+   "sha256": "15a385d9a17a904320b1cebc175c7d2583b0e2cb63e491e7654fd827c3c8ba25"
+  },
+  {
+   "dest": "audio/fx_generic_hit_3.ogg",
+   "src": "Generic_Hit_3-wsqbkjjqgq6uxjqf7fimcg5xutmddayf.ogg",
+   "op": "copiar",
+   "sha256": "3d6acc73ce30087b792a0e0034781f6f4f8fd9f2bb83d69eab2c6b5778f2cbca"
+  },
+  {
+   "dest": "audio/fx_generic_hit_4.ogg",
+   "src": "Generic_Hit_4-i6slfjn2a2lpmoh6e3rsallze7tnck36.ogg",
+   "op": "copiar",
+   "sha256": "f52123254487ad1baeb59ae077d7614e3735cd9031c4d97ee463451e7b7f3a56"
+  },
+  {
+   "dest": "audio/fx_hit_cannonball_1.ogg",
+   "src": "hit_cannonball_1-jyrbhqdb7uzp4tcqedoqzzeln3n5vw3d.ogg",
+   "op": "copiar",
+   "sha256": "c4d47905a022fc4bf9baa3f80e288de5fa9395488d2430382699293133ebb4c5"
+  },
+  {
+   "dest": "audio/fx_hit_cannonball_2.ogg",
+   "src": "hit_cannonball_2-6tw5znyfkausne65hl6x4dzavlhy4lqz.ogg",
+   "op": "copiar",
+   "sha256": "b487f206045d749002fe245ea28bd00e51236eeb20f658029a22b04da0958886"
+  },
+  {
+   "dest": "audio/fx_hit_cannonball_3.ogg",
+   "src": "hit_cannonball_3-5lunyhbhgj3r2sk25botjqimswbo4hoq.ogg",
+   "op": "copiar",
+   "sha256": "7c5e215d4bc935f2b57975cc56ede576592281e7f2d2270de1587d016a6999d9"
+  },
+  {
+   "dest": "audio/fx_hit_dart_1.ogg",
+   "src": "hit_dart_1-32gzuu5ajcif4lv3ry4ks7wjlwrqpg3x.ogg",
+   "op": "copiar",
+   "sha256": "e6585f0d1bc0d9eaabfc4892b854579de189f876737656a7f0d50a86ecc2dd9f"
+  },
+  {
+   "dest": "audio/fx_hit_dart_2.ogg",
+   "src": "hit_dart_2-c4ldhfu5tpn6dsdis6hgyf3v2i4grflw.ogg",
+   "op": "copiar",
+   "sha256": "2150111624de6dbfb1e436cd860d8c9a2d58aca5d47bad6a643653cb1e398226"
+  },
+  {
+   "dest": "audio/fx_hit_dart_3.ogg",
+   "src": "hit_dart_3-uacvwf34q5wyhriodewndkhdecgbd7si.ogg",
+   "op": "copiar",
+   "sha256": "b6a6ae31b72cd44405f7a78f0f5f5a137b2c002820775763bd2fbb222c1383ef"
+  },
+  {
+   "dest": "audio/fx_magic_heal_1.ogg",
+   "src": "Magic_Heal_1-ne3lnnjmsowp7vrugugt4wdgbzoctcni.ogg",
+   "op": "copiar",
+   "sha256": "b1531115f02e4fd40da0e65bab4d911bc0e5165dbec7031ea28dd540e558a7ee"
+  },
+  {
+   "dest": "audio/fx_pit_splash_03.ogg",
+   "src": "pit_splash_03-l27ytlmojn3dtixdd5kbqq6gsb5uz2kk.ogg",
+   "op": "copiar",
+   "sha256": "dbe4ca5c89ad71f396a03e2016ec3728b41d444108dbaa2aab95b09727de113c"
+  },
+  {
+   "dest": "audio/fx_rock_crash_01.ogg",
+   "src": "rock_crash_01-doa7wl25hkkqhv6vribc7sbturmgp433.ogg",
+   "op": "copiar",
+   "sha256": "e93d740421d5b800e15d23c50a92a921da00c522f49fac86087525690d18e716"
+  },
+  {
+   "dest": "audio/fx_rock_crash_02.ogg",
+   "src": "rock_crash_02-unyttfvydw5cwkmbzzlcxaas3tyzpw3m.ogg",
+   "op": "copiar",
+   "sha256": "47cdcda859bbc35c9446b270f2a7759cdf941b9e67f8cba1fd089f0a2ba2a195"
+  },
+  {
+   "dest": "audio/fx_shoot_arrow1.ogg",
+   "src": "shoot_arrow1-6y7en5bifafgy633owrrz3negfgad7oq.ogg",
+   "op": "copiar",
+   "sha256": "4a0d836f6423566cd4f770c3c7c33964c19a8599858f3919c74c3928a7d23f6b"
+  },
+  {
+   "dest": "audio/fx_shoot_arrow2.ogg",
+   "src": "shoot_arrow2-mytjgai7736osutxnjdiull5p3zinceo.ogg",
+   "op": "copiar",
+   "sha256": "554280f774d674d114723c7022aa27c2072773b7b24e61600acfb455d7eca1ca"
+  },
+  {
+   "dest": "audio/fx_shoot_arrow3.ogg",
+   "src": "shoot_arrow3-yt2es5jwzkzcufu6sta5tkl5f4mvmz7y.ogg",
+   "op": "copiar",
+   "sha256": "2447cfe215c3c62590ed715d521ab958ea1401e505890cb51a714e757fd68665"
+  },
+  {
+   "dest": "audio/fx_shoot_crossbow_1.ogg",
+   "src": "shoot_crossbow_1-bzs7d546mg5chnf5ibmztpf3qjtwky2e.ogg",
+   "op": "copiar",
+   "sha256": "a328418a5c9746c736c475697a3902cb9117e59098ae6e3bc4fbfe61724f5cee"
+  },
+  {
+   "dest": "audio/fx_shotgun_blast_01.ogg",
+   "src": "shotgun_blast_01-rcmqw2227nkmdatbyibtkp65fh5oy5ek.ogg",
+   "op": "copiar",
+   "sha256": "b11aaf5d0c88d40147c2547503701ce41dbf10e668c7a20bdc06867397b3dd2d"
+  },
+  {
+   "dest": "audio/fx_shotgun_normal_blast_01.ogg",
+   "src": "shotgun_normal_blast_01-hb7gjkefln4rhjecfuhnxctp5xfdqwh5.ogg",
+   "op": "copiar",
+   "sha256": "d602d604b4bcc8590fd4f87e73818ec4a4ca73f43f9cd0b8105443fe890cd63d"
+  },
+  {
+   "dest": "audio/fx_the_wrong_book_special_attack.ogg",
+   "src": "the_wrong_book_special_attack-luxnx43qovhnvv7fol6jgx276rrkz5tx.ogg",
+   "op": "copiar",
+   "sha256": "c712ef2bd73fa0114712af83e13e29cfe8ddf76850df1039647c1e3c4beb1243"
+  },
+  {
+   "dest": "audio/fx_vortex_03.ogg",
+   "src": "vortex_03-mcqrvrmfewbhxy77kbfcbf42uqgn5ti2.ogg",
+   "op": "copiar",
+   "sha256": "c1ff814428748ab49c4de176ddffc3fedbdc435a8d7780a070ef9fec83fc4f81"
+  },
+  {
+   "dest": "audio/fx_whinny_3.ogg",
+   "src": "whinny-3-zqttfmwukfivgm7vw5dqtxqhifqjksxb.ogg",
+   "op": "copiar",
+   "sha256": "345e146e661680e03414c43c67b92a91cea1224bb089fc13a907dafe8a1a3c7a"
+  },
+  {
+   "dest": "audio/fx_whinny_5.ogg",
+   "src": "whinny-5-46awctndlb2dx4ekqutkolyj663bhygy.ogg",
+   "op": "copiar",
+   "sha256": "6bd7db7f8e82be0336994b87f3da1b3afddab639bff143350b323b0544e844cc"
+  },
+  {
+   "dest": "audio/iron_pickup.ogg",
+   "src": "pickup_iron_03-pucj4xu6rhvwaxalh7mbr7hxec2bhi2t.ogg",
+   "op": "copiar",
+   "sha256": "28cd562a4947e172f5e614091788adc29b163a9fb4b2cc8eeb57b0cfb02e0ee8"
+  },
+  {
+   "dest": "audio/music_in_game_1.ogg",
+   "src": "in_game_1-lna3ompgaxnmbku63vcrilf6truv27yf.ogg",
+   "op": "copiar",
+   "sha256": "35a80f16471d2581c3283d4a7e3bfda1e3d0214712790d68488d25567edc8969"
+  },
+  {
+   "dest": "audio/music_in_game_2.ogg",
+   "src": "in_game_2-vtezdltts6bwjr6fvtdmgb7dhk4aighe.ogg",
+   "op": "copiar",
+   "sha256": "95b688b9317f485d10dd0971bf42433452bb20d8b48bac6b118de4fb8d27deae"
+  },
+  {
+   "dest": "audio/music_loop.ogg",
+   "src": "loop-roxdqu6mmewwz2v65xit3h2nikvbqu3d.ogg",
+   "op": "copiar",
+   "sha256": "53d4a4bc614d51840793b596dd2159eff08290e50134fbff68d3f18566c6b9c3"
+  },
+  {
+   "dest": "audio/music_prologue.ogg",
+   "src": "prologue-4nthdfpx6tlslrpcd5clfyvr3f4wj3ew.ogg",
+   "op": "copiar",
+   "sha256": "dd22428916d121d05a86749110e5af238d72da81c9f6b59b0cda07d773adc4fe"
+  },
+  {
+   "dest": "audio/objects_effects_arthur_catapults_off.ogg",
+   "src": "arthur_catapults_off-dv3g6fom45azlev2rnjlmyfd6rdmhvgb.ogg",
+   "op": "copiar",
+   "sha256": "f5feda321c61c7e45a08028d7f078050f85d2861cb0f26ae0b56b322d6bc7ee0"
+  },
+  {
+   "dest": "audio/objects_effects_arthur_to_the_pit_with_him.ogg",
+   "src": "arthur_to_the_pit_with_him-5wctm3nlmhmjfufxrwxusutfq5a4hipm.ogg",
+   "op": "copiar",
+   "sha256": "1aa76fc023a32779c1c83c9c1d5fdfef909788ef9eede9a1513c43ad0e5fa401"
+  },
+  {
+   "dest": "audio/objects_effects_peasant_into_the_pit_with_those_bloodthirsy_sons_of_boars.ogg",
+   "src": "peasant_into_the_pit_with_those_bloodthirsy_sons_of_boars-iyi65ld4pfxgcq2cpfbwjo3cfpil52u2.ogg",
+   "op": "copiar",
+   "sha256": "5365d151beff7be13dc906e1959d73bd0b8ed2017c12c64cf1dcab2480b3b25b"
+  },
+  {
+   "dest": "audio/objects_effects_soldier_a_scout_approaches.ogg",
+   "src": "soldier_a_scout_approaches-lp7mo3rbzeezqk5lfpg3m56yuifgss6v.ogg",
+   "op": "copiar",
+   "sha256": "426d542bc0448722ad967b331892db83afc0c134feb506f97724e8bc0bea2174"
+  },
+  {
+   "dest": "audio/objects_level_big_wave_deadite_death_to_the_mortals.ogg",
+   "src": "deadite_death_to_the_mortals-4p4egdlzexxglbyi5cpnddz5tw6ogtgn.ogg",
+   "op": "copiar",
+   "sha256": "102e68fda4dcb875d34a97cad77886732e8668664862b5080ff5c873e0505cc2"
+  },
+  {
+   "dest": "audio/objects_level_big_wave_deadite_kill_the_mortals.ogg",
+   "src": "deadite_kill_the_mortals-nr22w2nr23vndpj2oskh7gsyswqykpco.ogg",
+   "op": "copiar",
+   "sha256": "b763fdb713b9a91d9e9164c0544835ff0e7a4a906e291e84a903655270d89ff4"
+  },
+  {
+   "dest": "audio/objects_level_intros_arthur_for_that_arrogance.ogg",
+   "src": "arthur_for_that_arrogance-zhh6jhfubfotykhhjadacqonmhc6asqx.ogg",
+   "op": "copiar",
+   "sha256": "86e816701045cc676fa0ceec7285516423b5d88f908f3b3c8dae15dce0f470ba"
+  },
+  {
+   "dest": "audio/objects_level_intros_arthur_how_will_we_fight.ogg",
+   "src": "arthur_how_will_we_fight-au3wchhibihufzom5kwlllltspo5noli.ogg",
+   "op": "copiar",
+   "sha256": "f8252f31955b4164893c905374e49475c3d637efb12b535b732bd6c356f8053f"
+  },
+  {
+   "dest": "audio/objects_level_intros_arthur_there_is_an_evil_awakened.ogg",
+   "src": "arthur_there_is_an_evil_awakened-7wns53v3kmzx7qdpdssacijmztazjgxd.ogg",
+   "op": "copiar",
+   "sha256": "852cffb6b60207f8add4573322253cd7f8aa44b093a0b16eadfde14b6ff192d1"
+  },
+  {
+   "dest": "audio/objects_level_intros_arthur_we_will_hold.ogg",
+   "src": "arthur_we_will_hold-idfhlbl3ukp5y6jdzhnxpmfiu6tkkasu.ogg",
+   "op": "copiar",
+   "sha256": "c11aa25d2b00eba6291c23cc54e5065837c11cc8e4741972f09a7df7c04c50e2"
+  },
+  {
+   "dest": "audio/objects_level_intros_ash_battle_stations.ogg",
+   "src": "ash_battle_stations-5pkoep6k2tyhv5zmyynihdbzfhcenmxh.ogg",
+   "op": "copiar",
+   "sha256": "a09bf29342b6ca4abb350bb7e8380488f4592b09da57693636ce95d0df2a4a51"
+  },
+  {
+   "dest": "audio/objects_level_intros_ash_by_god_lets_give_them.ogg",
+   "src": "ash_by_god_lets_give_them-7acfxu4owrkumxevgodjwx6fjqpissmz.ogg",
+   "op": "copiar",
+   "sha256": "589fcd48eb7a6bf521fd31da6b28941b9f303785c90a8984b36ab1d96030ee01"
+  },
+  {
+   "dest": "audio/objects_level_intros_ash_lets_go.ogg",
+   "src": "ash_lets_go-hnhj3r6mawkgybg3v7zxstmrgymsbg3p.ogg",
+   "op": "copiar",
+   "sha256": "46468bfbaefb7c38e9de8b2068ecdcb9aff82e96526e436a8dd8c304fcbe4981"
+  },
+  {
+   "dest": "audio/objects_level_intros_ash_stay_and_fight.ogg",
+   "src": "ash_stay_and_fight-3jtyse3vznw2yn5blkx77bddeehjdxbv.ogg",
+   "op": "copiar",
+   "sha256": "2c843310ce1aaffec3c4b9fbe814a2d4c004e4179760db9c91a77730ab6b32f4"
+  },
+  {
+   "dest": "audio/objects_level_intros_ash_whos_with_me.ogg",
+   "src": "ash_whos_with_me-fwrc4igzdnxwodacwaeomced7y5ffs6k.ogg",
+   "op": "copiar",
+   "sha256": "ef23303fa39d5f81875c992154efd550b32eea9726198eefae09b0de3a91b291"
+  },
+  {
+   "dest": "audio/objects_level_intros_soldier_the_deadites_approach.ogg",
+   "src": "soldier_the_deadites_approach-k6ao2i5eymxpwxniuzyacphzeytrr2bh.ogg",
+   "op": "copiar",
+   "sha256": "279256320a9e20f6e59d9225fc1350006073c65f2ddccbdef022ebadeed32c92"
+  },
+  {
+   "dest": "audio/objects_level_intros_soldier_theyre_coming.ogg",
+   "src": "soldier_theyre_coming-3e3jcindoed3zvz3qahrscytetwkw3vp.ogg",
+   "op": "copiar",
+   "sha256": "fd4d901a4e91d19c4979e7cec2a23fc512f479d84193379de6380ea9dc5d2246"
+  },
+  {
+   "dest": "audio/objects_level_intros_wiseman_consumed_by_this_evil.ogg",
+   "src": "wiseman_consumed_by_this_evil-rsystig2pzyqgzq65hskicgk5lwo5trj.ogg",
+   "op": "copiar",
+   "sha256": "d50a042bd3b188886458ad092ac05b45dcbd41bad32eb111f6ff2323bc927605"
+  },
+  {
+   "dest": "audio/objects_level_intros_wiseman_the_evil_has_a_terrible_hunger.ogg",
+   "src": "wiseman_the_evil_has_a_terrible_hunger-l2c5zkmxlk2yqwbufdudw5uoa7fsc62k.ogg",
+   "op": "copiar",
+   "sha256": "7b0cf8954113ed6b225440e23779391aa936074f1b4877eba04be689d24bc077"
+  },
+  {
+   "dest": "audio/objects_level_intros_wiseman_when_thou_mispoke_the_words.ogg",
+   "src": "wiseman_when_thou_mispoke_the_words-76ar7bju5a3e2ab7jn3apf6xpciy7rdl.ogg",
+   "op": "copiar",
+   "sha256": "f2fd9f36d36093d8f56a71b224fed2c139861878cfc20ca75a62cc333b0fca7f"
+  },
+  {
+   "dest": "audio/objects_level_intros_witch_we_shall_feast_upon_your_souls.ogg",
+   "src": "witch_we_shall_feast_upon_your_souls-lhlxrti5rqiz4oue2w5hj7ml7l762gj6.ogg",
+   "op": "copiar",
+   "sha256": "200aad17651af105ec381207aef8f9c884d382fd8e88dfacf37c6e21fb79abf4"
+  },
+  {
+   "dest": "audio/objects_level_loose_arthur_stay_with_the_book.ogg",
+   "src": "arthur_stay_with_the_book-ht7arycfwdcp3irxg6l5efutmfwjtcx5.ogg",
+   "op": "copiar",
+   "sha256": "708f0e2bd4964b9af430c1fbe3556509ccf8fea5bc98a2e7f6c255cec0de32db"
+  },
+  {
+   "dest": "audio/objects_level_loose_ash_lousy_little.ogg",
+   "src": "ash_lousy_little-jr3wqt5r6xzr6jljcwtsnaxg7gwih2xq.ogg",
+   "op": "copiar",
+   "sha256": "9fce1f3786662ca1279d9996cd1103a80712372c4d92eff8f7ae093978c6a351"
+  },
+  {
+   "dest": "audio/objects_level_loose_ash_what_a_horrible_nightmare.ogg",
+   "src": "ash_what_a_horrible_nightmare-vnpiko4fyes3eygqcykqpcg6vixxmumx.ogg",
+   "op": "copiar",
+   "sha256": "19f41570803367d2c4354245652a9fca8e687987050c5517cf2d6e58954394fa"
+  },
+  {
+   "dest": "audio/objects_level_loose_ash_youve_got_the_wrong_guy.ogg",
+   "src": "ash_youve_got_the_wrong_guy-4mkmxzlp5ofzwmzujqpkcq2sc47kj3da.ogg",
+   "op": "copiar",
+   "sha256": "ec1c15ad13768e2b3fbf6ade28a4c044befeff1b01771beb51d97fe44bd9d59d"
+  },
+  {
+   "dest": "audio/objects_level_loose_evilash_i_posess_the_necronomicon.ogg",
+   "src": "evilash_i_posess_the_necronomicon-pc5py6vafomublhu4s6zhufs7p534n5s.ogg",
+   "op": "copiar",
+   "sha256": "23751d001da070b0885e1e130f39806b6cd26d2db29563417af85b1fecea5297"
+  },
+  {
+   "dest": "audio/objects_level_loose_evilash_ive_crushed_your_pathetic_army.ogg",
+   "src": "evilash_ive_crushed_your_pathetic_army-kniwaz6hqsaidgv3aiovmmowvsr25emo.ogg",
+   "op": "copiar",
+   "sha256": "4c9ddebdd45e7b5a1e3c08686e45620520a9768e201dddb40985dfc5090e1bf0"
+  },
+  {
+   "dest": "audio/objects_level_loose_wiseman_doomed_us_all.ogg",
+   "src": "wiseman_doomed_us_all-vxw5qffhd77qtxjsgleh6h43qunauepz.ogg",
+   "op": "copiar",
+   "sha256": "f2a066b123f99d875c1802188815e709264ca2f4002f3e82deefae745e34ad10"
+  },
+  {
+   "dest": "audio/objects_level_loose_wiseman_now_wilt_thou_quest.ogg",
+   "src": "wiseman_now_wilt_thou_quest-p6zsmjh5srkcphbbgxakldrkni5ldniq.ogg",
+   "op": "copiar",
+   "sha256": "258f1a92ccb27bd1793ca724d3a9ca4411b594255e1173dcdd6247cff85367b4"
+  },
+  {
+   "dest": "audio/objects_level_outros_ash_boomstick.ogg",
+   "src": "ash_boomstick-l4y5e254zunb775sxeuqsltqyay5twfv.ogg",
+   "op": "copiar",
+   "sha256": "f0d2b7761719b02f2b914814405d9702cdda505866e699e39e6b7a12231fbf0b"
+  },
+  {
+   "dest": "audio/objects_level_outros_ash_buckle_up_bonehead.ogg",
+   "src": "ash_buckle_up_bonehead-zaubfdcr5hg2dmi2dkm7oqoblzi25e7k.ogg",
+   "op": "copiar",
+   "sha256": "c509fd6ff4bfc9098dbaa3e7a9022af89b1f08d84f4c41594a267fdc7fc7c400"
+  },
+  {
+   "dest": "audio/objects_level_outros_ash_cry_to_mama.ogg",
+   "src": "ash_cry_to_mama-uc5b57x7jmv7mixtqo454uq76i7mhfvg.ogg",
+   "op": "copiar",
+   "sha256": "97eb0d4b5d0e3e1144894a7febd78b14b3807709baf6c13bc761d860b7b117b6"
+  },
+  {
+   "dest": "audio/objects_level_outros_ash_give_me_some_sugar_baby.ogg",
+   "src": "ash_give_me_some_sugar_baby-yz62hx6ew2ofhfozeprvqgy4zgyygx5v.ogg",
+   "op": "copiar",
+   "sha256": "bfb4a4765291cdebd6d09a36673f756b7db9526d2b9daaac38dbccb9802bfead"
+  },
+  {
+   "dest": "audio/objects_level_outros_ash_guy_with_the_gun.ogg",
+   "src": "ash_guy_with_the_gun-szqydvvffhiq423xpcoqvgjhxxsa6z2e.ogg",
+   "op": "copiar",
+   "sha256": "414dd5d1af2083fcc46dcbc380ef7adc1c8802c8386ad81e7ece2b8ee5442c9a"
+  },
+  {
+   "dest": "audio/objects_level_outros_ash_hail_to_the_king_baby.ogg",
+   "src": "ash_hail_to_the_king_baby-ajmn7sjhnnfaddfhc5bj5ahyp367ht5j.ogg",
+   "op": "copiar",
+   "sha256": "6d5050bb7172ecd675c513f3e92a156fb94360dfdec499636b8df366b94c0a8c"
+  },
+  {
+   "dest": "audio/objects_level_outros_ash_hello_mr_fancy_pants.ogg",
+   "src": "ash_hello_mr_fancy_pants-vyvvvjw4zheoh57eyimtiifwb5yll42j.ogg",
+   "op": "copiar",
+   "sha256": "2fefa9568030a6fb33cf0d9c3e76f5424d9d2d06835bbce5942113f76c994d7b"
+  },
+  {
+   "dest": "audio/objects_level_outros_ash_london_bridge.ogg",
+   "src": "ash_london_bridge-3aryv22b3jtph6hxzryfhgsxyvzh5gkh.ogg",
+   "op": "copiar",
+   "sha256": "3364054ac45d330bb0d9181f3bcf17a5d30355a33e9bdcbaf67d47140d3afe4d"
+  },
+  {
+   "dest": "audio/objects_level_outros_ash_names_ash_housewares.ogg",
+   "src": "ash_names_ash_housewares-l5tugyph5uu244ouqzmrflovinzksx5n.ogg",
+   "op": "copiar",
+   "sha256": "1a9d8a7f4d77ecec5f6f5e6d835bac1c8c8a6ec06837101b4800f88160e3e44b"
+  },
+  {
+   "dest": "audio/objects_level_outros_ash_next_one_of_you_primates.ogg",
+   "src": "ash_next_one_of_you_primates-vpuqt2ox2qthn6afat7y4drnla2mh6tq.ogg",
+   "op": "copiar",
+   "sha256": "c84ddc851c922563e5e10bbfc7bdc9dfd06b97d49ef3e66a1dfec9a76f33a2b9"
+  },
+  {
+   "dest": "audio/objects_level_outros_ash_pillow_talk.ogg",
+   "src": "ash_pillow_talk-ylxa55hka5lbjve7dy5rju7leku52bya.ogg",
+   "op": "copiar",
+   "sha256": "f74f0159d61734d0fbed9185797d8c239284d0023aad6552d249c1b86edb24b4"
+  },
+  {
+   "dest": "audio/objects_level_outros_ash_thats_right_shop_smart.ogg",
+   "src": "ash_thats_right_shop_smart-566u4qfyec34bqppeapjhgdx3bgowsx2.ogg",
+   "op": "copiar",
+   "sha256": "d20ebd2711b8403aa54164c0cb6b718b615a03ba529af4ce0d93ce4596de137d"
+  },
+  {
+   "dest": "audio/objects_skills_ash_arrows.ogg",
+   "src": "ash_arrows-obddvcwqfkpzrylgpxcyxealfrfqtg3r.ogg",
+   "op": "copiar",
+   "sha256": "2755dba977ab32d404599e45992c4c6d2e462fee98b4f81bf318ed5ebac97a3a"
+  },
+  {
+   "dest": "audio/objects_skills_ash_bye_bye.ogg",
+   "src": "ash_bye_bye-3b42u53wwwb74brcqko46ahfuecdilsi.ogg",
+   "op": "copiar",
+   "sha256": "c795642e0f89c5e0d94b1227e1791de3501a004e915e45b78abde08c6a4471e6"
+  },
+  {
+   "dest": "audio/objects_skills_ash_catapults.ogg",
+   "src": "ash_catapults-u4hckeqnfvikk43mh6glk6jfe43bundt.ogg",
+   "op": "copiar",
+   "sha256": "28345f20c72d0b00244b924310910c96a78ad3a4484eb0bbfaf345f43ac12a9d"
+  },
+  {
+   "dest": "audio/objects_skills_ash_come_get_some.ogg",
+   "src": "ash_come_get_some-qyju253b6gu4mo7mpdjxu7xinsdf2blu.ogg",
+   "op": "copiar",
+   "sha256": "c977b841e88965ec1714f9c6bb4ccc06d79cbf96c3c35d6011506ad506169a54"
+  },
+  {
+   "dest": "audio/objects_skills_ash_come_to_papa.ogg",
+   "src": "ash_come_to_papa-vxuadxw7lsuta6z6d3dqeuggno3yoj6h.ogg",
+   "op": "copiar",
+   "sha256": "5bcf8ee845f238ae7759dd18389c1b68eb48a3a63e7506635209ac4f456337c8"
+  },
+  {
+   "dest": "audio/objects_skills_ash_groovy.ogg",
+   "src": "ash_groovy-rexbvkcas5nm3ez4ozfzuyxp624md4af.ogg",
+   "op": "copiar",
+   "sha256": "de6e2585e35d10cdb834a0acb8440bfea08446a2842f00eab6b0fb849468b64e"
+  },
+  {
+   "dest": "audio/objects_skills_ash_howd_you_like_the_taste_of_that.ogg",
+   "src": "ash_howd_you_like_the_taste_of_that-kqd5yhuxlkvru2jnuw2tki5k2yez6af4.ogg",
+   "op": "copiar",
+   "sha256": "8f93e323b937051e1455ac13d04acbc30334c70f7fd21ea0c6802edc6e28056e"
+  },
+  {
+   "dest": "audio/objects_skills_ash_ready_the_catapults.ogg",
+   "src": "ash_ready_the_catapults-ptawlgydzrtyquevwjdshy6xkwetixks.ogg",
+   "op": "copiar",
+   "sha256": "2055a0bef1bc972f8926d8adf58bdae4a4182aa1daa95bd50fdccdb3be36169d"
+  },
+  {
+   "dest": "audio/objects_skills_ash_say_hello_to_the_21st_century.ogg",
+   "src": "ash_say_hello_to_the_21st_century-njvk3v7stcxp2ezgdgoeliittd4py7wq.ogg",
+   "op": "copiar",
+   "sha256": "80e4235f7dec3d7525c40d8ec4c6fe7eb43880d91eb14e4a624a1ad869cce71a"
+  },
+  {
+   "dest": "audio/objects_skills_ash_shoelace.ogg",
+   "src": "ash_shoelace-76jvwyxlknca7ycmubat4rjgzyyq5bsi.ogg",
+   "op": "copiar",
+   "sha256": "c32e786c4d17b161a2b0957ea6352ec61a9b1c9fc81f696375781787c4c6d5d7"
+  },
+  {
+   "dest": "audio/objects_skills_ash_that_will_teach_you.ogg",
+   "src": "ash_that_will_teach_you-pem7ok26s42vndnwibezlappgyccgl55.ogg",
+   "op": "copiar",
+   "sha256": "03a8f87c63221b5c560b66c169d0235632f781e52ae8f2b80fc2416250651301"
+  },
+  {
+   "dest": "audio/objects_skills_ash_thats_gotta_hurt.ogg",
+   "src": "ash_thats_gotta_hurt-4wjoegxb3c2or76p34kadn6ljkbg6eck.ogg",
+   "op": "copiar",
+   "sha256": "b0ed171325cd5adefd4c5cac29317c23935468e4d40cf6f4eb6481251eec247b"
+  },
+  {
+   "dest": "audio/objects_skills_ash_whats_that_you_got_on_your_face.ogg",
+   "src": "ash_whats_that_you_got_on_your_face-o3bdzsaferontb2hbgshuz5gxzu5gm7g.ogg",
+   "op": "copiar",
+   "sha256": "b9bbb6bbaafc10534599eaf661f5dce56b9a0c8dd0b66c9e9c42a29706f5ebfe"
+  },
+  {
+   "dest": "audio/objects_skills_ash_who_wants_some.ogg",
+   "src": "ash_who_wants_some-eli5yi7o3xsjfxy4baqqp4fqqb5tklwi.ogg",
+   "op": "copiar",
+   "sha256": "85705d2de9ca42bc06ef5badd6932712fc85b1f3719ac0cfb25f45c3facc47ed"
+  },
+  {
+   "dest": "audio/objects_skills_ash_whos_next.ogg",
+   "src": "ash_whos_next-euda3wx52gpe3gbkp5tkp354pwmlmw6m.ogg",
+   "op": "copiar",
+   "sha256": "bc1b8ef3fd8e823ab680d8a2e09b0d64de2b0313e6801b287dcbeb21b648e321"
+  },
+  {
+   "dest": "audio/objects_skills_ash_words_cough.ogg",
+   "src": "ash_words_cough-imogtuostxwokilfvfxsqfsmvddwm7ba.ogg",
+   "op": "copiar",
+   "sha256": "3a19548343b62116122385417056b283348eb5c27841050d208c21961ee5aa0d"
+  },
+  {
+   "dest": "audio/objects_skills_ash_words_necktie_short.ogg",
+   "src": "ash_words_necktie_short-if4caeo6zld4blpkicupxmkfq4sddq3n.ogg",
+   "op": "copiar",
+   "sha256": "84a221bda8e6d71ae0b2bdd0a2e7d91e171ee71616a6990af619144a237b50bc"
+  },
+  {
+   "dest": "audio/objects_skills_ash_wrong_book.wav",
+   "src": "ash_wrong_book-ivw57ktr74bzlbfx4dt6lv6rbzoq7wmr.ogg",
+   "op": "ogg_a_wav"
+  },
+  {
+   "dest": "audio/objects_units_death_arthur_yell.ogg",
+   "src": "arthur_yell-sww7dh5oicyln6ajtabjk5fuf677tz47.ogg",
+   "op": "copiar",
+   "sha256": "ed311abf28eb0c1e1fc5c57e1b60b036f25d2c09bfa5f0c940724ccfb6abbfb5"
+  },
+  {
+   "dest": "audio/objects_units_death_ash_miniash_yell.ogg",
+   "src": "ash_miniash_yell-bwqiv2yhjezhsfp3tn6livutodmypxor.ogg",
+   "op": "copiar",
+   "sha256": "016880cb1846ec6ff6e0ec3f2229c814ef6e3444929df27b5fd8b3603d9be6c2"
+  },
+  {
+   "dest": "audio/objects_units_death_ash_yell1.ogg",
+   "src": "ash_yell1-jnv6ohta3d4evjpgd3rrffle5tntnz5l.ogg",
+   "op": "copiar",
+   "sha256": "f1b91cc5b0608ee9906ac3f35cee5b7681bb06c77b912abe71b0639303bc3a88"
+  },
+  {
+   "dest": "audio/objects_units_death_ash_yell2.ogg",
+   "src": "ash_yell2-wh7nxoycrigllwovz2qkf57xwhsefdza.ogg",
+   "op": "copiar",
+   "sha256": "c99491274e6c51857bed064e7dbdb89a88d3cf71aafb34b2ff304bad5a52e16b"
+  },
+  {
+   "dest": "audio/objects_units_death_blacksmith_yell.ogg",
+   "src": "blacksmith_yell-wgl7ibxxwrm3lozj2uiug6mil3yia7r5.ogg",
+   "op": "copiar",
+   "sha256": "1e91ca7faf7ad80d9fb46f1d2d0e08c9361d9aa0cf5b8cc8e0223178480ce3e0"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_book_yell0.ogg",
+   "src": "deadite_book_yell0-k3q2ahkxco63pfkc4j5furlcup2ar7o7.ogg",
+   "op": "copiar",
+   "sha256": "6fce2cd7eff054aa715853abae911c047f77150f6d65a923fdf06060ee7bc015"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_book_yell1.ogg",
+   "src": "deadite_book_yell1-ht2ifxtztqhufrcuwtbaxn62yh4vxrw5.ogg",
+   "op": "copiar",
+   "sha256": "7af770cfc8f3b03e3fdea52050880fb672975074522af9de899c9437d34fa619"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_dryad_yell.ogg",
+   "src": "deadite_dryad_yell-jzs5se372hsrmvdng6ehlak6khhckvjk.ogg",
+   "op": "copiar",
+   "sha256": "38b7caf3fc1194a0e010c25c510364837f1d0e3fc81b66dce793176c37fceeba"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_pitmonster_yell.ogg",
+   "src": "deadite_pitmonster_yell-qkpyneklswyagxzfb422cbjhkqazun7g.ogg",
+   "op": "copiar",
+   "sha256": "f6ed713310e9b2ec692909b1e4a62e6ec7c8071be1195d34491986b61183641e"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell0.ogg",
+   "src": "deadite_yell0-k6coc3amdzu7esxsoe5acp5id6ysvrk6.ogg",
+   "op": "copiar",
+   "sha256": "e8eb0628ab91ee610a516e73c83ee54d5143066c5620829a0365a2ed0a55c8f6"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell1.ogg",
+   "src": "deadite_yell1-eq2wqfcw4strra25tr6lny4f5yrymjej.ogg",
+   "op": "copiar",
+   "sha256": "00e73cfcb66d99f20850e045cc5c69dabc72360a890880429658bf5dd2ee305c"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell10.ogg",
+   "src": "deadite_yell10-se2hftnhnplmhvtwbr2opo7q35d2yuk7.ogg",
+   "op": "copiar",
+   "sha256": "dad3315921eb6b6c375d2dae1028dc2a66f1383c7cf99bce3f12d8e7c61e2d48"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell11.ogg",
+   "src": "deadite_yell11-tfgfibgmqpk5x7dn6gkxzl33wiidvzhz.ogg",
+   "op": "copiar",
+   "sha256": "61de3ef39f40a0e893272329a0f68138d3944d4a5116996c8da2110eeb5bfd19"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell12.ogg",
+   "src": "deadite_yell12-hucd332l7tgcmoxun463hxfk5tdpr6cz.ogg",
+   "op": "copiar",
+   "sha256": "a456009c909d4fb8da801f0e6d4575c46626c1eede1e32ac1885aad950a8b254"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell13.ogg",
+   "src": "deadite_yell13-vquyk3b4xf7kphxnhapwokedowvza2em.ogg",
+   "op": "copiar",
+   "sha256": "3a6396cdff4bc22832fcaf18208aee43056b8ad8c0b9fc41bb7435cd193d86f3"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell14.ogg",
+   "src": "deadite_yell14-fladdcnbt35ckt2q55qwk4qkwanzpgpu.ogg",
+   "op": "copiar",
+   "sha256": "f7527fe034bccf1cfe560a7faff6f6b85cd699e4e3cd5e631dc10a79972505d8"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell15.ogg",
+   "src": "deadite_yell15-5vkdvvrmp7whfznbmyhftyoia2vm7cy7.ogg",
+   "op": "copiar",
+   "sha256": "a5a65e9ad76a72f5130841edc4dfe40f64886541f89d24d2c43181c26931b871"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell16.ogg",
+   "src": "deadite_yell16-sess7mqmfw3jccuzs7jp3sgbamuwddhs.ogg",
+   "op": "copiar",
+   "sha256": "a99c2e9c5f4ce5665886caad94cb7791e457ed0b67b460e226a41d55c49052af"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell17.ogg",
+   "src": "deadite_yell17-eukxq6w2nyrvrow2feb33fvtxgizx6dr.ogg",
+   "op": "copiar",
+   "sha256": "43f93fad65a0ed209a9d0e16f423c6f03ad3bf1e10fb21f68d0e4a74e2b78c22"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell18.ogg",
+   "src": "deadite_yell18-qy52rfmrf3ap5lout2tadg4pv4djhzru.ogg",
+   "op": "copiar",
+   "sha256": "9ba9f8d2ae736390ef0f007a0dc89b9b7f52dd838776a3cbe02744fc7542a49b"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell19.ogg",
+   "src": "deadite_yell19-wq2oda6fym5g73r6vuqmwxiqvre7eiie.ogg",
+   "op": "copiar",
+   "sha256": "b481d5b8511476e215166d18a1acb5e1e39301b765896b7c6719508c4c3d2d69"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell2.ogg",
+   "src": "deadite_yell2-7s4jwe277qnn2avxoza3lfyvclos6xsh.ogg",
+   "op": "copiar",
+   "sha256": "8794e6463a958403614f90dd1191cbc989c414b11650afff6d99fe0aa0d916c7"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell20.ogg",
+   "src": "deadite_yell20-dubqihqdjlrksbluoiys6rg34t3uog7f.ogg",
+   "op": "copiar",
+   "sha256": "b56250b9840c19d3f721985fb20ffbeabfda78cbca6c3ef5afcca0fbef3fa315"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell3.ogg",
+   "src": "deadite_yell3-sal5i4idv6ew6ugn57yuhmkujbdxwctj.ogg",
+   "op": "copiar",
+   "sha256": "18ca5717f2bda7e388f6dc80305f232ec0a16e256373b5b2cf25d343cf2c671f"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell4.ogg",
+   "src": "deadite_yell4-qu6hjremu4vzsbc754bis745rtfooo4f.ogg",
+   "op": "copiar",
+   "sha256": "f11023eeb4c948dae6f00efb2aca1ac4fd3056829682850c2a1475ab1441bf61"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell5.ogg",
+   "src": "deadite_yell5-hwhc4nhznnxvhnyq64cjxmh2cm4la2c7.ogg",
+   "op": "copiar",
+   "sha256": "293075993f0bd9c62b452315d10130c56b0ef0330e85fd829d3539b1eb00e8b0"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell6.ogg",
+   "src": "deadite_yell6-llxpn2pyu2v4etbhjngrh4ew3vgdfzhp.ogg",
+   "op": "copiar",
+   "sha256": "5f456b7e9a29a21704d5d398809ba8df064978ceb45a3e516788669f1544f7bd"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell7.ogg",
+   "src": "deadite_yell7-wdtjaog2umywcucitqcc3j5gzeddmf5h.ogg",
+   "op": "copiar",
+   "sha256": "8dcc06e1fd4dcd195c71df9425288fa63c7a72b88670c726c79617ca576d361f"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell8.ogg",
+   "src": "deadite_yell8-bvdkjx45duqw2sqdzpqwio4rstcwmsin.ogg",
+   "op": "copiar",
+   "sha256": "7f1b8c45658cf83e6d437d9f9657da7296c434c95435df9440426617595dc101"
+  },
+  {
+   "dest": "audio/objects_units_death_deadite_yell9.ogg",
+   "src": "deadite_yell9-hft2vwrzztcfev5eqyhxiiulqehizk2s.ogg",
+   "op": "copiar",
+   "sha256": "14bcf2ddb7e25b8322a8ed1d0e929b889324d767fde65936a0e03892003a5e5a"
+  },
+  {
+   "dest": "audio/objects_units_death_evilash_yell2.ogg",
+   "src": "evilash_yell2-u3ulmryg3x2hxx436wbtecemh5jnhep5.ogg",
+   "op": "copiar",
+   "sha256": "7174ec96144a4c880f63f305a26faa209df6e4b85752c49aad3aefd95ff97b0e"
+  },
+  {
+   "dest": "audio/objects_units_death_henry_yell.ogg",
+   "src": "henry_yell-htdudigkaipfmpm7la5bprprva2cujut.ogg",
+   "op": "copiar",
+   "sha256": "93732f576c455b3f487d42c7854e0ecbe1486a5aecfe80d1675f0bdaa02e0505"
+  },
+  {
+   "dest": "audio/objects_units_death_sheila_yell.ogg",
+   "src": "sheila_yell-2yuwxbyjxbkh42eld5y2y6k6vzc3q6rg.ogg",
+   "op": "copiar",
+   "sha256": "0371426cb494bec9fa67fa8221ea8cd4ee54d3cbcb786f959fee569de1fd7db6"
+  },
+  {
+   "dest": "audio/objects_units_death_soldier_yell1.ogg",
+   "src": "soldier_yell1-7icj7wdqppo5s6xxs6k65vckjjdijxoi.ogg",
+   "op": "copiar",
+   "sha256": "bfa75e9858a3202da02e80267630f0ea36edad37a3e5134cf3759e90d0dbf0ee"
+  },
+  {
+   "dest": "audio/objects_units_death_soldier_yell2.ogg",
+   "src": "soldier_yell2-brkgh7k5lm7yoqfl4vxoju4gtvu6tptl.ogg",
+   "op": "copiar",
+   "sha256": "9a69b2c121f9275c499f3b3503419bfd2b8701a075751c857f8cabdb8ec06b58"
+  },
+  {
+   "dest": "audio/objects_units_death_wiseman_dung_eating_fool.ogg",
+   "src": "wiseman_dung_eating_fool-o2vjgd5o53exxt5e6bd42cqonx3elgma.ogg",
+   "op": "copiar",
+   "sha256": "de1ed2c78f6883b910386a7f3859c734b4d856534b7f82df238f37bc7a8e8bb9"
+  },
+  {
+   "dest": "audio/objects_units_death_witch_yell.ogg",
+   "src": "witch_yell-savr66elmls6aoaamgolqnw3mzs7vcyi.ogg",
+   "op": "copiar",
+   "sha256": "bf507396faa3b3c64dac2278011f9b41c5133c53e2a1684c26cea6f55ae44fa6"
+  },
+  {
+   "dest": "audio/objects_units_spawn_arthur_halt.ogg",
+   "src": "arthur_halt-qnhx2sqzhlkjtmgylvwdlue3kodc7mo2.ogg",
+   "op": "copiar",
+   "sha256": "5be9138c972f9cde39a2090f650f47437fa8fe54147ba45fce3b04df5fdd0d76"
+  },
+  {
+   "dest": "audio/objects_units_spawn_arthur_protect_the_book.ogg",
+   "src": "arthur_protect_the_book-3snonbzqggeqegkvsdgg3v54t5rkul6f.ogg",
+   "op": "copiar",
+   "sha256": "9cfe64d55e3268c18f86d9f04aa1edb99fcd92928f2b4d2eb1afc3c6ee1c3e5b"
+  },
+  {
+   "dest": "audio/objects_units_spawn_arthur_sword_boy.ogg",
+   "src": "arthur_sword_boy-i7tpjki3o54qxkgvwp2h4aha2hizcr7q.ogg",
+   "op": "copiar",
+   "sha256": "5db0e6b45f2014f19a4c26c028c07488ba8fa04db8f3f1de298b370707bbce68"
+  },
+  {
+   "dest": "audio/objects_units_spawn_arthur_torchboy.ogg",
+   "src": "arthur_torchboy-fdszbdw65zye3k6d43lsgxjcosjwzphe.ogg",
+   "op": "copiar",
+   "sha256": "1cfe5bb4664f71b625ea4c765640f53a9f0a8434390805fe2474cf359e804233"
+  },
+  {
+   "dest": "audio/objects_units_spawn_ash_miniash_laugh.ogg",
+   "src": "ash_miniash_laugh-x44l7ia6gdtpjgix23wws5rcbzl5s2xf.ogg",
+   "op": "copiar",
+   "sha256": "07cde44cf3d802a20cdbc5be21552ad4f1f3fb550a5a288f37c1aa4b22fb8649"
+  },
+  {
+   "dest": "audio/objects_units_spawn_blacksmith_ill_stand_by_ya.ogg",
+   "src": "blacksmith_ill_stand_by_ya-fsw76gq5k5h4fakbuuxhmofiuwkmpvu6.ogg",
+   "op": "copiar",
+   "sha256": "fd6023b696299e5d4bea509355ee3548f25bebdf20f39c5f3db4d1797d5aad0d"
+  },
+  {
+   "dest": "audio/objects_units_spawn_evilash_now_ill_have_my_vengeance.ogg",
+   "src": "evilash_now_ill_have_my_vengeance-zt5thale6kzmbau77wrxw5hkljbntizv.ogg",
+   "op": "copiar",
+   "sha256": "7b45c7ed9ae3103aa03b2fd1457f8398d9803dbd9ea2db9ae64488cf0fc86c74"
+  },
+  {
+   "dest": "audio/objects_units_spawn_evilash_the_book_is_mine.ogg",
+   "src": "evilash_the_book_is_mine-vj4yenxi4bzmky4vudadh6kccqyhu4bt.ogg",
+   "op": "copiar",
+   "sha256": "9be3c5df1085b452488644d0d7c1cb771ee2869da5e88e97a66e4b021454461b"
+  },
+  {
+   "dest": "audio/objects_units_spawn_goldtooth_my_sword_is_by_your_side.ogg",
+   "src": "goldtooth_my_sword_is_by_your_side-hel27wvybybn45olusmz3doeqoewgklo.ogg",
+   "op": "copiar",
+   "sha256": "20584f746cbbb2595469ae8072a8951ab261e408a7c5687cb0966f8ca010b540"
+  },
+  {
+   "dest": "audio/objects_units_spawn_henry_blows_blood_and_death.ogg",
+   "src": "henry_blows_blood_and_death-sjsc36xfdfypqro5yg5pjyd6aypme2zi.ogg",
+   "op": "copiar",
+   "sha256": "3b83755c1b9bb6bc9038a4f8681da6f6eec2c4ab83fa7f3f83a6abb98b11f2a3"
+  },
+  {
+   "dest": "audio/objects_units_spawn_henry_thank_you_generous_hosts.ogg",
+   "src": "henry_thank_you_generous_hosts-gs2wrxud5ssqbcjlppnqwv3znoovnc34.ogg",
+   "op": "copiar",
+   "sha256": "232d51ffd57d9e1aa0ccf10bc65f19fd3eceeed57a17a953864c7c0fbb290128"
+  },
+  {
+   "dest": "audio/objects_units_spawn_peasant_your_gonna_have_a_bit_of_fun.ogg",
+   "src": "peasant_your_gonna_have_a_bit_of_fun-egqouipkr7a57gzx3w6ysmvsumlkkykb.ogg",
+   "op": "copiar",
+   "sha256": "d2f36b6d0f671f074452836d4e393f9525ba2fe29ad843fac408b710ddf3efff"
+  },
+  {
+   "dest": "audio/objects_units_spawn_sheila_may_be_bad.ogg",
+   "src": "sheila_may_be_bad-6ybbnegt6qpmtxi73afcvtgxrkt4jpfp.ogg",
+   "op": "copiar",
+   "sha256": "2bc4e20d9c25aa136357e36c938a7fa5e6f549819aa4bc8311522fe9ad7cdbf7"
+  },
+  {
+   "dest": "audio/objects_units_spawn_sheila_you_found_me_beautiful_once.ogg",
+   "src": "sheila_you_found_me_beautiful_once-zlrtvf772kyhzsrwozz6re4oxmz7cqcw.ogg",
+   "op": "copiar",
+   "sha256": "f946226bdbd3c6ed6bb8d562cfadc973e4f514f35734d18c249eb24fc2a05cd4"
+  },
+  {
+   "dest": "audio/objects_units_spawn_soldier_duke_henry_and_his_men_have_come.ogg",
+   "src": "soldier_duke_henry_and_his_men_have_come-4skld6wtpgj3r3bvszzpl5b6l7jbchnr.ogg",
+   "op": "copiar",
+   "sha256": "58ea972c75511ab76b96ab89a7f4c78b69fb9b6d1bf450f01105bb6208e59d81"
+  },
+  {
+   "dest": "audio/objects_units_spawn_soldier_ill_bend_my_bow_to_your_will.ogg",
+   "src": "soldier_ill_bend_my_bow_to_your_will-7h37cnkzrzhspfwegdcdac56sn4xts4o.ogg",
+   "op": "copiar",
+   "sha256": "f811429fd4f31231c27ec1d0af04d559ec45ffcff8aeeebf8b3a55cc09b914ef"
+  },
+  {
+   "dest": "audio/objects_units_spawn_soldier_ill_offer_up_my_courage.ogg",
+   "src": "soldier_ill_offer_up_my_courage-sccondchxthcxzuiwbnxarrpci5baqp5.ogg",
+   "op": "copiar",
+   "sha256": "a80cf5675f194bec2adae52d39a49b11d23685a96e0800515a89afecd5863bb8"
+  },
+  {
+   "dest": "audio/objects_units_spawn_soldier_im_with_you.ogg",
+   "src": "soldier_im_with_you-hifsalv65pf5vfwd6gxp4t75qqimqydp.ogg",
+   "op": "copiar",
+   "sha256": "89e3fbdb9073fb412ecd24a73e1100ea190756099639fa715c29074c4d6943e3"
+  },
+  {
+   "dest": "audio/objects_units_spawn_soldier_what_a_piece_of_armor.ogg",
+   "src": "soldier_what_a_piece_of_armor-lwthzacy24ecu2zbvmeg57ps6zdalawz.ogg",
+   "op": "copiar",
+   "sha256": "fc81415c3784d5318bf9c2a5e37ece50f856ad22112547ba3cd64734263151b8"
+  },
+  {
+   "dest": "audio/objects_units_spawn_villager_count_on_my_steel.ogg",
+   "src": "villager_count_on_my_steel-akxbw6elxchq7evuigznb36kz4x2isp6.ogg",
+   "op": "copiar",
+   "sha256": "7796bc4e1e7837fd76f62ea539228a0fc7924837684ea6775b0a95520cd58dcb"
+  },
+  {
+   "dest": "audio/objects_units_spawn_wiseman_strange_one.ogg",
+   "src": "wiseman_strange_one-g2ii6wkncwabw7kcowjd6zlpdutvkb24.ogg",
+   "op": "copiar",
+   "sha256": "26a6e0ac4f2b2dfbe94221308acca802c9b5cd69e926f6c67b93a2f8d522168b"
+  },
+  {
+   "dest": "audio/objects_units_spawn_witch_you_shall_die.ogg",
+   "src": "witch_you_shall_die-b5omf25qpj3tf4qaugndd4sw3o4xnksm.ogg",
+   "op": "copiar",
+   "sha256": "829fcc8d61dbb5b6420dd34379193209352059f372b32d09cd17b6202d141797"
+  },
+  {
+   "dest": "audio/objects_units_take_damage_ash_pain_10.ogg",
+   "src": "Ash_Pain_10-kbn4v3mtpginwmyayvvwvhy3jog72w3j.ogg",
+   "op": "copiar",
+   "sha256": "2169daa6db3ac15a655fb18e8f5f7f4617a0b903abb84c2226939bb08f2137f9"
+  },
+  {
+   "dest": "audio/objects_units_take_damage_ash_pain_17.ogg",
+   "src": "Ash_Pain_17-h7btcdhn6zr3g5qz73u3i7of4lwbwbux.ogg",
+   "op": "copiar",
+   "sha256": "9f17fc8c9cae2b378b8f668f4bc1d1e1bb633ab9baa3942669890f762d5117b6"
+  },
+  {
+   "dest": "audio/objects_units_take_damage_ash_pain_18.ogg",
+   "src": "Ash_Pain_18-ofwr5cqw73gaekrrbt4quq36ygigjh57.ogg",
+   "op": "copiar",
+   "sha256": "5ea8d12f4e0a0a15a748a03cbb7634fa3302a8dc94d7a3a990a3a01ab4c3570a"
+  },
+  {
+   "dest": "audio/objects_units_take_damage_ash_pain_26.ogg",
+   "src": "Ash_Pain_26-s2mdx77bfeywssb46tyjpckgc423spu2.ogg",
+   "op": "copiar",
+   "sha256": "06325b5f122a972d62372f30bc00725912e800b6391f838e5c8afac83bf7b15f"
+  },
+  {
+   "dest": "audio/objects_units_take_damage_ash_pain_29.ogg",
+   "src": "Ash_Pain_29-mrcz5hekxv6c3qtttrxehuyiw3kv4ssn.ogg",
+   "op": "copiar",
+   "sha256": "4cf76acd1e3cd0d21d7e034202ce7daab6cbcea2a811a6a154fff68f4049beb4"
+  },
+  {
+   "dest": "audio/objects_units_take_damage_ash_pain_37.ogg",
+   "src": "Ash_Pain_37-m6byimfvcsbingt6cxbtavt3butft2i3.ogg",
+   "op": "copiar",
+   "sha256": "ed45bd72b5b9c6b8a967d3bec71a6a99d39e56b127ce3c47f672be947d2f1a26"
+  },
+  {
+   "dest": "audio/objects_units_take_damage_ash_pain_47.ogg",
+   "src": "Ash_Pain_47-u446tjmogo6rf65hfhy637jwk6yxrxyw.ogg",
+   "op": "copiar",
+   "sha256": "9b2e6a0b266af486aa3b7e434efefbb43ded03013fe4d73476886c9377029161"
+  },
+  {
+   "dest": "audio/objects_units_take_damage_ash_pain_48.ogg",
+   "src": "Ash_Pain_48-gklnlvkhqwqehlnbnt6hqo7s6ewgf6yo.ogg",
+   "op": "copiar",
+   "sha256": "db59f50a1c382774652789ed0dc9b62d904bd6ae7362e30d764e8bc33f14b3d6"
+  },
+  {
+   "dest": "audio/objects_units_take_damage_ash_pain_49.ogg",
+   "src": "Ash_Pain_49-ghcd2onnnjlc5gflrb7de2nrysx6lvys.ogg",
+   "op": "copiar",
+   "sha256": "e9e4b2a210d9696641c93e237ab75726e913bc1164cf796b2ea7a92142adc352"
+  },
+  {
+   "dest": "audio/objects_units_take_damage_ash_pain_8.ogg",
+   "src": "Ash_Pain_8-micqhvnwzmoe4fumzx5cvuwebahhvhlr.ogg",
+   "op": "copiar",
+   "sha256": "416090aa2c0f75c2c06f1dc7a809bda3901f2bed9622762420d9f9be155d7875"
+  },
+  {
+   "dest": "audio/ui_button_02.ogg",
+   "src": "button_02-hwxrfr52hdiznayr3fmxi6qcffdayk3f.ogg",
+   "op": "copiar",
+   "sha256": "57c740e6eb8ba97ee643659c86bdfd78f1bc62491c075f27bd09677cbb9765ef"
+  },
+  {
+   "dest": "audio/ui_disabled_click_02.ogg",
+   "src": "disabled_click_02-yirsk7iof4rupei4olmgcc3u6qvkywwq.ogg",
+   "op": "copiar",
+   "sha256": "a81cc98694c86a65cd23e53236759e8345f2b99ec16628be6991b6b1ca4e8bb4"
+  },
+  {
+   "dest": "audio/ui_upgrade_01.ogg",
+   "src": "upgrade_01-2rq6oakmr2fll6fvhyqujk67tyfa4ppc.ogg",
+   "op": "copiar",
+   "sha256": "3ea758a174e854892e7410067ae6929accb629d452ead92a6564ace43c266dff"
+  },
+  {
+   "dest": "audio/ui_upgrade_05.ogg",
+   "src": "upgrade_05-oaahlym7r736vfjojvwb22auxmyxglsx.ogg",
+   "op": "copiar",
+   "sha256": "30c4823900034f2901dfd6da97a8702c5c52142aa3d8aa97ae9921abb671a2d5"
+  },
+  {
+   "dest": "audio/victory_cheer.ogg",
+   "src": "group_cheer-ods2hs2h2nulxh77wiodoo5zbt4fttx4.ogg",
+   "op": "copiar",
+   "sha256": "3df0c2dc1be47644b91f38ced2a0e60f856b91951366af40ba18f3fec3300f5d"
+  },
+  {
+   "dest": "audio/wave_push_stinger.ogg",
+   "src": "deadite_weve_broken_through-ytxvejqp563qrwetldi26w3xn25pgd2l.ogg",
+   "op": "copiar",
+   "sha256": "7fd5dc9368bd3d22435a2536294332e44c10d15617ca4f41248a07f8ec8c0c78"
+  },
+  {
+   "dest": "fonts/DroidSans-Bold.ttf",
+   "src": "DroidSans-Bold-k7zljxdjwwom6xiy2qdyjvhjnbjwbbal.ttf",
+   "op": "copiar"
+  },
+  {
+   "dest": "fonts/DroidSerif-Bold.ttf",
+   "src": "DroidSerif-Bold-y5l2goetgjjop4aujvwdq5xee5dprwnc.ttf",
+   "op": "copiar"
+  },
+  {
+   "dest": "fx/arrow_explode.webp",
+   "src": "diffuse.high.en-begg3u7jqufgammev4tbk2ego4x4foll.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "fx/arrow_ground.webp",
+   "src": "diffuse.high.en-hw2cix3lgq32tr27y3bfscsvarm4l7vi.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "fx/blur_flaming_arrow.webp",
+   "src": "diffuse.high.en-apgauhnftqixtynl4vnva2xly22tsuo4.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "fx/blur_flaming_rock.webp",
+   "src": "diffuse.high.en-qvj4527zf7aei35lk2tr3rzlgmhz4yta.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "fx/blur_rock.webp",
+   "src": "diffuse.high.en-zk5ftaw4ly4p7ruljfr6nu4mpyo44uki.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "fx/buff_sword_evil.webp",
+   "src": "diffuse.high.en-zazya45gxiqf3bh2gbvgnttjdcgaspt2.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "fx/buff_sword_good.webp",
+   "src": "diffuse.high.en-jbjy7wdyeobzplctrjsngx66ha5goqko.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "fx/catapult_explosion.webp",
+   "src": "diffuse.high.en-hsjleghoglo4fmef2jyuqg4dp2zzu24o.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "fx/heal_effect.webp",
+   "src": "diffuse.high.en-i7m73r4wogocwsff66an43qa5zeykiti.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "fx/muzzle_flash.webp",
+   "src": "diffuse.high.en-kxwy6l5tndbxs5ry5uremuurgkoeizc3.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "fx/note.webp",
+   "src": "diffuse.high.en-dex7s2odz5bqzbyg3woetvs3wcljfvas.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "fx/smoke_puff.webp",
+   "src": "diffuse.high.en-7vl6jx6tiwhm3kpryal3wsvrfehah7oq.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "fx/spark.webp",
+   "src": "diffuse.high.en-mkeo22ggygm4pa4lmvgaaw7fijd64sas.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/broom.webp",
+   "src": "diffuse.high.en-okxogppxetalceh6mp6iqjdryn3ig5ei.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/crossbow.obj",
+   "src": "crossbow-hsbnrkspzyddmzpikajgq2noldz3sdfu.obj",
+   "op": "crlf_a_lf",
+   "sha256": "6559cef7e229bca5f4fd8cadc0bc25cd30a1ca73e1ac6dd23304b8a9b0c6c992"
+  },
+  {
+   "dest": "items/crossbow.obj.txt",
+   "src": "crossbow-hsbnrkspzyddmzpikajgq2noldz3sdfu.obj",
+   "op": "crlf_a_lf",
+   "sha256": "6559cef7e229bca5f4fd8cadc0bc25cd30a1ca73e1ac6dd23304b8a9b0c6c992"
+  },
+  {
+   "dest": "items/crossbow.webp",
+   "src": "diffuse.high.en-rh7gwgnoyocn64wjua4mkkilo6wfxtt5.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/crossbow_heavy.webp",
+   "src": "diffuse.high.en-6sovuil5da3pjioerdje62qldrefoojp.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/fire_sprite.webp",
+   "src": "diffuse.high.en-3brubi7yesnnogd6y7nrua5iatlsvz3a.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/hoe.webp",
+   "src": "diffuse.high.en-dbzdtovija4iqqvhrsyuygixccravfqr.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/iron_fist.obj",
+   "src": "iron_fist-yfsoxu7omrprziwghuhm2uinwerzzl2k.obj",
+   "op": "crlf_a_lf",
+   "sha256": "b965bd3189a94e591c39baee1adebeac8fc96c5e83ce904b3679fe7c30c79383"
+  },
+  {
+   "dest": "items/iron_fist.obj.txt",
+   "src": "iron_fist-yfsoxu7omrprziwghuhm2uinwerzzl2k.obj",
+   "op": "crlf_a_lf",
+   "sha256": "b965bd3189a94e591c39baee1adebeac8fc96c5e83ce904b3679fe7c30c79383"
+  },
+  {
+   "dest": "items/iron_fist.webp",
+   "src": "diffuse.high.en-eod7pr664klop75nghkg3rvh5hqsvq3r.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/knight_shield.obj",
+   "src": "knight_shield-2q6lf3qspkvb2aljuaxessliu344b2zq.obj",
+   "op": "crlf_a_lf",
+   "sha256": "3f0ed09b473f99682e878fe74b41cceb2f0960552ee2d9001d54d6b0b18c4d96"
+  },
+  {
+   "dest": "items/knight_shield.obj.txt",
+   "src": "knight_shield-2q6lf3qspkvb2aljuaxessliu344b2zq.obj",
+   "op": "crlf_a_lf",
+   "sha256": "3f0ed09b473f99682e878fe74b41cceb2f0960552ee2d9001d54d6b0b18c4d96"
+  },
+  {
+   "dest": "items/necktie.webp",
+   "src": "diffuse.high.en-mtthtfgd7es3mv3ohv6t4yxilmxhrzmi.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/peasant_sword.webp",
+   "src": "diffuse.high.en-yjb6q4pej3jcjkyw7ikgsfvyyqtaqs5h.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/peasant_weapon.obj",
+   "src": "peasant_weapon-yaix6ltfxykqkaulqldgpvp4xommbgsg.obj",
+   "op": "crlf_a_lf",
+   "sha256": "369eacddfae599203c8bd2990abccf4d801503ba68505d97c327f316eb7a956b"
+  },
+  {
+   "dest": "items/peasant_weapon.obj.txt",
+   "src": "peasant_weapon-yaix6ltfxykqkaulqldgpvp4xommbgsg.obj",
+   "op": "crlf_a_lf",
+   "sha256": "369eacddfae599203c8bd2990abccf4d801503ba68505d97c327f316eb7a956b"
+  },
+  {
+   "dest": "items/pitch_fork.webp",
+   "src": "diffuse.high.en-wa7s6sntglbtb4vmovjgt6apwgmwnvyi.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/saw.obj",
+   "src": "saw-yem6c7xcgtexh3dyvvggfkczzam6sjh5.obj",
+   "op": "crlf_a_lf",
+   "sha256": "cf27e910a6462e768335988901fff10e2cdf83bb926e493d95b1cb6e1e89e8d7"
+  },
+  {
+   "dest": "items/saw.obj.txt",
+   "src": "saw-yem6c7xcgtexh3dyvvggfkczzam6sjh5.obj",
+   "op": "crlf_a_lf",
+   "sha256": "cf27e910a6462e768335988901fff10e2cdf83bb926e493d95b1cb6e1e89e8d7"
+  },
+  {
+   "dest": "items/saw.webp",
+   "src": "diffuse.high.en-kus7pmtnj7hmctklht3v6c6xbqlw2nnh.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_axe.webp",
+   "src": "diffuse.high.en-sbx7pqybexcdynmlecoce7bblozepywk.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_club.webp",
+   "src": "diffuse.high.en-vddfwcam5evduw2b5qlbyztkl44arpeu.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_glaive.webp",
+   "src": "diffuse.high.en-y7k7zse4dvykmppdyqxrhxhqtxae7zz4.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_hatchet.webp",
+   "src": "diffuse.high.en-bnxnox4r7omikygb3tg5hw7hsacvt4eu.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_head01.webp",
+   "src": "diffuse.high.en-cw7gyzaz4aew65tmq6pvcy4folc2vtcb.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_head02.webp",
+   "src": "diffuse.high.en-adkiwagewkkq2dmsfodesoxcxs7txhra.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_head03.webp",
+   "src": "diffuse.high.en-z6asp7tfhw7mgcd6l4czkk7yxhhhw2gp.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_head04.webp",
+   "src": "diffuse.high.en-e6565ymblf2e4sof2ubkayqhdeynkgap.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_head05.webp",
+   "src": "diffuse.high.en-jpljhlxvksrmj6yboknvamgtp4incx2a.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_head06.webp",
+   "src": "diffuse.high.en-ei2br2afrchctcdia2wqu4kc4e4lgrax.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_mace.webp",
+   "src": "diffuse.high.en-ucnhcq4liwf4mzzktin54zeou67jwv65.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_maul.webp",
+   "src": "diffuse.high.en-remeamtbk7em3u3qhcfvdxdffn5a2hnq.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_mega_glaive.webp",
+   "src": "diffuse.high.en-xw77ewzawosi57tjv2izxvlh3mltqyzy.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_pike.webp",
+   "src": "diffuse.high.en-ygumprbdjar3vrotylyfe6jqg3wpptcl.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_shield01.webp",
+   "src": "diffuse.high.en-43uylgdjqt6lacy4iaicrmsv746uk4bu.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_shield02.webp",
+   "src": "diffuse.high.en-kczpjjgtqhkdzajaxtif7zuyztajhpjm.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_shield03.webp",
+   "src": "diffuse.high.en-n6rduddl2uxogdvl3kdca6ccpj35txof.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_shield04.webp",
+   "src": "diffuse.high.en-yrizegyjxk2duycztubqje5skbdnnlxc.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_shield05.webp",
+   "src": "diffuse.high.en-a5urrv2rpilfsdhcmmacwngl2xrbj5lg.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_shield06.webp",
+   "src": "diffuse.high.en-zv2fk25hpwj3y2lspwebzh3gnl4v4xi2.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_spear.obj",
+   "src": "skeleton_spear-siizbgeh62vp6fl56kylvp6afujseltx.obj",
+   "op": "crlf_a_lf",
+   "sha256": "9f18f5ed7a11e233ed1c865c5fa2d0c21e50ce97024e5f6b43c6eef1588127ab"
+  },
+  {
+   "dest": "items/skeleton_spear.obj.txt",
+   "src": "skeleton_spear-siizbgeh62vp6fl56kylvp6afujseltx.obj",
+   "op": "crlf_a_lf",
+   "sha256": "9f18f5ed7a11e233ed1c865c5fa2d0c21e50ce97024e5f6b43c6eef1588127ab"
+  },
+  {
+   "dest": "items/skeleton_spear.webp",
+   "src": "diffuse.high.en-yusvzzc2jrm6dn7fyngo7mw5gxgfyjvl.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_sword.webp",
+   "src": "diffuse.high.en-h4p2zzhuxh6os37wpgd4xouaymleuxth.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/skeleton_warrior_crossbow_head.obj",
+   "src": "skeleton_warrior_crossbow_head-xlvn22k3ztc7dwwkdciz54kxvmndvptp.obj",
+   "op": "crlf_a_lf",
+   "sha256": "211bd64371ca19da928e90995191d0a20fbf57e79096d42d0188b81e197b779f"
+  },
+  {
+   "dest": "items/skeleton_warrior_crossbow_head.obj.txt",
+   "src": "skeleton_warrior_crossbow_head-xlvn22k3ztc7dwwkdciz54kxvmndvptp.obj",
+   "op": "crlf_a_lf",
+   "sha256": "211bd64371ca19da928e90995191d0a20fbf57e79096d42d0188b81e197b779f"
+  },
+  {
+   "dest": "items/skeleton_warrior_head.obj",
+   "src": "skeleton_warrior_head-ij5ccpdayzl7nnojsdk2nfp2iwzihqis.obj",
+   "op": "crlf_a_lf",
+   "sha256": "5fdc767b7c9d9dfce4d947aaa000bf6b675b237e16b67848970bc745b57de661"
+  },
+  {
+   "dest": "items/skeleton_warrior_head.obj.txt",
+   "src": "skeleton_warrior_head-ij5ccpdayzl7nnojsdk2nfp2iwzihqis.obj",
+   "op": "crlf_a_lf",
+   "sha256": "5fdc767b7c9d9dfce4d947aaa000bf6b675b237e16b67848970bc745b57de661"
+  },
+  {
+   "dest": "items/skeleton_warrior_shield.obj",
+   "src": "skeleton_warrior_shield-q3cxcnasibeocu5hdnixp6hr2ohgiqsm.obj",
+   "op": "crlf_a_lf",
+   "sha256": "9595ebc067e8dfb27f8c0572496df40db5cdd88b013c4c30d4c5304cb5d82d30"
+  },
+  {
+   "dest": "items/skeleton_warrior_shield.obj.txt",
+   "src": "skeleton_warrior_shield-q3cxcnasibeocu5hdnixp6hr2ohgiqsm.obj",
+   "op": "crlf_a_lf",
+   "sha256": "9595ebc067e8dfb27f8c0572496df40db5cdd88b013c4c30d4c5304cb5d82d30"
+  },
+  {
+   "dest": "items/skeleton_warrior_weapon.obj",
+   "src": "skeleton_warrior_weapon-lqtszs26v5pzl3uzagmwsjqdv5mc5rrl.obj",
+   "op": "crlf_a_lf",
+   "sha256": "dd133a169ab0fc0b735a0cc00caf4844eba78082f122a1d3c4b0353fe5b2df37"
+  },
+  {
+   "dest": "items/skeleton_warrior_weapon.obj.txt",
+   "src": "skeleton_warrior_weapon-lqtszs26v5pzl3uzagmwsjqdv5mc5rrl.obj",
+   "op": "crlf_a_lf",
+   "sha256": "dd133a169ab0fc0b735a0cc00caf4844eba78082f122a1d3c4b0353fe5b2df37"
+  },
+  {
+   "dest": "items/standard_spear.obj",
+   "src": "standard_spear-pjw5e5xad6x2sfcldb3bzjmx4qhizaty.obj",
+   "op": "crlf_a_lf",
+   "sha256": "bdb545249ea61f1a565aa02ad9b019f14cbb9085ec57c47a2baff27df56ed8bf"
+  },
+  {
+   "dest": "items/standard_spear.obj.txt",
+   "src": "standard_spear-pjw5e5xad6x2sfcldb3bzjmx4qhizaty.obj",
+   "op": "crlf_a_lf",
+   "sha256": "bdb545249ea61f1a565aa02ad9b019f14cbb9085ec57c47a2baff27df56ed8bf"
+  },
+  {
+   "dest": "items/standard_spear_a.webp",
+   "src": "diffuse.high.en-4lvjztxehfjah6g5tzbb4tu7j4ghn2t3.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/stump.obj",
+   "src": "stump-ldlfq5k27bdklontxxdoywgq74d7ljcz.obj",
+   "op": "crlf_a_lf",
+   "sha256": "489a3d3ad68be4f727d9040a1f67d76befabfa722d1f01b43f5928b9ebd581c3"
+  },
+  {
+   "dest": "items/stump.obj.txt",
+   "src": "stump-ldlfq5k27bdklontxxdoywgq74d7ljcz.obj",
+   "op": "crlf_a_lf",
+   "sha256": "489a3d3ad68be4f727d9040a1f67d76befabfa722d1f01b43f5928b9ebd581c3"
+  },
+  {
+   "dest": "items/stump.webp",
+   "src": "diffuse.high.en-tnjz6g7ebvtkoofnk74behb537secfje.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "items/swordsman_shield.obj",
+   "src": "swordsman_shield-cxromtolm5qolpalcmb2hx3ngxagf7bd.obj",
+   "op": "crlf_a_lf",
+   "sha256": "33fbc069b9077fa283ce46f433d2e75352236d1e6df2bb6f4be5ad1790b414d0"
+  },
+  {
+   "dest": "items/swordsman_shield.obj.txt",
+   "src": "swordsman_shield-cxromtolm5qolpalcmb2hx3ngxagf7bd.obj",
+   "op": "crlf_a_lf",
+   "sha256": "33fbc069b9077fa283ce46f433d2e75352236d1e6df2bb6f4be5ad1790b414d0"
+  },
+  {
+   "dest": "items/swordsman_shield.webp",
+   "src": "diffuse.high.en-kdfz3ru7s2xgulyejlhqovntj5dwbca5.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/backwall_mask_01.webp",
+   "src": "diffuse.high.en-bgddbmef4ujchj24junb5ev2iaittlbq.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/backwall_mask_02.webp",
+   "src": "diffuse.high.en-rxjjpzzipdq3rmfcwjbews7yo4jqllqr.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/backwall_mask_03.webp",
+   "src": "diffuse.high.en-35bh5ozngzyly2kddh5ax4dnja67hgpb.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/bg_part1_bottom.jpg",
+   "src": "diffuse.high.en-2yyy4jygmcoq5voqrd5syegnkrgcmdt7.jpg",
+   "op": "copiar",
+   "sha256": "7d4a3dcc30e42ef10486aa4badc5ee22abf9acc00403f100c59c3f3c945821f0"
+  },
+  {
+   "dest": "map/bg_part1_middle.webp",
+   "src": "diffuse.high.en-wweqmy5a754jtvhhw3arrld6esuxdym6.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/bg_part1_middle_alpha.webp",
+   "src": "diffuse.high.en-qcwdsftfknnrcvlf7nkkth5zwi6m2jpx.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/bg_part1_topleft.webp",
+   "src": "diffuse.high.en-d3izbeq6mbbvb76cejp4z6c7qdnysyh7.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/bg_part1_topright_left.webp",
+   "src": "diffuse.high.en-lkn6ge2dsisn5t4kecialwl3gk56fxzw.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/bg_part1_topright_middle.webp",
+   "src": "diffuse.high.en-ojziikj3uqr7jvz3wrqq5ysjeuakb6nn.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/bg_part1_topright_right.webp",
+   "src": "diffuse.high.en-hf5wbpfztvsaldpveu4bxf5ndftog6r5.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/bg_part2_bottom.jpg",
+   "src": "diffuse.high.en-j2chvhxoiiqxq6zncgi34zyappumd3pn.jpg",
+   "op": "copiar",
+   "sha256": "e84019447632a5f64c0bf7c2f1e01dddfe45f2b804c83f28eb0647201f25ccfa"
+  },
+  {
+   "dest": "map/bg_part2_middle.webp",
+   "src": "diffuse.high.en-todzd2jfmab63tp5l6hmcwggvaspt7kz.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/bg_part2_middle_alpha.webp",
+   "src": "diffuse.high.en-zmiixju5q75fzfiubjlwmdh6or4f7c6i.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/bg_part2_top_left.webp",
+   "src": "diffuse.high.en-m5lwqn2uta4ky5parri3kjdamylo554y.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/bg_part2_top_middle.webp",
+   "src": "diffuse.high.en-tnqicwn3ej7vkisowicaq5savn5htomb.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/bg_part2_top_right.webp",
+   "src": "diffuse.high.en-i4w7dpfge63xwrobznhhfxqndlztsvsd.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/bg_part3.webp",
+   "src": "diffuse.high.en-756pxlemkx3i5k4rnz7gc2nhnl5pkhem.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/fire_sprite.webp",
+   "src": "diffuse.high.en-3brubi7yesnnogd6y7nrua5iatlsvz3a.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/front_gate_mask.webp",
+   "src": "diffuse.high.en-m4lvtbbqdsyoem3j5h6kypba5ziwgesc.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/gate.webp",
+   "src": "diffuse.high.en-xl2vdggf4gqigmsk62244p4y7beuaymm.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/gate_white_flash.webp",
+   "src": "diffuse.high.en-bhusxmzew762z26shumvtpdnfhqi4avo.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/icon_archer.webp",
+   "src": "diffuse.high.en-ji3xhm252hdzo6jsmudwobructiz7oq2.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/icon_blacksmith_warrior.webp",
+   "src": "diffuse.high.en-nkzhocdb5fr3qpu6asqntoeu33gm3vfh.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/icon_generic.webp",
+   "src": "diffuse.high.en-xhkm45ibq2l27lrqrs5aomlsbwrooawu.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/moon.webp",
+   "src": "diffuse.high.en-7ufyqa7tbjfhxnbkdp6ssck6skkouyai.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/pit_closed.webp",
+   "src": "diffuse.high.en-hhvraxngozf5nk3q5le4pbk2gapadsiz.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/pit_open.webp",
+   "src": "diffuse.high.en-fsovdlfesxj6n6r3jp62ppk7diod7zg5.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/pit_overlay.webp",
+   "src": "diffuse.high.en-jupjsqgoik6qozp23higgi2xtuelvn3w.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/tab_inactive.webp",
+   "src": "diffuse.high.en-ea333eeerxr3xjxpeg2ae5rvc6nlsrew.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/wall_mask_01.webp",
+   "src": "diffuse.high.en-3in3cygmg3flozcxmzufdvd6eafwispc.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/wall_mask_02.webp",
+   "src": "diffuse.high.en-bz2l4va7lworfrfwrakjgnil3i2k5avb.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/wall_mask_03.webp",
+   "src": "diffuse.high.en-vavcs2jsg3ibralirgyvqll77xbl5bct.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/wall_mask_04.webp",
+   "src": "diffuse.high.en-hjxjro4cjevcxw6fgaszmsxu4dxbdtqy.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "map/wall_mask_05.webp",
+   "src": "diffuse.high.en-u7wsrhq5z6amtlrla4qvfk7bqthb364v.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "models/archer.glb",
+   "src": "archer-nfgkpj4s6no5udyybiuco2q6qevrt2ho.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/armored_guard.glb",
+   "src": "heavy_swordsman-7lwdlanhkridojfjw5nwq6um3f63r6fr.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/arthur.glb",
+   "src": "arthur-uscu3mulwvl2yinbp4fsmwstss74qt7l.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/ash.glb",
+   "src": "ash-canxe35v5iqwl2ehmxpp7jk7bkdolmb4.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/catapult_explosion_effect.glb",
+   "src": "catapult_explosion_effect-c336lxtm2gse2buzbr4jg7tafbf5saso.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/catapults.glb",
+   "src": "catapult-ygzla4gsvhms5cfkhdzv7cxycgh5u2ej.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/crossbow_skeleton.glb",
+   "src": "skeleton_archer-5jqwahn6cfovregwdb2ghjan6nlv3b2c.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/deathcoaster.glb",
+   "src": "deathcoaster-s4xy6umhuf42ux257wned5qcm6a54d4e.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/drummer_skeleton.glb",
+   "src": "drummer_skeleton-2k2dmozaircr5c7wfmhvoky4wmnbyfve.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/dryad.glb",
+   "src": "dryad-opkhicregdqoz5xuxx55dddu3yoyf37s.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/evil_ash.glb",
+   "src": "evil_ash-qlmggli7b6pq573rcmshp6cssax6t63s.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/evil_sheila.glb",
+   "src": "evil_sheila-as2tgtxebd27azioptd3olqyp2sn2pil.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/flute_skeleton.glb",
+   "src": "flute_skeleton-n42zeny7zm7sufbf5yw6soytvcrvyven.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/flying_book.glb",
+   "src": "evil_book-umiv73t6upcloljh2z6tsskcg7ywfm3b.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/flying_book__evil_book_02.glb",
+   "src": "evil_book-umiv73t6upcloljh2z6tsskcg7ywfm3b.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/henry.glb",
+   "src": "duke_henry-23j2ils6b7muhvbt6fl4oozk2yluu6bn.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/horseback_skeleton.glb",
+   "src": "skeleton_knight-m27mggoyqjud7erz2lz5yq5rvfrcrdgz.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/horseback_skeleton__skeleton_knight_02.glb",
+   "src": "skeleton_knight-m27mggoyqjud7erz2lz5yq5rvfrcrdgz.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/horseman.glb",
+   "src": "knight-h2t345yosfazojrmqwywom6x4vd2j3er.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/inner_wall_archer.glb",
+   "src": "archer-nfgkpj4s6no5udyybiuco2q6qevrt2ho.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/magic_words.glb",
+   "src": "magic_words-wwfth2k6cbejvrlfoc2uw6d54yie7txj.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/mini_ash.glb",
+   "src": "mini_ashes-zgifz6d4q5uwddueet4d7bcnu4zsbpwn.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/peasant.glb",
+   "src": "peasant-b76hpp5sy3kyjedi427eiwlq4fev6ryi.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/pit_monster.glb",
+   "src": "pit_monster-odqfbunfgsvhbkfkmo4ihmorn7dhpoip.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/poof.glb",
+   "src": "poof-nkwqg3qf2imj5fmjczk4tqtlxft5o67e.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/shield_skeleton.glb",
+   "src": "skeleton_siege_shield-dsq2y7cuzekbuigea2uryes6huexstyp.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/shield_skeleton__skeleton_siege_shield_02.glb",
+   "src": "skeleton_siege_shield-dsq2y7cuzekbuigea2uryes6huexstyp.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/shield_skeleton__skeleton_siege_shield_03.glb",
+   "src": "skeleton_siege_shield-dsq2y7cuzekbuigea2uryes6huexstyp.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/smithy.glb",
+   "src": "blacksmith-47ibaxcbihs4tiq6z6nv52lmtncopsdb.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/spear_skeleton.glb",
+   "src": "skeleton_spearman-x7pm5krwteuulktecng5fhalpzeaskph.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/spearman.glb",
+   "src": "spearman-au467as4lo3oaqtqxgpfrfpbb5e4gucf.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/sword_skeleton.glb",
+   "src": "skeleton_warrior-bsbcswspmu6ykekvkxkr6ulcx5ytwd3g.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/swordboy.glb",
+   "src": "sword_boy-spqsfvlxzyrifjwc5p5tdb7ahkm2vlyv.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/swordsman.glb",
+   "src": "swordsman-iczyqfg6exz4nthvg7zftvz4g4n2gfbg.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/torchboy.glb",
+   "src": "torch_boy-ylyywrfuelftm2mfqoqo4orrthcprpnu.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/vortex_book.glb",
+   "src": "vortex_book-27qj3cgbz4ygj67ohbarku6q7q63asmq.gr2",
+   "op": "gr2_a_glb",
+   "sin_invertir_v": true
+  },
+  {
+   "dest": "models/wiseman.glb",
+   "src": "wise_man-uvmbiywbfpqxtrlhdemfylweubtuhctb.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "models/witch.glb",
+   "src": "witch-bzjvv236eypbq2ytbscfkimcq5l2llcz.gr2",
+   "op": "gr2_a_glb"
+  },
+  {
+   "dest": "ui/banner_deadites_win.webp",
+   "src": "diffuse.high.en-iudqb5n7jwim5bffltytzsfvnmnlitoc.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/banner_victory.webp",
+   "src": "diffuse.high.en-5ajfm4irdqndyr2ipopbj5tgu2wgdcxy.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/arrow_volley_button.webp",
+   "src": "diffuse.high.en-ausajzadfqprf3vcsnwhrv6xpmouspdt.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/ash_life_icon.webp",
+   "src": "diffuse.high.en-coiiqvp4n5xqelhlwm6az3oworyjdivr.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/ash_lifebar.webp",
+   "src": "diffuse.high.en-yjrtw4lqzgf5zauyysjo4ectqyvrsjit.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/ash_lifebar_back.webp",
+   "src": "diffuse.high.en-7we7hyghj72twcaccxqnspjyopubc4ej.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/boom_blast.webp",
+   "src": "diffuse.high.en-dtjafolfoqehih5dwdgntfvrufha4cdx.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/catapult_volley_button.webp",
+   "src": "diffuse.high.en-2be6qqrarw3mor2sodbgosbx4mkgvuyz.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/coin.webp",
+   "src": "diffuse.high.en-oxzv4gexzhs7qxbdppludbovper4iekk.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/coin_box.webp",
+   "src": "diffuse.high.en-677wrcpgz2qrviiuu6hsthxeleuums4v.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/continue_button.webp",
+   "src": "diffuse.high.en-dhss4rxixxrmsae5q3knsz6hzoabwsqd.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/danger_popup.webp",
+   "src": "diffuse.high.en-nlmplyrbqenpbv47p6f7seqjc5otnzpu.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/deathcoster_button.webp",
+   "src": "diffuse.high.en-r3u4z6wynwnyfz5ednws3sdzvkulpjpb.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/enemy_progress_back.webp",
+   "src": "diffuse.high.en-zahw4iq237xavcb3uhta6yga2e74fmlg.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/enemy_progress_danger.webp",
+   "src": "diffuse.high.en-5m35ps5uqlbqbgsmj2hvlhpud5la23g6.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/enemy_progress_front.webp",
+   "src": "diffuse.high.en-i6qcplkefslqmhmnguaxiip2a4cogqxi.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/enemy_progress_mid.webp",
+   "src": "diffuse.high.en-acn6yh67qe6rqpl75ki2radf4vfrct7h.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/go_arrow.webp",
+   "src": "diffuse.high.en-zirkvwwnzujzvqqd4nc75pw6zulaaxqg.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_archer.webp",
+   "src": "diffuse.high.en-ji3xhm252hdzo6jsmudwobructiz7oq2.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_arthur.webp",
+   "src": "diffuse.high.en-kozq24i6rwbpjd6n5eyqz4vude7zwkvf.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_ash_upgrade.webp",
+   "src": "diffuse.high.en-yzpfgjgcbbmztn72bi3laak4zshvmdtl.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_blacksmith_warrior.webp",
+   "src": "diffuse.high.en-nkzhocdb5fr3qpu6asqntoeu33gm3vfh.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_blank.webp",
+   "src": "diffuse.high.en-4u4kdoa57sdvxoetdjdjikov3ymei7wy.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_duke_henry.webp",
+   "src": "diffuse.high.en-wc7nyaavmwa26tmqzppyxrydkplzviow.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_generic.webp",
+   "src": "diffuse.high.en-xhkm45ibq2l27lrqrs5aomlsbwrooawu.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_heavy_swordsman.webp",
+   "src": "diffuse.high.en-uzivgjqzdto4otoigd2lmcmhiwzt35js.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_knight.webp",
+   "src": "diffuse.high.en-lf3k7huctuc5sz6qtqbgem3c2qkqql5q.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_peasant.webp",
+   "src": "diffuse.high.en-yqccflykx6vi7ctzt42bjl6uksv5ezjt.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_spearman.webp",
+   "src": "diffuse.high.en-ghqv65gspvnoawi536f46gly2xrbnujf.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_swordboy.webp",
+   "src": "diffuse.high.en-bzf72d4y7al36syb5dbx4xoth3ocx7oa.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_swordsman.webp",
+   "src": "diffuse.high.en-vmrlvzjcbiq2rhrkwnquxk23pp337wx7.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_torchboy.webp",
+   "src": "diffuse.high.en-yid5votiiaah7btfrefiodlgpue2hner.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/icon_wise_man.webp",
+   "src": "diffuse.high.en-bdi2wnfzjipdfj5fblcasat55jtcc3hw.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/iron_bar.webp",
+   "src": "diffuse.high.en-stcupgf5jctxe4e5ds3kj34kk655yayc.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/pause_button.webp",
+   "src": "diffuse.high.en-cipinddp5fldzy2hf6z4kkf6tptyc4md.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/paused.webp",
+   "src": "diffuse.high.en-l2zkvuhvpykg2d64pgqkyqrfzvqw42bj.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/poof.webp",
+   "src": "diffuse.high.en-rnqgjmfs4swatezbt6on34pgcoqvh3gr.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/protect_the_book_icon.webp",
+   "src": "diffuse.high.en-dd5fo76mz2bo4qmbhfs54xrqch676b34.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/quit_button.webp",
+   "src": "diffuse.high.en-oanq2ozlxrpox6x7ql5ev44tqi4priqn.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/restart.webp",
+   "src": "diffuse.high.en-5727iydeovzy56lpt3egrh2e3wlyhdkz.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/resume_button.webp",
+   "src": "diffuse.high.en-zhyuse6hm36zplm2oqnm4s44ba6kh26i.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/selection_box.webp",
+   "src": "diffuse.high.en-jjay6o47ibmcf5fynu3fotsx4q5lk3zo.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/smith_bar.webp",
+   "src": "diffuse.high.en-5gfg3sw7o5vnu672bwcqg3qxlxjgsjej.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/smith_bar_back.webp",
+   "src": "diffuse.high.en-mow67tsby3miltcm4isrwqwfr5eh5ztv.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/smith_button.webp",
+   "src": "diffuse.high.en-4ypjk6b56zpcp5pz3hq4g7bm3cu4yc26.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/smith_button_glow.webp",
+   "src": "diffuse.high.en-nqwfv743zdfgbblqbivwhyzup5f62lw6.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/smith_upgrade_bar.webp",
+   "src": "diffuse.high.en-plw2drybgvwq5slwscldso6lkol2elxc.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/super_boomstick_button.webp",
+   "src": "diffuse.high.en-yhb3hlcy72fmsunxjdnr7fk4xefibyz4.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/tutorial_arrow.webp",
+   "src": "diffuse.high.en-ckpzujgdfcmdqe5zg4kmc42tyrffovat.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/tutorial_box.webp",
+   "src": "diffuse.high.en-davmhvrmkho4gt4yjfdocm7mqgtmx6y7.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/tutorial_circle.webp",
+   "src": "diffuse.high.en-ehhunzrpt2vmmpa7ouaiqykdog5ab77o.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/ui_blood_overlay.webp",
+   "src": "diffuse.high.en-ihcqprgbsb3ll4rwxw6nmluw2c4rnnep.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/vortex_button.webp",
+   "src": "diffuse.high.en-mcoqyw6gspuyhecn7b5xyutzfo7csc57.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/hud/words_button.webp",
+   "src": "diffuse.high.en-gjkftt3yfa33p56si77genrrllsszhj2.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/icon_blacksmith_upgrade.webp",
+   "src": "diffuse.high.en-l35snqrzpwd5eq5ev66d7rypt5gnzxxe.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/icon_book_gate_upgrade.webp",
+   "src": "diffuse.high.en-4nfyeinojz2npfdf5v6vgsiuepgagzdo.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/icon_pit_upgrade.webp",
+   "src": "diffuse.high.en-wjugxeoj6xxkmf73ixmbyftztwk2pyuq.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/icon_wall_archers_upgrade.webp",
+   "src": "diffuse.high.en-gmju4teft2ark4phkamnzm5k3zlife5z.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/icon_wall_catapult_upgrade.webp",
+   "src": "diffuse.high.en-htet2fz6bif2gusdngl355t5aaumc33q.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/arrow_volly_upgrade.webp",
+   "src": "diffuse.high.en-ep6rny6cbhb4le2hvf2hbilygp6tcqdr.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/attack_icon.webp",
+   "src": "diffuse.high.en-xennmuaykfjr2kuqjvabr5diejmk7h26.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/back_button.webp",
+   "src": "diffuse.high.en-b7xlzdk2da276ggmwgpklwbyp6umihs4.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/boomstick_icon.webp",
+   "src": "diffuse.high.en-gl64on7qfvh5fitnqib25u5wry7cw5ta.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/castle_front_background.webp",
+   "src": "diffuse.high.en-3dk2t3trr366n3pv4xxyecfmm6nuwjut.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/castle_front_mask.webp",
+   "src": "diffuse.high.en-on62tbbdykoejkta2j7snnwdl3langfp.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/catapult_volley_upgrade.webp",
+   "src": "diffuse.high.en-ad3x63jvzxuos7kgdsuzzhhlzr25uv33.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/chainsaw_icon.webp",
+   "src": "diffuse.high.en-ujmh3xj4filihljv5bedem5lbhc6mfjp.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/chainsaw_upgrade.webp",
+   "src": "diffuse.high.en-f5ov7vh3o643fuo4ukj2pw6yafjhy3xk.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/check.webp",
+   "src": "diffuse.high.en-lm5bx2tgtyj5dngdfleegonddrr2o6tp.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/coin.webp",
+   "src": "diffuse.high.en-oxzv4gexzhs7qxbdppludbovper4iekk.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/credits_button.webp",
+   "src": "diffuse.high.en-za2fzier24qybja4s77jm6zdm6523fvn.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/deathcoster_upgrade.webp",
+   "src": "diffuse.high.en-dlluea6dehtnxjynxgbkopqkwer57ut5.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/endless_button.webp",
+   "src": "diffuse.high.en-afum4dkwllqepris5kg33xkietiuh2sr.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/gold_box.webp",
+   "src": "diffuse.high.en-jl5zhdwhlrbgjlbanuwsshz2zjv6x7pq.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/granny_logo.webp",
+   "src": "diffuse.high.en-tiy2axthvmkfbrvkx6z7pkfnk4vni3dp.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/heal_icon.webp",
+   "src": "diffuse.high.en-3cyywmvy2mioomh32dgddop4hb5yr2ek.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/health_icon.webp",
+   "src": "diffuse.high.en-x2la7frpxwhpuntpuu5oqlz7gtk7bohz.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/icon_boomstick_blast_upgrade.webp",
+   "src": "diffuse.high.en-bb52cpd7ubdyqk3c4urxvzn73uckfgcs.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/icon_vortex_upgrade.webp",
+   "src": "diffuse.high.en-yrmfimx3z73a2kxjki6w3kacn4mbrsok.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/icon_words_upgrade.webp",
+   "src": "diffuse.high.en-zk7qnrkrxrzcjkw36lzt73xcqbpz5aod.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/intro_button.webp",
+   "src": "diffuse.high.en-4ottqagaapcayqmbypka3u7ggtnxwukw.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/iron_fist_icon.webp",
+   "src": "diffuse.high.en-aeehegebkafyitztclevt2h5nuj3u6xs.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/legal_button.webp",
+   "src": "diffuse.high.en-26n2ux6lsfywlozejrx7n6kksqi6tjty.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/locked_icon.webp",
+   "src": "diffuse.high.en-dildhzk3ht3pn2juej3tyinsm7uh5wwm.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/logo.webp",
+   "src": "diffuse.high.en-jrsohqz6cjvojjnimekw36664vosrapm.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/menu_button.webp",
+   "src": "diffuse.high.en-m7tccnrg7w3koktryvqfmzk33zyz7gap.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/metal_fist_upgrade.webp",
+   "src": "diffuse.high.en-cwfcwoykq34zpgpi6fk45x7fyxiu6bcc.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/mgm_logo_bw.webp",
+   "src": "diffuse.high.en-mvp65atm2v4u2i326fvvez6p7izj4xdb.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/music_button.webp",
+   "src": "diffuse.high.en-pdrosffembtls2av3pjqb3yx2yjy5es6.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/new_plaque.webp",
+   "src": "diffuse.high.en-7v65dczfyumw2rgfdufck5myj2t44r23.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/options_button.webp",
+   "src": "diffuse.high.en-cy7ep7o4f6mbapw2aduihnwtjr4yyg5i.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/options_screen_bg.webp",
+   "src": "diffuse.high.en-kv3jb4ru74kedesqkt4wsyet42l2lx35.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/play_button.webp",
+   "src": "diffuse.high.en-co34b25gpou6mgfmki4bgxrokuwlt7ry.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/reset_game_button.webp",
+   "src": "diffuse.high.en-t6dpv4sqcfooa5kbyjwcvyyra366kmwc.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/restore_purchases_button.webp",
+   "src": "diffuse.high.en-wtuoxhwt5b5qsaf44wpqndikinkwcybg.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/scroll_bar.webp",
+   "src": "diffuse.high.en-jbxppfnn77q323i3aaforwjgnevzvy4c.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/scroll_controll.webp",
+   "src": "diffuse.high.en-fq7j33wmrbu44klvw5wqiuoi4k3zhnoc.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/scroll_region.webp",
+   "src": "diffuse.high.en-vm3ne4chov2q7u25wrlvmneg6g7oejep.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/sound_button.webp",
+   "src": "diffuse.high.en-o26zvpyyl2cngtdekdi2pdmzu67al7it.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/tab_active.webp",
+   "src": "diffuse.high.en-77hc4j5wj5jqx45lflrjydyhftqxknjq.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/tab_inactive.webp",
+   "src": "diffuse.high.en-ea333eeerxr3xjxpeg2ae5rvc6nlsrew.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/troop_icon.webp",
+   "src": "diffuse.high.en-v2gy2mnotfp22megfisduqxu4q65jn5p.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/upgrade_background.webp",
+   "src": "diffuse.high.en-o4nxtctqjwg25djalkw54vq7byrydpxq.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/upgrade_box.webp",
+   "src": "diffuse.high.en-d6ej7xl6khribshmi2rmvegjkxygqmx2.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/upgrade_button_blank.webp",
+   "src": "diffuse.high.en-eety6df7x6oevcmdh6plcehwfjpdmusz.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/upgrade_gold_coin.webp",
+   "src": "diffuse.high.en-7fsfkml2zmug7nxtxes66dy6ugcgnr52.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "ui/menu/x_button.webp",
+   "src": "diffuse.high.en-ip6uzqhyjkkcq7in32odituyjvhlysrw.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/archer.webp",
+   "src": "diffuse.high.en-g6vxf5oakfh2mowxfdqs5pj7in4qkjwc.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/armored_guard.webp",
+   "src": "diffuse.high.en-jscxitqhpwmgx2xhwxd72cnzruj4vn3z.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/arthur.webp",
+   "src": "diffuse.high.en-7lmc4briwlv6rojbcidvu3tffs3nuh3i.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/ash.webp",
+   "src": "diffuse.high.en-noskon3fmiy72mmfhy5egzb6ayxyg425.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/catapults.webp",
+   "src": "diffuse.high.en-gtnd5iynpp4dak3j6qscgglezjzeujnv.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/crossbow_skeleton.webp",
+   "src": "diffuse.high.en-wyz6jfpnoqw5ec7j2hzk4x2zz2pdr6on.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/deathcoaster.webp",
+   "src": "diffuse.high.en-xog2spstf4ixodfibukn4skfhcvxx7cg.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/drummer_skeleton.webp",
+   "src": "diffuse.high.en-wd7mwunfbllhdag7rtj7bjors7wto6jt.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/dryad.webp",
+   "src": "diffuse.high.en-abjhce3psbds5lbcvynytws2dsumd6ep.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/evil_ash.webp",
+   "src": "diffuse.high.en-wv7xsdauetobuluxfuoai2a27vv77fwj.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/evil_sheila.webp",
+   "src": "diffuse.high.en-langv4vkdli7rrfrnzyzh3qkkk5oto5y.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/flute_skeleton.webp",
+   "src": "diffuse.high.en-sv3buguy5i55c3is3jp3okahlsopbjzo.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/flying_book.webp",
+   "src": "diffuse.high.en-dszlufh2u2aqmlb7vvbslsjpnje66j7f.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/flying_book__evil_book_02.webp",
+   "src": "diffuse.high.en-ncir42xuupvw24yzpcmve3mkcmnaji34.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/henry.webp",
+   "src": "diffuse.high.en-e6o5d2wsmimpx5jliddwkyhj33ttf5l5.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/horseback_skeleton.webp",
+   "src": "diffuse.high.en-4v5bpkaeobcvjtxiint7bqdcgkn5uapv.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/horseback_skeleton__skeleton_knight_02.webp",
+   "src": "diffuse.high.en-rhjzsazey5yw5us6vd42332frkhhjpx4.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/horseman.webp",
+   "src": "diffuse.high.en-544tkpx7rjdreffbelgou7zmgvfxwlqa.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/inner_wall_archer.webp",
+   "src": "diffuse.high.en-g6vxf5oakfh2mowxfdqs5pj7in4qkjwc.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/magic_words.webp",
+   "src": "diffuse.high.en-2sph62wxx6xkbwsdyc2l55srn3bn4bw5.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/mini_ash.webp",
+   "src": "diffuse.high.en-4o3wm7ureijity2ylv4ekm7hg3gzszbn.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/peasant.webp",
+   "src": "diffuse.high.en-ywuytsguh4maho4ux3n7y7osaf54ixdf.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/pit_monster.webp",
+   "src": "diffuse.high.en-l6ijvwjgseqz27iwoh4fighb3jddspwx.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/poof.webp",
+   "src": "diffuse.high.en-rnqgjmfs4swatezbt6on34pgcoqvh3gr.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/shield_skeleton.webp",
+   "src": "diffuse.high.en-ykeqvtykaxrnrr7ycagomm2dphuxaig5.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/shield_skeleton__skeleton_siege_shield_02.webp",
+   "src": "diffuse.high.en-ofl5z6iajxqtryhnnyw44uodjntdl5x6.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/shield_skeleton__skeleton_siege_shield_03.webp",
+   "src": "diffuse.high.en-t4ypn4upqzsqx2jzvqmuttzqcjm4urdp.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/smithy.webp",
+   "src": "diffuse.high.en-ubagkgxseqqxntoy6hzkjpqp7ee4wdlt.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/spear_skeleton.webp",
+   "src": "diffuse.high.en-bmmmukrl3mxrpr4ahn5rtsgoyxsblytz.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/spearman.webp",
+   "src": "diffuse.high.en-hlxijv7iykoficza6stn442pu7bbgxj5.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/sword_skeleton.webp",
+   "src": "diffuse.high.en-vya7sbmrgcpydqznhdiakjgs2yx54hia.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/swordboy.webp",
+   "src": "diffuse.high.en-j6tgkrskh4jppcikryexhestcarqprjd.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/swordsman.webp",
+   "src": "diffuse.high.en-z33mgddgbpqvltffxi6fkwx3pe3isoko.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/torchboy.webp",
+   "src": "diffuse.high.en-kgdggvm3fvitra7zmfv657ojq327r6c5.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/vortex_book.webp",
+   "src": "diffuse.high.en-734pm4jlo3fqozrtzjy5tzt2ulmi3lv2.png",
+   "op": "png_a_webp",
+   "voltear_v": true
+  },
+  {
+   "dest": "units/wiseman.webp",
+   "src": "diffuse.high.en-lasjxvahbiaw33fnwhoos6hqlg6ua5zu.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "units/witch.webp",
+   "src": "diffuse.high.en-mge6yp2atznyzn7n3egpqkmog4n3rstv.png",
+   "op": "png_a_webp"
+  },
+  {
+   "dest": "video/aod_intro.ogv",
+   "src": "res/raw/retina.mp4",
+   "op": "mp4_a_ogv"
+  },
+  {
+   "dest": "../export/ios/icon_1024.png",
+   "src": "diffuse.high.en-jrsohqz6cjvojjnimekw36664vosrapm.png",
+   "op": "icono_png"
+  },
+  {
+   "dest": "../icon.ico",
+   "src": "diffuse.high.en-jrsohqz6cjvojjnimekw36664vosrapm.png",
+   "op": "icono_ico"
+  }
+ ],
+ "horneados": [
+  "debris/crossbow_skeleton/bicep_right.webp",
+  "debris/crossbow_skeleton/bicep_right01.webp",
+  "debris/crossbow_skeleton/foot_left.webp",
+  "debris/crossbow_skeleton/foot_right.webp",
+  "debris/crossbow_skeleton/forearm_right.webp",
+  "debris/crossbow_skeleton/head__he1.webp",
+  "debris/crossbow_skeleton/head__he2.webp",
+  "debris/crossbow_skeleton/head__he3.webp",
+  "debris/crossbow_skeleton/leg_left.webp",
+  "debris/crossbow_skeleton/leg_right.webp",
+  "debris/crossbow_skeleton/torso.webp",
+  "debris/drummer_skeleton/bicep_left.webp",
+  "debris/drummer_skeleton/bicep_right.webp",
+  "debris/drummer_skeleton/drum_stick_left.webp",
+  "debris/drummer_skeleton/drum_stick_right.webp",
+  "debris/drummer_skeleton/foot_left.webp",
+  "debris/drummer_skeleton/foot_right.webp",
+  "debris/drummer_skeleton/hand_left.webp",
+  "debris/drummer_skeleton/hand_right.webp",
+  "debris/drummer_skeleton/head.webp",
+  "debris/drummer_skeleton/shin_left.webp",
+  "debris/drummer_skeleton/shin_right.webp",
+  "debris/drummer_skeleton/torso.webp",
+  "debris/flute_skeleton/bicep_left.webp",
+  "debris/flute_skeleton/bicep_right.webp",
+  "debris/flute_skeleton/finger01.webp",
+  "debris/flute_skeleton/finger02.webp",
+  "debris/flute_skeleton/finger03.webp",
+  "debris/flute_skeleton/finger04.webp",
+  "debris/flute_skeleton/finger05.webp",
+  "debris/flute_skeleton/finger06.webp",
+  "debris/flute_skeleton/flute.webp",
+  "debris/flute_skeleton/foot_left.webp",
+  "debris/flute_skeleton/foot_right.webp",
+  "debris/flute_skeleton/forearm_left.webp",
+  "debris/flute_skeleton/forearm_right.webp",
+  "debris/flute_skeleton/head.webp",
+  "debris/flute_skeleton/leg_left.webp",
+  "debris/flute_skeleton/leg_right.webp",
+  "debris/flute_skeleton/torso.webp",
+  "debris/horseback_skeleton/Plane01.webp",
+  "debris/horseback_skeleton/Plane02.webp",
+  "debris/horseback_skeleton/Plane03.webp",
+  "debris/horseback_skeleton/Plane04.webp",
+  "debris/horseback_skeleton/Plane05.webp",
+  "debris/horseback_skeleton/Plane08.webp",
+  "debris/horseback_skeleton/Plane09.webp",
+  "debris/horseback_skeleton/Plane11.webp",
+  "debris/horseback_skeleton/Plane15.webp",
+  "debris/horseback_skeleton/Plane16.webp",
+  "debris/horseback_skeleton/Plane17.webp",
+  "debris/horseback_skeleton/Plane18.webp",
+  "debris/horseback_skeleton/Plane19.webp",
+  "debris/horseback_skeleton/Plane20.webp",
+  "debris/horseback_skeleton/Plane21.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane01.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane02.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane03.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane04.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane05.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane08.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane09.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane11.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane15.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane16.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane17.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane18.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane19.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane20.webp",
+  "debris/horseback_skeleton__skeleton_knight_02/Plane21.webp",
+  "debris/shield_skeleton/bicep_left.webp",
+  "debris/shield_skeleton/foot_left.webp",
+  "debris/shield_skeleton/foot_right.webp",
+  "debris/shield_skeleton/forearm_left.webp",
+  "debris/shield_skeleton/head.webp",
+  "debris/shield_skeleton/leg_left.webp",
+  "debris/shield_skeleton/leg_right.webp",
+  "debris/shield_skeleton/siege_shield_left.webp",
+  "debris/shield_skeleton/siege_shield_right.webp",
+  "debris/shield_skeleton/torso.webp",
+  "debris/shield_skeleton/wheel_left.webp",
+  "debris/shield_skeleton/wheel_right.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_02/bicep_left.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_02/foot_left.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_02/foot_right.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_02/forearm_left.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_02/head.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_02/leg_left.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_02/leg_right.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_02/siege_shield_left.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_02/siege_shield_right.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_02/torso.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_02/wheel_left.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_02/wheel_right.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_03/bicep_left.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_03/foot_left.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_03/foot_right.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_03/forearm_left.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_03/head.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_03/leg_left.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_03/leg_right.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_03/siege_shield_left.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_03/siege_shield_right.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_03/torso.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_03/wheel_left.webp",
+  "debris/shield_skeleton__skeleton_siege_shield_03/wheel_right.webp",
+  "debris/spear_skeleton/bicep_left.webp",
+  "debris/spear_skeleton/bicep_right.webp",
+  "debris/spear_skeleton/foot_left.webp",
+  "debris/spear_skeleton/foot_right.webp",
+  "debris/spear_skeleton/forearm_left.webp",
+  "debris/spear_skeleton/forearm_right.webp",
+  "debris/spear_skeleton/head__he1.webp",
+  "debris/spear_skeleton/head__he2.webp",
+  "debris/spear_skeleton/head__he3.webp",
+  "debris/spear_skeleton/head__he4.webp",
+  "debris/spear_skeleton/leg_left.webp",
+  "debris/spear_skeleton/leg_right.webp",
+  "debris/spear_skeleton/torso.webp",
+  "debris/sword_skeleton/bicep_right.webp",
+  "debris/sword_skeleton/foot_left.webp",
+  "debris/sword_skeleton/foot_right.webp",
+  "debris/sword_skeleton/forearm_right.webp",
+  "debris/sword_skeleton/head__he1_sh1.webp",
+  "debris/sword_skeleton/head__he2_sh2.webp",
+  "debris/sword_skeleton/head__he3_sh3.webp",
+  "debris/sword_skeleton/head__he4_sh4.webp",
+  "debris/sword_skeleton/head__he5_sh5.webp",
+  "debris/sword_skeleton/head__he6_sh6.webp",
+  "debris/sword_skeleton/leg_left.webp",
+  "debris/sword_skeleton/leg_right.webp",
+  "debris/sword_skeleton/torso.webp",
+  "unit_frames/archer/attack_a.webp",
+  "unit_frames/archer/damage.webp",
+  "unit_frames/archer/die.webp",
+  "unit_frames/archer/idle.webp",
+  "unit_frames/archer/walk.webp",
+  "unit_frames/archer/win.webp",
+  "unit_frames/armored_guard/attack_a.webp",
+  "unit_frames/armored_guard/attack_b.webp",
+  "unit_frames/armored_guard/damage.webp",
+  "unit_frames/armored_guard/die.webp",
+  "unit_frames/armored_guard/idle.webp",
+  "unit_frames/armored_guard/walk.webp",
+  "unit_frames/armored_guard/win.webp",
+  "unit_frames/arthur/attack_a.webp",
+  "unit_frames/arthur/attack_b.webp",
+  "unit_frames/arthur/damage.webp",
+  "unit_frames/arthur/die.webp",
+  "unit_frames/arthur/idle.webp",
+  "unit_frames/arthur/walk.webp",
+  "unit_frames/arthur/win.webp",
+  "unit_frames/ash/attack_a.webp",
+  "unit_frames/ash/attack_b.webp",
+  "unit_frames/ash/attack_c.webp",
+  "unit_frames/ash/cast.webp",
+  "unit_frames/ash/die.webp",
+  "unit_frames/ash/idle.webp",
+  "unit_frames/ash/walk.webp",
+  "unit_frames/ash__fist/attack_a.webp",
+  "unit_frames/ash__fist/attack_b.webp",
+  "unit_frames/ash__fist/attack_c.webp",
+  "unit_frames/ash__fist/cast.webp",
+  "unit_frames/ash__fist/die.webp",
+  "unit_frames/ash__fist/idle.webp",
+  "unit_frames/ash__fist/walk.webp",
+  "unit_frames/ash__saw/attack_a.webp",
+  "unit_frames/ash__saw/attack_b.webp",
+  "unit_frames/ash__saw/attack_c.webp",
+  "unit_frames/ash__saw/cast.webp",
+  "unit_frames/ash__saw/die.webp",
+  "unit_frames/ash__saw/idle.webp",
+  "unit_frames/ash__saw/walk.webp",
+  "unit_frames/catapults/attack_a.webp",
+  "unit_frames/catapults/idle.webp",
+  "unit_frames/crossbow_skeleton/attack_a.webp",
+  "unit_frames/crossbow_skeleton/damage.webp",
+  "unit_frames/crossbow_skeleton/die.webp",
+  "unit_frames/crossbow_skeleton/idle.webp",
+  "unit_frames/crossbow_skeleton/walk.webp",
+  "unit_frames/crossbow_skeleton/win.webp",
+  "unit_frames/crossbow_skeleton__he1/attack_a.webp",
+  "unit_frames/crossbow_skeleton__he1/damage.webp",
+  "unit_frames/crossbow_skeleton__he1/die.webp",
+  "unit_frames/crossbow_skeleton__he1/idle.webp",
+  "unit_frames/crossbow_skeleton__he1/walk.webp",
+  "unit_frames/crossbow_skeleton__he1/win.webp",
+  "unit_frames/crossbow_skeleton__he1__nohead/attack_a.webp",
+  "unit_frames/crossbow_skeleton__he1__nohead/damage.webp",
+  "unit_frames/crossbow_skeleton__he1__nohead/idle.webp",
+  "unit_frames/crossbow_skeleton__he1__nohead/walk.webp",
+  "unit_frames/crossbow_skeleton__he1__nohead/win.webp",
+  "unit_frames/crossbow_skeleton__he2/attack_a.webp",
+  "unit_frames/crossbow_skeleton__he2/damage.webp",
+  "unit_frames/crossbow_skeleton__he2/die.webp",
+  "unit_frames/crossbow_skeleton__he2/idle.webp",
+  "unit_frames/crossbow_skeleton__he2/walk.webp",
+  "unit_frames/crossbow_skeleton__he2/win.webp",
+  "unit_frames/crossbow_skeleton__he2__nohead/attack_a.webp",
+  "unit_frames/crossbow_skeleton__he2__nohead/damage.webp",
+  "unit_frames/crossbow_skeleton__he2__nohead/idle.webp",
+  "unit_frames/crossbow_skeleton__he2__nohead/walk.webp",
+  "unit_frames/crossbow_skeleton__he2__nohead/win.webp",
+  "unit_frames/crossbow_skeleton__he3/attack_a.webp",
+  "unit_frames/crossbow_skeleton__he3/damage.webp",
+  "unit_frames/crossbow_skeleton__he3/die.webp",
+  "unit_frames/crossbow_skeleton__he3/idle.webp",
+  "unit_frames/crossbow_skeleton__he3/walk.webp",
+  "unit_frames/crossbow_skeleton__he3/win.webp",
+  "unit_frames/crossbow_skeleton__he3__nohead/attack_a.webp",
+  "unit_frames/crossbow_skeleton__he3__nohead/damage.webp",
+  "unit_frames/crossbow_skeleton__he3__nohead/idle.webp",
+  "unit_frames/crossbow_skeleton__he3__nohead/walk.webp",
+  "unit_frames/crossbow_skeleton__he3__nohead/win.webp",
+  "unit_frames/deathcoaster/bind.webp",
+  "unit_frames/deathcoaster/die.webp",
+  "unit_frames/deathcoaster/walk.webp",
+  "unit_frames/drummer_skeleton/attack_a.webp",
+  "unit_frames/drummer_skeleton/damage.webp",
+  "unit_frames/drummer_skeleton/die.webp",
+  "unit_frames/drummer_skeleton/idle.webp",
+  "unit_frames/drummer_skeleton/walk.webp",
+  "unit_frames/drummer_skeleton/win.webp",
+  "unit_frames/dryad/attack_a.webp",
+  "unit_frames/dryad/attack_b.webp",
+  "unit_frames/dryad/damage.webp",
+  "unit_frames/dryad/die.webp",
+  "unit_frames/dryad/idle.webp",
+  "unit_frames/dryad/walk.webp",
+  "unit_frames/dryad/win.webp",
+  "unit_frames/evil_ash/attack_a.webp",
+  "unit_frames/evil_ash/attack_b.webp",
+  "unit_frames/evil_ash/damage.webp",
+  "unit_frames/evil_ash/die.webp",
+  "unit_frames/evil_ash/idle.webp",
+  "unit_frames/evil_ash/walk.webp",
+  "unit_frames/evil_ash/win.webp",
+  "unit_frames/evil_sheila/attack_a.webp",
+  "unit_frames/evil_sheila/attack_b.webp",
+  "unit_frames/evil_sheila/damage.webp",
+  "unit_frames/evil_sheila/die.webp",
+  "unit_frames/evil_sheila/idle.webp",
+  "unit_frames/evil_sheila/walk.webp",
+  "unit_frames/evil_sheila/win.webp",
+  "unit_frames/flute_skeleton/attack_a.webp",
+  "unit_frames/flute_skeleton/damage.webp",
+  "unit_frames/flute_skeleton/die.webp",
+  "unit_frames/flute_skeleton/idle.webp",
+  "unit_frames/flute_skeleton/walk.webp",
+  "unit_frames/flute_skeleton/win.webp",
+  "unit_frames/flying_book/attack_a.webp",
+  "unit_frames/flying_book/attack_b.webp",
+  "unit_frames/flying_book/attackb.webp",
+  "unit_frames/flying_book/damage.webp",
+  "unit_frames/flying_book/die.webp",
+  "unit_frames/flying_book/idle.webp",
+  "unit_frames/flying_book/walk.webp",
+  "unit_frames/flying_book/win.webp",
+  "unit_frames/flying_book__evil_book_02/attack_a.webp",
+  "unit_frames/flying_book__evil_book_02/attack_b.webp",
+  "unit_frames/flying_book__evil_book_02/attackb.webp",
+  "unit_frames/flying_book__evil_book_02/damage.webp",
+  "unit_frames/flying_book__evil_book_02/die.webp",
+  "unit_frames/flying_book__evil_book_02/idle.webp",
+  "unit_frames/flying_book__evil_book_02/walk.webp",
+  "unit_frames/flying_book__evil_book_02/win.webp",
+  "unit_frames/henry/attack_a.webp",
+  "unit_frames/henry/attack_b.webp",
+  "unit_frames/henry/damage.webp",
+  "unit_frames/henry/die.webp",
+  "unit_frames/henry/idle.webp",
+  "unit_frames/henry/walk.webp",
+  "unit_frames/henry/win.webp",
+  "unit_frames/horseback_skeleton/attack_a.webp",
+  "unit_frames/horseback_skeleton/attack_b.webp",
+  "unit_frames/horseback_skeleton/damage.webp",
+  "unit_frames/horseback_skeleton/die.webp",
+  "unit_frames/horseback_skeleton/idle.webp",
+  "unit_frames/horseback_skeleton/walk.webp",
+  "unit_frames/horseback_skeleton/win.webp",
+  "unit_frames/horseback_skeleton__skeleton_knight_02/attack_a.webp",
+  "unit_frames/horseback_skeleton__skeleton_knight_02/attack_b.webp",
+  "unit_frames/horseback_skeleton__skeleton_knight_02/damage.webp",
+  "unit_frames/horseback_skeleton__skeleton_knight_02/die.webp",
+  "unit_frames/horseback_skeleton__skeleton_knight_02/idle.webp",
+  "unit_frames/horseback_skeleton__skeleton_knight_02/walk.webp",
+  "unit_frames/horseback_skeleton__skeleton_knight_02/win.webp",
+  "unit_frames/horseman/attack_a.webp",
+  "unit_frames/horseman/attack_b.webp",
+  "unit_frames/horseman/damage.webp",
+  "unit_frames/horseman/die.webp",
+  "unit_frames/horseman/idle.webp",
+  "unit_frames/horseman/walk.webp",
+  "unit_frames/horseman/win.webp",
+  "unit_frames/inner_wall_archer/attack_a.webp",
+  "unit_frames/inner_wall_archer/damage.webp",
+  "unit_frames/inner_wall_archer/die.webp",
+  "unit_frames/inner_wall_archer/idle.webp",
+  "unit_frames/inner_wall_archer/walk.webp",
+  "unit_frames/inner_wall_archer/win.webp",
+  "unit_frames/mini_ash/attack_a.webp",
+  "unit_frames/mini_ash/attack_b.webp",
+  "unit_frames/mini_ash/damage.webp",
+  "unit_frames/mini_ash/die.webp",
+  "unit_frames/mini_ash/idle.webp",
+  "unit_frames/mini_ash/walk.webp",
+  "unit_frames/mini_ash/win.webp",
+  "unit_frames/peasant/attack_a.webp",
+  "unit_frames/peasant/attack_b.webp",
+  "unit_frames/peasant/damage.webp",
+  "unit_frames/peasant/die.webp",
+  "unit_frames/peasant/idle.webp",
+  "unit_frames/peasant/walk.webp",
+  "unit_frames/peasant/win.webp",
+  "unit_frames/pit_monster/attack_a.webp",
+  "unit_frames/pit_monster/attack_b.webp",
+  "unit_frames/pit_monster/bind.webp",
+  "unit_frames/pit_monster/damage.webp",
+  "unit_frames/pit_monster/die.webp",
+  "unit_frames/pit_monster/walk.webp",
+  "unit_frames/pit_monster/win.webp",
+  "unit_frames/shield_skeleton/attack_a.webp",
+  "unit_frames/shield_skeleton/damage.webp",
+  "unit_frames/shield_skeleton/die.webp",
+  "unit_frames/shield_skeleton/idle.webp",
+  "unit_frames/shield_skeleton/walk.webp",
+  "unit_frames/shield_skeleton__skeleton_siege_shield_02/attack_a.webp",
+  "unit_frames/shield_skeleton__skeleton_siege_shield_02/damage.webp",
+  "unit_frames/shield_skeleton__skeleton_siege_shield_02/die.webp",
+  "unit_frames/shield_skeleton__skeleton_siege_shield_02/idle.webp",
+  "unit_frames/shield_skeleton__skeleton_siege_shield_02/walk.webp",
+  "unit_frames/shield_skeleton__skeleton_siege_shield_03/attack_a.webp",
+  "unit_frames/shield_skeleton__skeleton_siege_shield_03/damage.webp",
+  "unit_frames/shield_skeleton__skeleton_siege_shield_03/die.webp",
+  "unit_frames/shield_skeleton__skeleton_siege_shield_03/idle.webp",
+  "unit_frames/shield_skeleton__skeleton_siege_shield_03/walk.webp",
+  "unit_frames/smithy/attack_a.webp",
+  "unit_frames/smithy/damage.webp",
+  "unit_frames/smithy/die.webp",
+  "unit_frames/smithy/hammertime.webp",
+  "unit_frames/smithy/idle.webp",
+  "unit_frames/smithy/walk.webp",
+  "unit_frames/smithy/win.webp",
+  "unit_frames/spear_skeleton/attack_a.webp",
+  "unit_frames/spear_skeleton/attack_b.webp",
+  "unit_frames/spear_skeleton/damage.webp",
+  "unit_frames/spear_skeleton/die.webp",
+  "unit_frames/spear_skeleton/idle.webp",
+  "unit_frames/spear_skeleton/walk.webp",
+  "unit_frames/spear_skeleton/win.webp",
+  "unit_frames/spear_skeleton__he1/attack_a.webp",
+  "unit_frames/spear_skeleton__he1/attack_b.webp",
+  "unit_frames/spear_skeleton__he1/damage.webp",
+  "unit_frames/spear_skeleton__he1/die.webp",
+  "unit_frames/spear_skeleton__he1/idle.webp",
+  "unit_frames/spear_skeleton__he1/walk.webp",
+  "unit_frames/spear_skeleton__he1/win.webp",
+  "unit_frames/spear_skeleton__he1__nohead/attack_a.webp",
+  "unit_frames/spear_skeleton__he1__nohead/attack_b.webp",
+  "unit_frames/spear_skeleton__he1__nohead/damage.webp",
+  "unit_frames/spear_skeleton__he1__nohead/idle.webp",
+  "unit_frames/spear_skeleton__he1__nohead/walk.webp",
+  "unit_frames/spear_skeleton__he1__nohead/win.webp",
+  "unit_frames/spear_skeleton__he2/attack_a.webp",
+  "unit_frames/spear_skeleton__he2/attack_b.webp",
+  "unit_frames/spear_skeleton__he2/damage.webp",
+  "unit_frames/spear_skeleton__he2/die.webp",
+  "unit_frames/spear_skeleton__he2/idle.webp",
+  "unit_frames/spear_skeleton__he2/walk.webp",
+  "unit_frames/spear_skeleton__he2/win.webp",
+  "unit_frames/spear_skeleton__he2__nohead/attack_a.webp",
+  "unit_frames/spear_skeleton__he2__nohead/attack_b.webp",
+  "unit_frames/spear_skeleton__he2__nohead/damage.webp",
+  "unit_frames/spear_skeleton__he2__nohead/idle.webp",
+  "unit_frames/spear_skeleton__he2__nohead/walk.webp",
+  "unit_frames/spear_skeleton__he2__nohead/win.webp",
+  "unit_frames/spear_skeleton__he3/attack_a.webp",
+  "unit_frames/spear_skeleton__he3/attack_b.webp",
+  "unit_frames/spear_skeleton__he3/damage.webp",
+  "unit_frames/spear_skeleton__he3/die.webp",
+  "unit_frames/spear_skeleton__he3/idle.webp",
+  "unit_frames/spear_skeleton__he3/walk.webp",
+  "unit_frames/spear_skeleton__he3/win.webp",
+  "unit_frames/spear_skeleton__he3__nohead/attack_a.webp",
+  "unit_frames/spear_skeleton__he3__nohead/attack_b.webp",
+  "unit_frames/spear_skeleton__he3__nohead/damage.webp",
+  "unit_frames/spear_skeleton__he3__nohead/idle.webp",
+  "unit_frames/spear_skeleton__he3__nohead/walk.webp",
+  "unit_frames/spear_skeleton__he3__nohead/win.webp",
+  "unit_frames/spear_skeleton__he4/attack_a.webp",
+  "unit_frames/spear_skeleton__he4/attack_b.webp",
+  "unit_frames/spear_skeleton__he4/damage.webp",
+  "unit_frames/spear_skeleton__he4/die.webp",
+  "unit_frames/spear_skeleton__he4/idle.webp",
+  "unit_frames/spear_skeleton__he4/walk.webp",
+  "unit_frames/spear_skeleton__he4/win.webp",
+  "unit_frames/spear_skeleton__he4__nohead/attack_a.webp",
+  "unit_frames/spear_skeleton__he4__nohead/attack_b.webp",
+  "unit_frames/spear_skeleton__he4__nohead/damage.webp",
+  "unit_frames/spear_skeleton__he4__nohead/idle.webp",
+  "unit_frames/spear_skeleton__he4__nohead/walk.webp",
+  "unit_frames/spear_skeleton__he4__nohead/win.webp",
+  "unit_frames/spearman/attack_a.webp",
+  "unit_frames/spearman/attack_b.webp",
+  "unit_frames/spearman/damage.webp",
+  "unit_frames/spearman/die.webp",
+  "unit_frames/spearman/idle.webp",
+  "unit_frames/spearman/walk.webp",
+  "unit_frames/spearman/win.webp",
+  "unit_frames/sword_skeleton/attack_a.webp",
+  "unit_frames/sword_skeleton/attack_b.webp",
+  "unit_frames/sword_skeleton/damage.webp",
+  "unit_frames/sword_skeleton/die.webp",
+  "unit_frames/sword_skeleton/idle.webp",
+  "unit_frames/sword_skeleton/walk.webp",
+  "unit_frames/sword_skeleton/win.webp",
+  "unit_frames/sword_skeleton__he1_sh1/attack_a.webp",
+  "unit_frames/sword_skeleton__he1_sh1/attack_b.webp",
+  "unit_frames/sword_skeleton__he1_sh1/damage.webp",
+  "unit_frames/sword_skeleton__he1_sh1/die.webp",
+  "unit_frames/sword_skeleton__he1_sh1/idle.webp",
+  "unit_frames/sword_skeleton__he1_sh1/walk.webp",
+  "unit_frames/sword_skeleton__he1_sh1/win.webp",
+  "unit_frames/sword_skeleton__he1_sh1__nohead/attack_a.webp",
+  "unit_frames/sword_skeleton__he1_sh1__nohead/attack_b.webp",
+  "unit_frames/sword_skeleton__he1_sh1__nohead/damage.webp",
+  "unit_frames/sword_skeleton__he1_sh1__nohead/idle.webp",
+  "unit_frames/sword_skeleton__he1_sh1__nohead/walk.webp",
+  "unit_frames/sword_skeleton__he1_sh1__nohead/win.webp",
+  "unit_frames/sword_skeleton__he2_sh2/attack_a.webp",
+  "unit_frames/sword_skeleton__he2_sh2/attack_b.webp",
+  "unit_frames/sword_skeleton__he2_sh2/damage.webp",
+  "unit_frames/sword_skeleton__he2_sh2/die.webp",
+  "unit_frames/sword_skeleton__he2_sh2/idle.webp",
+  "unit_frames/sword_skeleton__he2_sh2/walk.webp",
+  "unit_frames/sword_skeleton__he2_sh2/win.webp",
+  "unit_frames/sword_skeleton__he2_sh2__nohead/attack_a.webp",
+  "unit_frames/sword_skeleton__he2_sh2__nohead/attack_b.webp",
+  "unit_frames/sword_skeleton__he2_sh2__nohead/damage.webp",
+  "unit_frames/sword_skeleton__he2_sh2__nohead/idle.webp",
+  "unit_frames/sword_skeleton__he2_sh2__nohead/walk.webp",
+  "unit_frames/sword_skeleton__he2_sh2__nohead/win.webp",
+  "unit_frames/sword_skeleton__he3_sh3/attack_a.webp",
+  "unit_frames/sword_skeleton__he3_sh3/attack_b.webp",
+  "unit_frames/sword_skeleton__he3_sh3/damage.webp",
+  "unit_frames/sword_skeleton__he3_sh3/die.webp",
+  "unit_frames/sword_skeleton__he3_sh3/idle.webp",
+  "unit_frames/sword_skeleton__he3_sh3/walk.webp",
+  "unit_frames/sword_skeleton__he3_sh3/win.webp",
+  "unit_frames/sword_skeleton__he3_sh3__nohead/attack_a.webp",
+  "unit_frames/sword_skeleton__he3_sh3__nohead/attack_b.webp",
+  "unit_frames/sword_skeleton__he3_sh3__nohead/damage.webp",
+  "unit_frames/sword_skeleton__he3_sh3__nohead/idle.webp",
+  "unit_frames/sword_skeleton__he3_sh3__nohead/walk.webp",
+  "unit_frames/sword_skeleton__he3_sh3__nohead/win.webp",
+  "unit_frames/sword_skeleton__he4_sh4/attack_a.webp",
+  "unit_frames/sword_skeleton__he4_sh4/attack_b.webp",
+  "unit_frames/sword_skeleton__he4_sh4/damage.webp",
+  "unit_frames/sword_skeleton__he4_sh4/die.webp",
+  "unit_frames/sword_skeleton__he4_sh4/idle.webp",
+  "unit_frames/sword_skeleton__he4_sh4/walk.webp",
+  "unit_frames/sword_skeleton__he4_sh4/win.webp",
+  "unit_frames/sword_skeleton__he4_sh4__nohead/attack_a.webp",
+  "unit_frames/sword_skeleton__he4_sh4__nohead/attack_b.webp",
+  "unit_frames/sword_skeleton__he4_sh4__nohead/damage.webp",
+  "unit_frames/sword_skeleton__he4_sh4__nohead/idle.webp",
+  "unit_frames/sword_skeleton__he4_sh4__nohead/walk.webp",
+  "unit_frames/sword_skeleton__he4_sh4__nohead/win.webp",
+  "unit_frames/sword_skeleton__he5_sh5/attack_a.webp",
+  "unit_frames/sword_skeleton__he5_sh5/attack_b.webp",
+  "unit_frames/sword_skeleton__he5_sh5/damage.webp",
+  "unit_frames/sword_skeleton__he5_sh5/die.webp",
+  "unit_frames/sword_skeleton__he5_sh5/idle.webp",
+  "unit_frames/sword_skeleton__he5_sh5/walk.webp",
+  "unit_frames/sword_skeleton__he5_sh5/win.webp",
+  "unit_frames/sword_skeleton__he5_sh5__nohead/attack_a.webp",
+  "unit_frames/sword_skeleton__he5_sh5__nohead/attack_b.webp",
+  "unit_frames/sword_skeleton__he5_sh5__nohead/damage.webp",
+  "unit_frames/sword_skeleton__he5_sh5__nohead/idle.webp",
+  "unit_frames/sword_skeleton__he5_sh5__nohead/walk.webp",
+  "unit_frames/sword_skeleton__he5_sh5__nohead/win.webp",
+  "unit_frames/sword_skeleton__he6_sh6/attack_a.webp",
+  "unit_frames/sword_skeleton__he6_sh6/attack_b.webp",
+  "unit_frames/sword_skeleton__he6_sh6/damage.webp",
+  "unit_frames/sword_skeleton__he6_sh6/die.webp",
+  "unit_frames/sword_skeleton__he6_sh6/idle.webp",
+  "unit_frames/sword_skeleton__he6_sh6/walk.webp",
+  "unit_frames/sword_skeleton__he6_sh6/win.webp",
+  "unit_frames/sword_skeleton__he6_sh6__nohead/attack_a.webp",
+  "unit_frames/sword_skeleton__he6_sh6__nohead/attack_b.webp",
+  "unit_frames/sword_skeleton__he6_sh6__nohead/damage.webp",
+  "unit_frames/sword_skeleton__he6_sh6__nohead/idle.webp",
+  "unit_frames/sword_skeleton__he6_sh6__nohead/walk.webp",
+  "unit_frames/sword_skeleton__he6_sh6__nohead/win.webp",
+  "unit_frames/swordboy/attack_a.webp",
+  "unit_frames/swordboy/attack_b.webp",
+  "unit_frames/swordboy/damage.webp",
+  "unit_frames/swordboy/die.webp",
+  "unit_frames/swordboy/idle.webp",
+  "unit_frames/swordboy/walk.webp",
+  "unit_frames/swordboy/win.webp",
+  "unit_frames/swordsman/attack_a.webp",
+  "unit_frames/swordsman/attack_b.webp",
+  "unit_frames/swordsman/damage.webp",
+  "unit_frames/swordsman/die.webp",
+  "unit_frames/swordsman/idle.webp",
+  "unit_frames/swordsman/walk.webp",
+  "unit_frames/swordsman/win.webp",
+  "unit_frames/torchboy/attack_a.webp",
+  "unit_frames/torchboy/attack_b.webp",
+  "unit_frames/torchboy/damage.webp",
+  "unit_frames/torchboy/die.webp",
+  "unit_frames/torchboy/idle.webp",
+  "unit_frames/torchboy/walk.webp",
+  "unit_frames/torchboy/win.webp",
+  "unit_frames/vortex_book/idle.webp",
+  "unit_frames/wiseman/attack_a.webp",
+  "unit_frames/wiseman/attack_ab.webp",
+  "unit_frames/wiseman/attack_b.webp",
+  "unit_frames/wiseman/damage.webp",
+  "unit_frames/wiseman/die.webp",
+  "unit_frames/wiseman/idle.webp",
+  "unit_frames/wiseman/walk.webp",
+  "unit_frames/wiseman/win.webp",
+  "unit_frames/witch/attack_a.webp",
+  "unit_frames/witch/attack_b.webp",
+  "unit_frames/witch/bind.webp",
+  "unit_frames/witch/damage.webp",
+  "unit_frames/witch/die.webp",
+  "unit_frames/witch/idel.webp",
+  "unit_frames/witch/walk.webp",
+  "unit_frames/witch/win.webp"
+ ]
+}

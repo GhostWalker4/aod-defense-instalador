@@ -1,0 +1,258 @@
+diff --git a/rebuild/scripts/granny_actor_3d.gd b/rebuild/scripts/granny_actor_3d.gd
+index 4793bcd..1bf85be 100644
+--- a/rebuild/scripts/granny_actor_3d.gd
++++ b/rebuild/scripts/granny_actor_3d.gd
+@@ -4,6 +4,11 @@ extends Node2D
+ 
+ const PX_PER_WORLD := 2.0   # the engine's texture convention: 2 px per world unit
+ const Z_SQUASH := 0.001     # util.lua:877 render_actor.scale z (paper-doll flatten)
++# mejoras visuales: el SubViewport se renderiza a la resolución real de la pantalla
++# (o más) en vez de a 2 px por unidad, con MSAA 4x y bordes con alpha-to-coverage.
++const CAMERA_ZOOM_HINT := 1.78  # main.gd DEFAULT_ZOOM
++const MAX_RENDER_SCALE := 3
++const VP_MSAA := Viewport.MSAA_4X
+ 
+ const MODEL_RENAMES := {
+ 	"skeleton_warrior": "sword_skeleton",
+@@ -50,6 +55,16 @@ var _vp: SubViewport
+ var _slots: Dictionary = {}      # slot -> {bone, obj, tex, node}
+ var _frame_aabb := AABB()
+ 
++static func render_scale() -> int:
++	## píxeles de pantalla por unidad de mundo / PX_PER_WORLD, redondeado hacia arriba
++	var win := DisplayServer.window_get_size()
++	var base_w := float(ProjectSettings.get_setting("display/window/size/viewport_width", 960))
++	var base_h := float(ProjectSettings.get_setting("display/window/size/viewport_height", 640))
++	if win.x <= 0 or win.y <= 0:
++		return 1
++	var stretch := minf(float(win.x) / base_w, float(win.y) / base_h)
++	return clampi(ceili(stretch * CAMERA_ZOOM_HINT / PX_PER_WORLD), 1, MAX_RENDER_SCALE)
++
+ static func clear_caches() -> void:
+ 	_scene_cache.clear()
+ 	_mesh_cache.clear()
+@@ -155,7 +170,9 @@ static func _make_item_material(tex: Texture2D, spell_fx := false) -> StandardMa
+ 	else:
+ 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+ 		mat.alpha_scissor_threshold = 0.5
+-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
++	if not spell_fx:
++		mat.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
++	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+ 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+ 	return mat
+ 
+@@ -225,8 +242,10 @@ func setup(model_uri: String, tex: Texture2D, stem_override := "") -> bool:
+ 	_vp.transparent_bg = true
+ 	_vp.own_world_3d = true
+ 	_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+-	_vp.size = Vector2i(maxi(1, ceili(_frame_aabb.size.x * PX_PER_WORLD)),
+-		maxi(1, ceili(_frame_aabb.size.y * PX_PER_WORLD)))
++	var rs := float(render_scale())
++	_vp.msaa_3d = VP_MSAA
++	_vp.size = Vector2i(maxi(1, ceili(_frame_aabb.size.x * PX_PER_WORLD * rs)),
++		maxi(1, ceili(_frame_aabb.size.y * PX_PER_WORLD * rs)))
+ 	var cam := Camera3D.new()
+ 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+ 	cam.keep_aspect = Camera3D.KEEP_HEIGHT
+@@ -241,7 +260,7 @@ func setup(model_uri: String, tex: Texture2D, stem_override := "") -> bool:
+ 	_vp.add_child(_model)
+ 	_container = SubViewportContainer.new()
+ 	_container.position = Vector2(_frame_aabb.position.x, -_frame_aabb.end.y)
+-	_container.scale = Vector2.ONE / PX_PER_WORLD
++	_container.scale = Vector2.ONE / (PX_PER_WORLD * rs)
+ 	_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	_container.add_child(_vp)
+ 	_root.add_child(_container)
+@@ -385,7 +404,7 @@ func attach_sprite_to_bone(bone_name: String, tex: Texture2D, z_offset: float,
+ 	var spr := Sprite3D.new()
+ 	spr.texture = tex
+ 	spr.pixel_size = world_per_px
+-	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
++	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+ 	spr.shaded = false
+ 	# the tie hangs by its TOP: its center sits half a height below the bone.
+ 	spr.position = Vector3(0.0, -tex.get_height() * world_per_px * 0.5, z_offset)
+diff --git a/rebuild/scripts/main.gd b/rebuild/scripts/main.gd
+index 44291fd..234aba7 100644
+--- a/rebuild/scripts/main.gd
++++ b/rebuild/scripts/main.gd
+@@ -383,7 +383,7 @@ func _sprite(tex_name: String, center: Vector2, scale_v: Vector2, z: int, pixel
+ 	s.scale = scale_v
+ 	s.z_index = z
+ 	if pixel:
+-		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++		s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 	add_child(s)
+ 	return s
+ 
+@@ -713,7 +713,7 @@ func _build_fixtures() -> void:
+ 				+ (tw["offset"] as Vector2)
+ 			# The JSON "scale" multiplies about the sprite center so the ember seating scales with the art.
+ 			flame.scale = Vector2.ONE * (EFFECT_TEXEL * float(tw["scale"]))
+-			flame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++			flame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 			if fz > 0.0:
+ 				# Rank 16 (culled today): units walk BEHIND it in the +400 band.
+ 				flame.z_index = Z_FG
+@@ -769,7 +769,7 @@ func _build_fixtures() -> void:
+ 			cflame.sprite_frames = fire_frames
+ 			cflame.position = (cmeta["anchor"] as Vector2) + (c["delta"] as Vector2)
+ 			cflame.scale = Vector2.ONE * (EFFECT_TEXEL * float(cmeta["scale"]))
+-			cflame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++			cflame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 			if cmeta.has("z"):
+ 				cflame.z_index = int(cmeta["z"])  # the source flame's resolved slot
+ 			else:
+@@ -1759,7 +1759,7 @@ class PoppedItem extends Node2D:
+ 		if mesh != null and _spr.texture != null and mesh.get_aabb().size.x > 0.0:
+ 			item_scale = mesh.get_aabb().size.x / float(_spr.texture.get_width())
+ 		_spr.scale = Vector2.ONE * item_scale
+-		_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++		_spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 		add_child(_spr)
+ 
+ 	func _process(dt: float) -> void:
+@@ -1825,7 +1825,7 @@ class Projectile extends Node2D:
+ 			_spr = Sprite2D.new()
+ 			_spr.texture = tex
+ 			_spr.scale = Vector2.ONE * spr_scale  # assets.lua ammo draw size
+-			_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++			_spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 			add_child(_spr)
+ 
+ 	func _process(dt: float) -> void:
+@@ -1958,7 +1958,7 @@ class Projectile extends Node2D:
+ 		var boom := AnimatedSprite2D.new()
+ 		boom.sprite_frames = frames
+ 		boom.scale = Vector2.ONE * EFFECT_TEXEL
+-		boom.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++		boom.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 		boom.position = position  # the Lua's +2 z is draw-order: z_index covers it
+ 		boom.z_index = main.Z_FG
+ 		main.fx_layer.add_child(boom)
+@@ -2034,7 +2034,7 @@ class VortexSuck extends Node2D:
+ 				# /0.62 matches the original's footage footprint, not the strip's full width.
+ 				_ss = float(meta.get("ss", 2.0)) / 0.62
+ 				_book.scale = Vector2.ONE / _ss
+-				_book.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++				_book.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 				# strip bottom sits on the ground line, centered on book_x
+ 				_book.position = Vector2(book_x, ground_y - fh / (2.0 * _ss) + 2.0)
+ 				add_child(_book)
+@@ -2225,7 +2225,7 @@ class VolleyArrow extends Node2D:
+ 		_spr = Sprite2D.new()
+ 		_spr.texture = tex
+ 		_spr.scale = Vector2.ONE * TEXEL
+-		_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++		_spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 		add_child(_spr)
+ 
+ 	func _process(dt: float) -> void:
+@@ -2265,7 +2265,7 @@ class ArrowGround extends Node2D:
+ 		_spr = Sprite2D.new()
+ 		_spr.texture = load("res://assets/fx/arrow_ground.webp")
+ 		_spr.scale = Vector2.ONE * TEXEL
+-		_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++		_spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 		add_child(_spr)
+ 
+ 	func _process(dt: float) -> void:
+@@ -2295,7 +2295,7 @@ class VolleyRock extends Node2D:
+ 		_spr = Sprite2D.new()
+ 		_spr.texture = tex
+ 		_spr.scale = Vector2.ONE * TEXEL
+-		_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++		_spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 		add_child(_spr)
+ 
+ 	func _process(dt: float) -> void:
+@@ -2412,7 +2412,7 @@ class Coin extends Node2D:
+ 			else "res://assets/ui/hud/coin.webp")
+ 		_spr.scale = Vector2.ONE * TEXEL
+ 		_spr.modulate.a = 0.0  # spawnCoin: color starts (1,1,1,0)
+-		_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++		_spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 		add_child(_spr)
+ 
+ 	func _process(dt: float) -> void:
+@@ -3063,7 +3063,7 @@ func spawn_bubble(u: Unit, tex_path: String, height := 100.0, tex_scale := 1.0)
+ 		return
+ 	var s := Sprite2D.new()
+ 	s.texture = tex
+-	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++	s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 	s.scale = Vector2.ONE * 0.5 * tex_scale  # engine draws textures at half px size
+ 	s.position = u.position + Vector2(0.0, -tex.get_height() * 0.25 * tex_scale)
+ 	s.z_index = Z_FG
+@@ -3110,7 +3110,7 @@ class RisingSign extends Node2D:
+ 		_spr.texture = load(tex_path)
+ 		_spr.scale = Vector2.ONE * EFFECT_TEXEL
+ 		_spr.modulate.a = 0.0
+-		_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++		_spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 		add_child(_spr)
+ 
+ 	func _process(dt: float) -> void:
+diff --git a/rebuild/scripts/menus.gd b/rebuild/scripts/menus.gd
+index cfa0d41..74bfdca 100644
+--- a/rebuild/scripts/menus.gd
++++ b/rebuild/scripts/menus.gd
+@@ -2048,7 +2048,7 @@ func _spawn_fire(center: Vector2, scale_factor: float) -> AnimatedSprite2D:
+ 	f.position = center  # AnimatedSprite2D draws centred on position
+ 	f.scale = Vector2.ONE * scale_factor
+ 	f.modulate = Color(1, 1, 1, 0.75)
+-	f.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++	f.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 	_root.add_child(f)
+ 	f.play("default")
+ 	return f
+@@ -2199,7 +2199,7 @@ func _spawn_menu_horse() -> void:
+ 	_horse.sprite_frames = frames
+ 	_horse.scale = Vector2(0.42, 0.42)  # lua horse.scale 0.9 at the menu camera
+ 	_horse.position = Vector2(-250, 640 - 100 - fh * 0.21)
+-	_horse.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++	_horse.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 	_root.add_child(_horse)
+ 	_horse_dist = 900.0
+ 	_horse_x = Vector2(-250, 650)
+diff --git a/rebuild/scripts/unit.gd b/rebuild/scripts/unit.gd
+index 712b528..14050af 100644
+--- a/rebuild/scripts/unit.gd
++++ b/rebuild/scripts/unit.gd
+@@ -183,7 +183,7 @@ func _spawn_flame() -> void:
+ 	_flame.scale = Vector2.ZERO  # LuaBaseUnit:95 m_enflamed_effect.scale = (0,0,1)
+ 	_flame.z_index = 1  # over the body: flames engulf it
+ 	_flame.modulate.a = 0.85
+-	_flame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++	_flame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 	add_child(_flame)
+ 	_flame.play("default")
+ 	var peak_scale := Vector2(base_scale.x * 1.25, base_scale.y * 1.75)
+@@ -543,7 +543,7 @@ func _attach_fire_shield(entry: Dictionary, z_offset: float) -> void:
+ 	var spr := AnimatedSprite3D.new()
+ 	spr.sprite_frames = frames
+ 	spr.pixel_size = (480.0 / 1024.0) * s  # assets.lua ratio x item scale
+-	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
++	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+ 	spr.shaded = false
+ 		# a raw +6 z-offset lands BEHIND the ortho camera on torchboy -- clamp to the frame AABB
+ 	spr.position = Vector3(0.0, 0.0,
+@@ -1033,7 +1033,7 @@ func _spawn_buff_sprite() -> void:
+ 		return
+ 	_buff_sprite = Sprite2D.new()
+ 	_buff_sprite.texture = tex
+-	_buff_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++	_buff_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 	_buff_sprite.scale = Vector2.ONE * 0.5  # engine draws textures at half px size
+ 	_buff_sprite.position = Vector2(0.0, -tex.get_height() * 0.25)
+ 	add_child(_buff_sprite)
+@@ -1168,7 +1168,7 @@ func show_necktie() -> void:
+ 	if _necktie == null:
+ 		var spr := Sprite2D.new()
+ 		spr.texture = tex
+-		spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++		spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ 		spr.scale = Vector2.ONE * 0.5 * (480.0 / 1024.0) * body_scale
+ 		spr.position = Vector2(0.0, -height * body_scale * 0.62)
+ 		add_child(spr)

@@ -1,0 +1,9 @@
+# lo que genera el instalador
+aod-rebuild/
+__pycache__/
+*.pyc
+
+# material local que no se publica (contiene arte o capturas del juego)
+aod/
+*.log
+*.png
