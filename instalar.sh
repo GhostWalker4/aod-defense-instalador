@@ -24,6 +24,8 @@ MANIFIESTO="$AQUI/datos/manifiesto_assets.json"
 APK=""
 GODOT="${USERPROFILE:-$HOME}/Desktop/Godot_v4.7.2-stable_win64.exe"
 DESTINO="$AQUI/instalado"
+# carpeta del port: si el repositorio está en RepoPublico/, el proyecto va a ../Proyecto
+[ "$(basename "$AQUI")" = "RepoPublico" ] && DESTINO="$(dirname "$AQUI")/Proyecto"
 PRUEBA=1
 
 paso() { printf '\n==> %s\n' "$*"; }

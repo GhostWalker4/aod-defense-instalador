@@ -106,6 +106,16 @@ resolución de un iPhone (2556×1179) y sin límite de FPS, la mediana baja de u
 (≈0,08 ms más por fotograma, un 10 %). El juego va a 60 FPS, así que en un iPhone reciente no debería
 notarse; no está medido en un teléfono real.
 
+### Fallos del rebuild corregidos
+
+- **Esqueletos sin cabeza, escudo ni arma, y aldeanas sin escoba ni horca** en el iPhone. Esas piezas son
+  modelos `.obj.txt` que el juego lee aparte, y el preset de exportación iOS del rebuild no los incluía
+  (los de PC sí). Ahora se incluyen y `exportar_ios.sh` comprueba el paquete antes de terminar
+  (`herramientas/verificar_pck.py`). El port original para iOS de Sparky125 tiene el mismo fallo.
+- **Galope «doble» en el menú principal.** El original pone un galope en bucle mientras el caballo camina
+  y lo para al detenerse; el rebuild relanzaba el clip de 4 s cada 1,4 s (y dos veces al arrancar), así
+  que se oían 3 o 4 galopes solapados.
+
 ### Registro de diagnóstico
 
 `rebuild/scripts/port_diagnostico.gd` es un módulo que trabaja de fondo y guarda en la carpeta
@@ -126,16 +136,30 @@ F2 y F3 hacen lo mismo que tres y cuatro dedos.
 La exportación activa además que la carpeta de la app se vea en Archivos, así que ahí también aparece la
 partida guardada (`save.json`), que se puede copiar como respaldo.
 
+### Pantalla completa en iPhone actuales
+
+El juego se diseñó para la pantalla 3:2 del iPhone 4 y el rebuild la dejaba así, con bandas negras a los
+lados. En este port (`rebuild/scripts/port_pantalla.gd`) llena la pantalla:
+
+- **La batalla ve más campo** a los lados. La cámara no se sale del mapa.
+- **El HUD va a los bordes**: la vida de Ash, la pausa y las tropas a la izquierda; los hechizos a la
+  derecha; la barra de la oleada, centrada. Respeta la **zona segura**, así que la Dynamic Island no tapa
+  nada.
+- **Los menús** quedan centrados con su fondo ampliado y difuminado a los lados. El vídeo de
+  introducción conserva su proporción.
+
+En una pantalla 3:2 todo queda exactamente como en el original.
+
 ### 120 Hz en iPhone (ProMotion)
 
-No hace falta tocar nada: Godot 4.7 añade `CADisableMinimumFrameDurationOnPhone` al `Info.plist` de la
-exportación iOS y pide 120 FPS al sistema cuando `display/window/ios/allow_high_refresh_rate` está activo,
-que es su valor por defecto (el rebuild no lo cambia ni pone límite de FPS). En un iPhone con ProMotion
-(13 Pro y posteriores, incluido el 16 Pro) el juego irá a 120 FPS si el teléfono puede mantenerlos; iOS
-baja a 60 con el modo de bajo consumo activado.
+El rebuild usa el renderizador «Compatibility», que en iOS dibuja con OpenGL ES, y Apple limita OpenGL
+ES a 60 Hz en las pantallas ProMotion: el registro del iPhone 16 Pro marcaba 60 FPS clavados. En móviles
+este port usa el renderizador **«Mobile» con Metal**, que sí llega a 120 Hz (Godot 4.7 ya pide 120 FPS y
+añade `CADisableMinimumFrameDurationOnPhone`). En el PC sigue con «Compatibility». Comparé capturas de
+los dos renderizadores en el PC con las mismas escenas: salen prácticamente iguales.
 
-La lógica del juego usa el tiempo transcurrido entre fotogramas, así que a 120 FPS no va más rápido: la
-prueba automática pasa igual limitada a 30, 60 y 120 FPS.
+iOS baja a 60 con el modo de bajo consumo. La lógica del juego usa el tiempo entre fotogramas, así que a
+120 FPS no va más rápido.
 
 ### Jugar en el PC
 
@@ -204,8 +228,10 @@ rebuild original.
 - `herramientas/finalizar_horneado.py`: convierte las tiras horneadas por Godot a WebP.
 - `rebuild/`: el proyecto de Godot del rebuild (commit `ea762ba` de Sparky125/aod-rebuild) sin sus assets
   y con mis cambios: `scripts/granny_actor_3d.gd` (resolución de los personajes, MSAA y bordes), el
-  filtrado de texturas en `main.gd`, `menus.gd` y `unit.gd`, y `scripts/port_diagnostico.gd` con sus
-  ajustes en `project.godot`.
+  filtrado de texturas en `main.gd`, `menus.gd` y `unit.gd`, `scripts/port_diagnostico.gd` con sus
+  ajustes en `project.godot`, `scripts/port_pantalla.gd` (pantalla panorámica, con ajustes en `main.gd`,
+  `hud.gd`, `menus.gd`, `pause_menu.gd` y `tutorial_controller.gd`), el galope de `menus.gd`, el
+  renderizador Metal en móviles y el filtro de exportación iOS de `export_presets.cfg`.
 
 ## Créditos
 

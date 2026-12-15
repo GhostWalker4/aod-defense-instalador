@@ -482,7 +482,7 @@ func show_hero_banner(text: String) -> void:
 	# MOUSE_FILTER_IGNORE is load-bearing: the STOP default turned these banners into invisible dead zones on touch.
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.reset_size()
-	panel.position = Vector2((960.0 - panel.size.x) * 0.5, 48.0)
+	panel.position = Vector2((PortPantalla.ancho() - panel.size.x) * 0.5, 48.0)
 	panel.modulate.a = 0.0
 	var tw := panel.create_tween()
 	tw.tween_property(panel, "modulate:a", 1.0, FADE)
@@ -553,9 +553,9 @@ func _mk_banner(lines: Array, where: String) -> Control:
 	panel.reset_size()  # combined minimum (in-tree) — no frame wait needed
 	match where:
 		"top":
-			panel.position = Vector2((960.0 - panel.size.x) * 0.5, 14.0)
+			panel.position = Vector2((PortPantalla.ancho() - panel.size.x) * 0.5, 14.0)
 		"bottom-right":
-			panel.position = Vector2(960.0 - panel.size.x - 16.0, 640.0 - panel.size.y - 190.0)
+			panel.position = Vector2(PortPantalla.ancho() - PortPantalla.seguro_der() - panel.size.x - 16.0, 640.0 - panel.size.y - 190.0)
 	panel.modulate.a = 0.0
 	var tw := panel.create_tween()
 	tw.tween_property(panel, "modulate:a", 1.0, FADE)

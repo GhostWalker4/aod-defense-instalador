@@ -105,6 +105,16 @@ at an iPhone's resolution (2556×1179) with no FPS cap, the median drops from ab
 (≈0.08 ms more per frame, 10%). The game runs at 60 FPS, so it should not be noticeable on a recent
 iPhone; it has not been measured on a real phone.
 
+### Rebuild bugs fixed
+
+- **Skeletons without head, shield or weapon, and peasant women without broom or pitchfork** on iPhone.
+  Those pieces are `.obj.txt` models the game reads on its own, and the rebuild's iOS export preset did not
+  include them (the PC ones do). They are included now, and `exportar_ios.sh` checks the pack before it
+  finishes (`herramientas/verificar_pck.py`). Sparky125's original iOS build has the same bug.
+- **"Double" gallop in the main menu.** The original plays one looping gallop while the horse walks and
+  stops it when it halts; the rebuild retriggered the 4 s clip every 1.4 s (and twice on start), so 3 or 4
+  overlapping gallops were heard.
+
 ### Diagnostic log
 
 `rebuild/scripts/port_diagnostico.gd` is a background module that saves everything needed to fix problems
@@ -125,15 +135,29 @@ and F3 do the same as three and four fingers.
 The export also makes the app's folder visible in Files, so your save game (`save.json`) shows up there
 too and can be copied as a backup.
 
+### Full screen on current iPhones
+
+The game was designed for the iPhone 4's 3:2 screen and the rebuild kept it that way, with black bars on
+the sides. In this port (`rebuild/scripts/port_pantalla.gd`) it fills the screen:
+
+- **The battle shows more of the field** on the sides. The camera never goes past the map.
+- **The HUD goes to the edges**: Ash's health, pause and troops on the left; spells on the right; the wave
+  bar centred. It respects the **safe area**, so the Dynamic Island covers nothing.
+- **Menus** stay centred with their background enlarged and blurred on the sides. The intro video keeps
+  its aspect ratio.
+
+On a 3:2 screen everything stays exactly as in the original.
+
 ### 120 Hz on iPhone (ProMotion)
 
-Nothing to change: Godot 4.7 adds `CADisableMinimumFrameDurationOnPhone` to the iOS export's `Info.plist`
-and asks the system for 120 FPS when `display/window/ios/allow_high_refresh_rate` is on, which is its
-default (the rebuild does not change it or cap FPS). On a ProMotion iPhone (13 Pro and later, including the
-16 Pro) the game runs at 120 FPS if the phone can sustain it; iOS drops to 60 in Low Power Mode.
+The rebuild uses the Compatibility renderer, which draws with OpenGL ES on iOS, and Apple caps OpenGL ES
+at 60 Hz on ProMotion screens: the iPhone 16 Pro log showed a flat 60 FPS. On mobile this port uses the
+**Mobile renderer with Metal**, which does reach 120 Hz (Godot 4.7 already asks for 120 FPS and adds
+`CADisableMinimumFrameDurationOnPhone`). The PC keeps Compatibility. I compared screenshots of both
+renderers on the PC in the same scenes: they come out practically identical.
 
-Game logic uses the time elapsed between frames, so it does not run faster at 120 FPS: the automatic test
-passes the same when capped at 30, 60 and 120 FPS.
+iOS drops to 60 in Low Power Mode. Game logic uses the time between frames, so it does not run faster at
+120 FPS.
 
 ### Play on the PC
 
@@ -201,8 +225,10 @@ the original rebuild.
 - `herramientas/finalizar_horneado.py`: converts the strips baked by Godot to WebP.
 - `rebuild/`: the rebuild's Godot project (commit `ea762ba` of Sparky125/aod-rebuild) without its assets and
   with my changes: `scripts/granny_actor_3d.gd` (character resolution, MSAA and edges), texture filtering
-  in `main.gd`, `menus.gd` and `unit.gd`, and `scripts/port_diagnostico.gd` with its settings in
-  `project.godot`.
+  in `main.gd`, `menus.gd` and `unit.gd`, `scripts/port_diagnostico.gd` with its settings in
+  `project.godot`, `scripts/port_pantalla.gd` (widescreen, with changes in `main.gd`, `hud.gd`,
+  `menus.gd`, `pause_menu.gd` and `tutorial_controller.gd`), the gallop in `menus.gd`, the Metal renderer
+  on mobile and the iOS export filter in `export_presets.cfg`.
 
 ## Credits
 

@@ -162,6 +162,9 @@ func _escribir_dispositivo() -> void:
 		"V-Sync: %d | FPS máx: %d | 120 Hz iOS permitido: %s" % [DisplayServer.window_get_vsync_mode(),
 			Engine.max_fps, ProjectSettings.get_setting("display/window/ios/allow_high_refresh_rate", false)],
 		"Personajes 3D: factor de resolución %s" % escala,
+		"Lienzo: %.0f x 640 (diseño 960) | zona segura izq %.0f / der %.0f | zona segura del sistema %s" % [
+			PortPantalla.ancho(), PortPantalla.seguro_izq(), PortPantalla.seguro_der(),
+			DisplayServer.get_display_safe_area()],
 		"Carpeta de datos: " + OS.get_user_data_dir(),
 		"Argumentos: %s" % [OS.get_cmdline_user_args()],
 		"",
@@ -400,6 +403,10 @@ func _notification(what: int) -> void:
 			_fila_rendimiento()
 		NOTIFICATION_APPLICATION_RESUMED:
 			_escribir("[App] vuelve al primer plano")
+		NOTIFICATION_APPLICATION_FOCUS_OUT:
+			_escribir("[App] pierde el foco (Centro de notificaciones, Centro de control, llamada...)")
+		NOTIFICATION_APPLICATION_FOCUS_IN:
+			_escribir("[App] recupera el foco")
 		NOTIFICATION_OS_MEMORY_WARNING:
 			_escribir("[Memoria] AVISO DE MEMORIA BAJA del sistema | estática %s | vídeo %s | %s" % [
 				_mb(Performance.get_monitor(Performance.MEMORY_STATIC)),

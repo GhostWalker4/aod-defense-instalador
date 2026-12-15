@@ -36,6 +36,7 @@ func _ready() -> void:
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.visible = false
 	add_child(_root)
+	PortPantalla.registrar_marco(_root)  # port: menús centrados en pantalla panorámica
 
 func is_open() -> bool:
 	return state != ""
@@ -111,15 +112,17 @@ func open_options() -> void:
 	_rebuild()
 
 func _slide_in() -> void:
-	_root.position = Vector2(960, 0)
+	# port: el marco centrado lo coloca PortPantalla; el deslizamiento va en la meta "pp_desliz"
+	var desde := PortPantalla.ancho() - PortPantalla.margen()
+	_root.set_meta("pp_desliz", desde)
 	var tw := create_tween()
-	tw.tween_property(_root, "position:x", 0.0, 0.5) \
+	tw.tween_method(func(v: float) -> void: _root.set_meta("pp_desliz", v), desde, 0.0, 0.5) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func close() -> void:
 	state = ""
 	_root.visible = false
-	_root.position = Vector2.ZERO  # cancel any pending slide-in offset
+	_root.set_meta("pp_desliz", 0.0)  # cancel any pending slide-in offset
 	_kill_credits_roll()
 	_close_detail()
 
@@ -2108,9 +2111,15 @@ func _play_intro(from: String) -> void:
 			_launch_wave()
 		return
 	vp.expand = true
-	vp.set_anchors_preset(Control.PRESET_FULL_RECT)
 	vp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	overlay.add_child(vp)
+	# port: el vídeo (480x320) conserva su proporción en pantallas más anchas, con bandas negras a los lados
+	var caja := AspectRatioContainer.new()
+	caja.ratio = 1.5
+	caja.stretch_mode = AspectRatioContainer.STRETCH_FIT
+	caja.set_anchors_preset(Control.PRESET_FULL_RECT)
+	caja.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caja.add_child(vp)
+	overlay.add_child(caja)
 	var catcher := Control.new()
 	catcher.set_anchors_preset(Control.PRESET_FULL_RECT)
 	catcher.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -2254,8 +2263,37 @@ func _horse_clip_len(clip: String) -> float:
 			/ maxf(_horse.sprite_frames.get_animation_speed(clip), 1.0)
 	return 0.0
 
+# port: como el original (assets.playLoopingSound + :stop()), UN galope en bucle mientras el
+# caballo camina. El rebuild relanzaba el clip de 4 s cada 1,4 s y dos veces al arrancar, y se
+# oían 3 o 4 galopes solapados («sonido doble»).
+var _gallop_player: AudioStreamPlayer = null
+
 func _play_gallop() -> void:
-	_play_sfx_safe("fx_gallop_1", -10.0)
+	if main == null or main._sfx_meta == null:
+		return
+	if _gallop_player == null:
+		var e: Variant = main._sfx_meta.get("fx_gallop_1")
+		if e == null or not (e is Dictionary):
+			return
+		var st: AudioStream = main._sfx_stream(str(e["path"]))
+		if st == null:
+			return
+		st = st.duplicate()
+		if st is AudioStreamOggVorbis:
+			(st as AudioStreamOggVorbis).loop = true
+		elif st is AudioStreamWAV:
+			(st as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+		_gallop_player = AudioStreamPlayer.new()
+		_gallop_player.bus = "SFX"
+		_gallop_player.volume_db = -10.0
+		_gallop_player.stream = st
+		add_child(_gallop_player)
+	if not _gallop_player.playing:
+		_gallop_player.play()
+
+func _stop_gallop() -> void:
+	if _gallop_player != null and _gallop_player.playing:
+		_gallop_player.stop()
 
 func _play_sfx_safe(key: String, vol := 0.0) -> void:
 	if main != null:
@@ -2276,10 +2314,8 @@ func _tick_horse(dt: float) -> void:
 				_horse_t = HORSE_WALK_TIME
 		"walk_right":
 			_horse_move_x(_horse_dist / HORSE_WALK_TIME * dt)
-			if _gallop_cd <= 0.0:
-				_play_gallop()
-				_gallop_cd = 1.4
 			if _horse_t <= 0.0:
+				_stop_gallop()
 				_horse_state = "wait_back"
 				_horse_t = randf() * 10.0
 				if randf() <= 0.4:
@@ -2290,10 +2326,12 @@ func _tick_horse(dt: float) -> void:
 				_set_horse_facing(-1.0)
 				var roll := randf()
 				if roll <= 0.3:
+					_stop_gallop()
 					_horse_play("idle", true)
 					_horse_state = "look_a"
 					_horse_t = 0.5
 				elif roll <= 0.6:
+					_stop_gallop()
 					_horse_play("idle", true)
 					_horse_state = "rear_a"
 					_horse_t = randf() * 2.0
@@ -2304,14 +2342,12 @@ func _tick_horse(dt: float) -> void:
 					_horse_t = HORSE_HALF_TIME
 		"walk_left":
 			_horse_move_x(_horse_dist / 2.0 / HORSE_HALF_TIME * -dt)
-			if _gallop_cd <= 0.0:
-				_play_gallop()
-				_gallop_cd = 1.4
 			if _horse_t <= 0.0:
 				if _horse_pos().x > _horse_x.x + 10.0:
 					_horse_state = "walk_left"
 					_horse_t = HORSE_HALF_TIME
 				else:
+					_stop_gallop()
 					_horse_state = "cooldown"
 					_horse_t = randf() * 10.0
 		"look_a":
@@ -2349,8 +2385,10 @@ func _process(dt: float) -> void:
 	if _menu_editor != null:
 		return  # the editor owns the menu: patrol and timers stand down
 	if _intro_playing:
+		_stop_gallop()  # port: el original para el galope antes del vídeo
 		return  # the intro movie owns the screen: no horse patrol or gallop
 	if state != "main_menu":
+		_stop_gallop()  # port: nada de galope fuera del menú principal
 		return
 	_menu_t += dt
 	_tick_horse(dt)

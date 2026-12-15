@@ -198,6 +198,7 @@ func _ready() -> void:
 		var sb := _tb("icon_blank", Vector2.ZERO,
 			Vector2(151, 120) * ART_PX * SPELL_BTN_SCALE)
 		sb.pressed.connect(_on_spell_button.bind(i))
+		sb.set_meta("pp_ancla", "der")
 		add_child(sb)
 		var cd_label := _mk_label(roundi(15.0 * SPELL_BTN_SCALE), Color.WHITE)
 		cd_label.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -221,12 +222,14 @@ func _ready() -> void:
 	push_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	push_label.position = Vector2(110, 190)
 	push_label.modulate.a = 0.0
+	push_label.set_meta("pp_ancla", "centro")
 	add_child(push_label)
 
 	msg_label = _mk_label(13, Color(1, 0.95, 0.65))
 	msg_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	msg_label.position = Vector2(60, 250)
 	msg_label.modulate.a = 0.0
+	msg_label.set_meta("pp_ancla", "centro")
 	add_child(msg_label)
 
 	# z_index 50 is load-bearing: _rebuild_unit_bar() runs later, making the tray plates later siblings that would draw over and steal CONTINUE clicks (the tray stays VISIBLE under the overlay, like the Lua).
@@ -236,6 +239,8 @@ func _ready() -> void:
 	overlay.z_index = 50
 	overlay.visible = false
 	add_child(overlay)
+	overlay.set_meta("pp_ancla", "fijo")
+	PortPantalla.registrar_marco(overlay)  # port: centrado en pantalla panorámica
 	overlay_dim = ColorRect.new()
 	overlay_dim.color = Color(0, 0, 0, 0.5)
 	overlay_dim.modulate.a = 0.0
@@ -267,6 +272,7 @@ func _ready() -> void:
 	protect_icon.position = Vector2(0.0, 320.0 - protect_icon.size.y * 0.5)
 	protect_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	protect_icon.visible = false
+	protect_icon.set_meta("pp_ancla", "izq")
 	add_child(protect_icon)
 
 	_rebuild_unit_bar()
@@ -276,15 +282,24 @@ func _build_blood_overlay() -> void:
 	_blood.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_blood.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_blood.visible = false
+	_blood.set_meta("pp_ancla", "fijo")
 	add_child(_blood)
+	_build_blood_strips()
+	PortPantalla.cambio.connect(_build_blood_strips)
+
+func _build_blood_strips() -> void:
+	## port: las tiras se miden con el ancho real del lienzo (960 en 3:2)
+	for c in _blood.get_children():
+		c.queue_free()
+	var ancho := PortPantalla.ancho()
 	var tex: Texture2D = load(HUD_ART + "ui_blood_overlay.webp")
 	var bar_h := 960.0 / 1024.0 * 145.0  # art 1024x145 at our 960 design width
 	# the art's solid red base is its BOTTOM edge — each strip's base must sit ON the screen edge with splatter inward (+90 CW maps base to pos.x - bar_h; +270 to pos.x + bar_h).
 	var strips := [
 		{"rot": 0.0, "pos": Vector2(0, 640 - bar_h)},
-		{"rot": PI, "pos": Vector2(960, bar_h)},
+		{"rot": PI, "pos": Vector2(ancho, bar_h)},
 		{"rot": PI * 0.5, "pos": Vector2(bar_h, 0)},
-		{"rot": PI * 1.5, "pos": Vector2(960.0 - bar_h, 640)},
+		{"rot": PI * 1.5, "pos": Vector2(ancho - bar_h, 640)},
 	]
 	for s: Dictionary in strips:
 		var rot: float = s["rot"]
@@ -293,7 +308,7 @@ func _build_blood_overlay() -> void:
 		# expand/stretch BEFORE size (same native-minimum clamp as the portrait).
 		tr.stretch_mode = TextureRect.STRETCH_SCALE
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.size = Vector2(960, bar_h)
+		tr.size = Vector2(ancho if absf(fposmod(rot, PI) - PI * 0.5) >= 0.1 else 960.0, bar_h)
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tr.rotation = rot
 		tr.position = s["pos"]
@@ -352,6 +367,7 @@ func _rebuild_unit_bar() -> void:
 	_unit_bar = bar
 	bar.position = Vector2(10, 640 - 100)
 	bar.add_theme_constant_override("separation", 8)
+	bar.set_meta("pp_ancla", "izq")
 	add_child(bar)
 	# the tray re-gates the SELECTION per wave — an existing save can carry selected-but-locked troops, and this gate heals it on load; wave 1 legitimately shows ZERO unit buttons.
 	for type_name: String in GameState.selected_units:
@@ -380,6 +396,7 @@ func _rebuild_unit_bar() -> void:
 	chip.pressed.connect(_on_smith_chip)
 	chip.mouse_entered.connect(_on_smith_hover.bind(true))
 	chip.mouse_exited.connect(_on_smith_hover.bind(false))
+	chip.set_meta("pp_ancla", "izq")
 	add_child(chip)
 	smith_chip = chip
 	smith_lvl_label = _num_label(28, Color.WHITE)
@@ -489,6 +506,7 @@ func _num_label(size: int, color: Color) -> Label:
 	return l
 
 func _process(dt: float) -> void:
+	PortPantalla.anclar_hijos(self)  # port: grupos del HUD pegados a los bordes en pantalla panorámica
 	var in_endless: bool = main.endless_mode and main.endless != null
 	# true hp ratio, full when Ash is absent — deliberate deviation from the Lua fuel gauge (0.75); revert to the gauge to restore 1:1.
 	var ratio := 1.0

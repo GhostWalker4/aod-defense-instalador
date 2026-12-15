@@ -21,6 +21,7 @@ WebStore="*res://scripts/web_store.gd"
 DB="*res://scripts/data_db.gd"
 GameState="*res://scripts/game_state.gd"
 Dbg="*res://scripts/dbg.gd"
+PortPantalla="*res://scripts/port_pantalla.gd"
 PortDiagnostico="*res://scripts/port_diagnostico.gd"
 
 [display]
@@ -28,11 +29,12 @@ PortDiagnostico="*res://scripts/port_diagnostico.gd"
 window/size/viewport_width=960
 window/size/viewport_height=640
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.mobile="mobile"
 textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.07, 0.06, 0.05, 1)
 

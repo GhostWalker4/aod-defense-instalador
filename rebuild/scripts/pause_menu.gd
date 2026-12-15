@@ -26,6 +26,7 @@ func _ready() -> void:
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.visible = false
 	add_child(_root)
+	PortPantalla.registrar_marco(_root)  # port: centrado en pantalla panorámica
 
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.5)

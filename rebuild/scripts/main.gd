@@ -215,7 +215,8 @@ func _ready() -> void:
 
 	camera = Camera2D.new()
 	camera.zoom = Vector2(DEFAULT_ZOOM, DEFAULT_ZOOM)
-	camera.position = Vector2(cam_min_x + CAMERA_HALF, _cam_y(cam_min_x + CAMERA_HALF))
+	var cam_x0 := cam_min_x + CAMERA_HALF + PortPantalla.extra_camara(DEFAULT_ZOOM)  # port: vista panorámica
+	camera.position = Vector2(cam_x0, _cam_y(cam_x0))
 	add_child(camera)
 
 	_build_background()
@@ -2507,7 +2508,9 @@ func _process(dt: float) -> void:
 
 	# Camera tracks Ash: X clamped to the camera path, Y from its elevation profile.
 	if ash != null and is_instance_valid(ash):
-		var cx := clampf(ash.position.x, cam_min_x, cam_max_x)
+		# port: en pantalla panorámica la vista es más ancha; se recorta el recorrido para no enseñar el vacío fuera del mapa
+		var extra := minf(PortPantalla.extra_camara(camera.zoom.x), (cam_max_x - cam_min_x) * 0.5)
+		var cx := clampf(ash.position.x, cam_min_x + extra, cam_max_x - extra)
 		camera.position = Vector2(cx, _g(0.0, _cam_y(cx)).y)
 	_gate_warn_t = maxf(_gate_warn_t - dt, 0.0)
 	# catapult impacts shake the camera (doCameraShake +/-2, -4)
