@@ -5,7 +5,7 @@
 # Uso (Git Bash en Windows):
 #   bash instalar.sh --apk "C:/ruta/army-of-darkness-defense-1-1-1.apk" \
 #        [--godot "C:/ruta/Godot_v4.7.2-stable_win64.exe"] [--destino carpeta] \
-#        [--sin-prueba] [--sin-mejoras]
+#        [--sin-prueba] [--sin-mejoras] [--sin-diagnostico]
 #
 # Pasos: comprueba el APK, descarga el código del rebuild SIN sus assets,
 # convierte texturas, sonidos, vídeo y modelos 3D (Granny .gr2 -> .glb),
@@ -13,6 +13,8 @@
 # la prueba automática del juego. Por defecto aplica también el parche de
 # mejoras visuales (parches/mejoras_visuales.patch): antialiasing y personajes
 # 3D a la resolución de la pantalla. --sin-mejoras deja el código original.
+# También añade el registro de diagnóstico (parches/diagnostico.patch): errores,
+# rendimiento y volcados en user://Registros. --sin-diagnostico lo omite.
 set -euo pipefail
 
 APK_SHA256="4800eac5d52807a7c0d0b4f3e41489a1ce68de7baa0d50b8aa79c4207ebf6bf4"
@@ -30,6 +32,7 @@ GODOT="${USERPROFILE:-$HOME}/Desktop/Godot_v4.7.2-stable_win64.exe"
 DESTINO="$AQUI/aod-rebuild"
 PRUEBA=1
 MEJORAS=1
+DIAGNOSTICO=1
 
 paso() { printf '\n==> %s\n' "$*"; }
 falla() { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
@@ -41,7 +44,8 @@ while [ $# -gt 0 ]; do
     --destino) DESTINO="$2"; shift 2 ;;
     --sin-prueba) PRUEBA=0; shift ;;
     --sin-mejoras) MEJORAS=0; shift ;;
-    -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
+    --sin-diagnostico) DIAGNOSTICO=0; shift ;;
+    -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
     *) falla "opción desconocida: $1 (usa --help)" ;;
   esac
 done
@@ -135,6 +139,13 @@ if [ "$MEJORAS" = 1 ]; then
   git -C "$REB" apply --check "$AQUI/parches/mejoras_visuales.patch" \
     || falla "el parche de mejoras no encaja con el código descargado"
   git -C "$REB" apply "$AQUI/parches/mejoras_visuales.patch"
+fi
+
+if [ "$DIAGNOSTICO" = 1 ]; then
+  paso "Añadiendo el registro de diagnóstico (errores y rendimiento)"
+  git -C "$REB" apply --check "$AQUI/parches/diagnostico.patch" \
+    || falla "el parche de diagnóstico no encaja con el código descargado"
+  git -C "$REB" apply "$AQUI/parches/diagnostico.patch"
 fi
 
 paso "Reimportando el proyecto"

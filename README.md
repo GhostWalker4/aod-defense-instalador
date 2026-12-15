@@ -106,6 +106,26 @@ resolución de un iPhone (2556×1179) y sin límite de FPS, la mediana baja de u
 (≈0,08 ms más por fotograma, un 10 %). El juego va a 60 FPS, así que en un iPhone reciente no debería
 notarse; no está medido en un teléfono real.
 
+### Registro de diagnóstico (activado por defecto)
+
+El instalador añade `parches/diagnostico.patch`: un módulo que trabaja de fondo y guarda en la carpeta
+`Registros` de la app todo lo necesario para corregir fallos después. En el iPhone se ve en la app
+**Archivos → En mi iPhone → AOD Defense → Registros**; desde ahí se comparte por AirDrop o correo. Nada se
+envía por internet. Se guardan las 20 sesiones más recientes.
+
+| Archivo | Qué contiene |
+|---|---|
+| `sesion_<fecha>.log` | Modelo de iPhone, iOS, GPU, pantalla y Hz; cada error y aviso con archivo, línea y pila de llamadas; tirones (fotogramas de más de 100 ms); toques y qué control los recibe; cambios de pantalla y oleada; app en segundo plano; avisos de memoria baja del sistema |
+| `rendimiento_<fecha>.csv` | Una fila cada 5 s: FPS, peor fotograma, fotogramas por debajo de 30 FPS, memoria, memoria libre del sistema, memoria de vídeo y de texturas, draw calls, nodos y unidades en pantalla |
+| `diagnostico_<...>.txt` y `.png` | Captura de pantalla y lista de todo lo que se está dibujando (texturas, posiciones, tamaños). Se generan al empezar cada oleada (hasta 6 por sesión), en los tres primeros errores y al tocar la pantalla con **cuatro dedos** |
+| `godot.log` | El registro del propio Godot |
+
+Tocar con **tres dedos** muestra u oculta un contador en pantalla (FPS, memoria, draw calls). En el PC,
+F2 y F3 hacen lo mismo que tres y cuatro dedos. `--sin-diagnostico` instala el juego sin este módulo.
+
+La exportación activa además que la carpeta de la app se vea en Archivos, así que ahí también aparece la
+partida guardada (`save.json`), que se puede copiar como respaldo.
+
 ### 120 Hz en iPhone (ProMotion)
 
 No hace falta tocar nada: Godot 4.7 añade `CADisableMinimumFrameDurationOnPhone` al `Info.plist` de la
@@ -182,6 +202,8 @@ repositorio original.
   ruta y con qué conversión).
 - `herramientas/hornear_debris.py`: rasteriza las piezas de los esqueletos.
 - `herramientas/finalizar_horneado.py`: convierte las tiras horneadas por Godot a WebP.
+- `parches/diagnostico.patch`: el módulo `scripts/port_diagnostico.gd` (autoload) y los ajustes de registro de
+  `project.godot`.
 - `parches/mejoras_visuales.patch`: las mejoras visuales, como parche de `git apply` sobre el commit fijado
   del rebuild (`scripts/granny_actor_3d.gd`, más el filtrado de texturas en `main.gd`, `menus.gd` y
   `unit.gd`).

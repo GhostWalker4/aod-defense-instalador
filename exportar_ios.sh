@@ -39,6 +39,15 @@ PLANT="${APPDATA:-}/Godot/export_templates/4.7.2.stable/ios.zip"
 # identificador propio: el del preset original es el del autor del rebuild
 sed -i "s|^application/bundle_identifier=.*|application/bundle_identifier=\"$BUNDLE\"|" "$PROY/export_presets.cfg"
 
+# carpeta de la app visible en Archivos (ahí quedan los registros de diagnóstico y la partida)
+for clave in user_data/accessible_from_files_app user_data/accessible_from_itunes_sharing; do
+  if grep -q "^$clave=" "$PROY/export_presets.cfg"; then
+    sed -i "s|^$clave=.*|$clave=true|" "$PROY/export_presets.cfg"
+  else
+    sed -i "/^application\/bundle_identifier=/a $clave=true" "$PROY/export_presets.cfg"
+  fi
+done
+
 rm -rf "$SALIDA"; mkdir -p "$SALIDA"; SALIDA="$(ruta "$(cd "$SALIDA" && pwd)")"
 echo "==> Exportando el proyecto de Xcode (tarda un par de minutos)"
 "$GODOT" --headless --path "$PROY" --export-release "iOS" "$SALIDA/AoDDefense.ipa" >"$SALIDA/../exportar_ios.log" 2>&1 || true
