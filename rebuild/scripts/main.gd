@@ -1252,6 +1252,31 @@ func start_wave(n: int) -> void:
 	_update_pit_visibility()  # the pit only stands on the field once the_pit is owned
 	# the original restarts the in-game track each level, alternating the two songs
 	play_music(n % 2 == 0)
+	_precalentar_efectos()
+
+## Port: la primera vez que sale un efecto 3D (libro del vórtice, palabras mágicas, humo,
+## explosión de catapulta) el iPhone carga el modelo y compila sus sombreadores Metal en ese
+## fotograma: el primer vórtice congelaba la batalla 0,4 s. Al empezar la primera batalla se
+## dibuja cada efecto una vez, invisible, mientras aún no hay enemigos en pantalla.
+static var _efectos_precalentados := false
+
+func _precalentar_efectos() -> void:
+	if _efectos_precalentados or DisplayServer.get_name() == "headless":
+		return
+	_efectos_precalentados = true
+	var efectos := [
+		["mesh/objects/spells/vortex_book.gr2", "idle", "res://assets/units/vortex_book.webp"],
+		["mesh/objects/spells/magic_words.gr2", "nicto", ""],
+		["mesh/objects/spells/poof.gr2", "poof", ""],
+		["mesh/objects/ammo/effects/catapult_explosion_effect.gr2", "explode",
+			"res://assets/fx/catapult_explosion.webp"],
+	]
+	var centro := camera.get_screen_center_position() if camera != null else Vector2.ZERO
+	for e: Array in efectos:
+		var a := _spawn_granny_effect(e[0], e[1], centro, Z_FG, e[2]) as CanvasItem
+		if a == null:
+			continue
+		a.modulate.a = 0.0  # se dibuja (y compila) pero no se ve; se borra solo al acabar su animación
 
 func _spawn_battlefield_actors() -> void:
 	## Gate + Ash, shared by start_wave and the sandbox stage.

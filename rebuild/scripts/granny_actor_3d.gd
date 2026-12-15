@@ -44,6 +44,10 @@ const SPELL_FX_MODELS := ["vortex_book", "magic_words", "poof"]
 
 static var _scene_cache: Dictionary = {}   # glb stem -> PackedScene
 static var _mesh_cache: Dictionary = {}    # obj name -> ArrayMesh
+## Port: un material por textura, compartido. Antes cada efecto creaba uno nuevo; si el efecto
+## se borraba a los pocos fotogramas (humo, explosión de catapulta), el material desaparecía
+## antes de que el motor terminara de prepararlo y salía «Parameter "material" is null».
+static var _mat_cache: Dictionary = {}     # [textura, spell_fx] -> StandardMaterial3D
 
 var glb_stem := ""
 var _model: Node3D
@@ -68,6 +72,7 @@ static func render_scale() -> int:
 static func clear_caches() -> void:
 	_scene_cache.clear()
 	_mesh_cache.clear()
+	_mat_cache.clear()
 
 static func glb_stem_for_model(model_uri: String) -> String:
 	var leaf := model_uri.get_file()
@@ -160,6 +165,12 @@ static func load_item_mesh(obj_name: String) -> ArrayMesh:
 	return am
 
 static func _make_item_material(tex: Texture2D, spell_fx := false) -> StandardMaterial3D:
+	var clave := [tex, spell_fx]
+	if not _mat_cache.has(clave):
+		_mat_cache[clave] = _new_item_material(tex, spell_fx)
+	return _mat_cache[clave]
+
+static func _new_item_material(tex: Texture2D, spell_fx := false) -> StandardMaterial3D:
 	## spell_fx swaps ALPHA_SCISSOR for true alpha-blend (the fx atlases carry wide soft-alpha skirts scissor shreds — poof renders empty); DEPTH_DRAW_OPAQUE_ONLY keeps the paper-doll planes depth-sorting while blended.
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

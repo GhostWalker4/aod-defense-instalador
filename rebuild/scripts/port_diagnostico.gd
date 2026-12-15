@@ -333,7 +333,9 @@ func _volcar(motivo: String) -> void:
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
 	if img != null:
-		img.save_png(base + ".png")
+		# guardar el PNG de la pantalla del iPhone tarda ~0,6 s: se hace en otro hilo para no
+		# congelar el juego (antes cada volcado salía en el propio registro como «tirón»)
+		WorkerThreadPool.add_task(img.save_png.bind(base + ".png"), false, "volcado png")
 	var f := FileAccess.open(base + ".txt", FileAccess.WRITE)
 	if f == null:
 		return
@@ -403,10 +405,12 @@ func _notification(what: int) -> void:
 			_fila_rendimiento()
 		NOTIFICATION_APPLICATION_RESUMED:
 			_escribir("[App] vuelve al primer plano")
+			_ultimo_us = 0
 		NOTIFICATION_APPLICATION_FOCUS_OUT:
 			_escribir("[App] pierde el foco (Centro de notificaciones, Centro de control, llamada...)")
 		NOTIFICATION_APPLICATION_FOCUS_IN:
 			_escribir("[App] recupera el foco")
+			_ultimo_us = 0  # el tiempo que la app estuvo en pausa no es un tirón
 		NOTIFICATION_OS_MEMORY_WARNING:
 			_escribir("[Memoria] AVISO DE MEMORIA BAJA del sistema | estática %s | vídeo %s | %s" % [
 				_mb(Performance.get_monitor(Performance.MEMORY_STATIC)),
