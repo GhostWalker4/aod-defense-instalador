@@ -123,13 +123,28 @@ Abre Godot 4.7.2, pulsa **Importar**, elige `aod-rebuild/aod-rebuild/rebuild/pro
 
 ### Pasarlo al iPhone
 
-El rebuild trae un ajuste de exportación «iOS» (`export_presets.cfg`). Exportar a iOS requiere una Mac con
-Xcode:
+La exportación se hace en Windows; la Mac solo compila. No hace falta instalar Godot en la Mac.
 
-1. Copia la carpeta `rebuild` a la Mac, instala Godot 4.7.2 y sus plantillas de exportación.
-2. `godot --headless --path rebuild --export-release "iOS" ../builds/ios` genera el proyecto de Xcode.
-3. Ábrelo en Xcode, firma con tu Apple ID e instálalo en el iPhone (o genera la IPA e instálala con
-   SideStore/AltStore).
+1. **En Windows**, instala las plantillas de exportación de Godot 4.7.2 (en el editor: *Editor →
+   Gestionar plantillas de exportación → Descargar e instalar*; basta con la de iOS) y ejecuta:
+
+   ```bash
+   bash exportar_ios.sh
+   ```
+
+   Deja la carpeta `Xcode/` (unos 420 MB) con `AoDDefense.xcodeproj`, el juego empaquetado y
+   `crear_ipa.sh`. El identificador de la app pasa a ser `com.port.aoddefense` (`--bundle` para otro).
+2. **Copia `Xcode/` a la Mac** (por ejemplo en una memoria USB).
+3. **En la Mac**, con Xcode instalado, abre la Terminal en esa carpeta y ejecuta:
+
+   ```bash
+   bash crear_ipa.sh
+   ```
+
+   Compila sin firmar y deja `AoDDefense.ipa` (si falla, el detalle queda en `build.log`).
+4. **Instala la IPA** en el iPhone con iLoader, SideStore o AltStore, que la firman con tu Apple ID.
+   Conserva el identificador `com.port.aoddefense` o el iPhone la tratará como otra app y no verá la
+   partida guardada.
 
 ---
 

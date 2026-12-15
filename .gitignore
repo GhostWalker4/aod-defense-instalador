@@ -1,5 +1,6 @@
 # lo que genera el instalador
 aod-rebuild/
+Xcode/
 __pycache__/
 *.pyc
 
