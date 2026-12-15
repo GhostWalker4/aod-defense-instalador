@@ -4,12 +4,12 @@ extends Node
 ## El rebuild está diseñado a 960x640 (3:2, el iPhone 4 del original). En un iPhone
 ## actual (19,5:9) sobra ancho. Este módulo usa franjas negras NATIVAS de Godot
 ## (`content_scale_aspect = KEEP`): lo que queda fuera del área de juego no se dibuja.
-## - Batalla: el área de juego es todo el ancho de la zona segura; las franjas negras
-##   quedan donde está la Dynamic Island (y su simétrico), así nada queda debajo de ella.
-##   La cámara ve más campo (main.gd usa `extra_camara()`) y el HUD pega sus grupos a los
-##   bordes de esa área (`anclar_hijos()`).
-## - Menús con fondo a pantalla completa: el área de juego es el 960x640 original y el
-##   resto son franjas negras, como el juego original en un iPhone panorámico.
+## El área de juego es siempre todo el ancho de la zona segura (no cambia entre menús y
+## batalla); las franjas negras quedan donde está la Dynamic Island (y su simétrico).
+## - Batalla: la cámara ve más campo (main.gd usa `extra_camara()`) y el HUD pega sus
+##   grupos a los bordes (`anclar_hijos()`).
+## - Menús: su diseño de 960x640 va centrado; si tienen fondo a pantalla completa, los
+##   lados se rellenan con ese mismo fondo ampliado, difuminado y oscurecido.
 ##
 ## En una pantalla 3:2 todo queda como antes.
 
@@ -21,7 +21,8 @@ var _ancho := 960.0
 var _seguro_izq := 0.0
 var _seguro_der := 0.0
 var _marcos: Array[Control] = []
-var _modo_menu := true  # true: 960x640 con franjas; false: batalla a lo ancho de la zona segura
+var _difuminadas := {}  # Texture2D del fondo -> versión difuminada (se calcula una vez)
+const OSCURECER := 0.55  # brillo del relleno de los lados (1 = igual que el fondo)
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -47,7 +48,7 @@ func _recalcular() -> void:
 	if dbg != null and dbg.args.has("zona-segura"):
 		lado = float(str(dbg.args["zona-segura"])) * f
 	var ancho_batalla := floorf((ventana.x - 2.0 * maxf(lado, 0.0)) / f)
-	_ancho = DISENO.x if _modo_menu else maxf(ancho_batalla, DISENO.x)
+	_ancho = maxf(ancho_batalla, DISENO.x)
 	# las franjas ya dejan fuera la Dynamic Island: nada más que apartar
 	_seguro_izq = 0.0
 	_seguro_der = 0.0
@@ -139,25 +140,21 @@ func registrar_marco(marco: Control) -> void:
 	marco.position = Vector2(margen(), 0.0)
 	if not _marcos.has(marco):
 		_marcos.append(marco)
-		marco.tree_exiting.connect(func() -> void: _marcos.erase(marco))
+		marco.tree_exiting.connect(func() -> void:
+			_marcos.erase(marco)
+			var r: Variant = marco.get_meta("pp_relleno") if marco.has_meta("pp_relleno") else null
+			if is_instance_valid(r):
+				(r as Node).queue_free()
+			marco.remove_meta("pp_relleno"))
 
 func _process(_dt: float) -> void:
-	# un menú con fondo a pantalla completa (principal, opciones, mejoras, carga...) usa el
-	# 960x640 original; si no hay ninguno, la batalla ocupa toda la zona segura
-	var menu := false
-	for marco in _marcos:
-		if is_instance_valid(marco) and _tiene_fondo(marco):
-			menu = true
-			break
-	if menu != _modo_menu:
-		_modo_menu = menu
-		_recalcular()
 	var m := margen()
 	for marco in _marcos:
 		if not is_instance_valid(marco):
 			continue
 		marco.position.x = m + float(marco.get_meta("pp_desliz", 0.0))
 		marco.size = DISENO
+		_colocar_relleno(marco)
 		# los hijos a pantalla completa (fondos oscuros, vídeo) cubren todo el ancho
 		for n in marco.get_children():
 			var c := n as Control
@@ -166,12 +163,73 @@ func _process(_dt: float) -> void:
 					c.offset_left = -m
 					c.offset_right = m
 
-func _tiene_fondo(marco: Control) -> bool:
+func _fondo(marco: Control) -> TextureRect:
+	## el fondo a pantalla completa del menú (principal, opciones, mejoras...), o null
 	if not marco.is_visible_in_tree():
-		return false
+		return null
 	for n in marco.get_children():
 		var t := n as TextureRect
 		if t != null and t.visible and t.texture != null and not t.is_queued_for_deletion() \
 				and t.position.x <= 1.0 and t.size.x >= DISENO.x - 2.0 and t.size.y >= DISENO.y - 2.0:
-			return true
-	return false
+			return t
+	return null
+
+# ------------------------------------------------------------------ relleno de los lados
+
+func _colocar_relleno(marco: Control) -> void:
+	## Detrás del marco (hermano anterior, así los menús pueden vaciar sus hijos sin
+	## llevárselo) va el fondo del menú ampliado a todo el ancho, difuminado y oscurecido.
+	var bg := _fondo(marco)
+	var guardado: Variant = marco.get_meta("pp_relleno") if marco.has_meta("pp_relleno") else null
+	var r: TextureRect = guardado as TextureRect if is_instance_valid(guardado) else null
+	if bg == null or margen() < 1.0:
+		if r != null:
+			r.visible = false
+		return
+	if r == null:
+		var padre := marco.get_parent()
+		if padre == null:
+			return
+		r = TextureRect.new()
+		r.name = "PortRelleno"
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		r.mouse_filter = Control.MOUSE_FILTER_STOP  # los toques a los lados no llegan a la batalla de detrás
+		padre.add_child(r)
+		marco.set_meta("pp_relleno", r)
+	var i_marco := marco.get_index()
+	if r.get_index() != i_marco - 1:  # justo antes del marco
+		r.get_parent().move_child(r, i_marco - 1 if r.get_index() < i_marco else i_marco)
+	r.z_index = marco.z_index
+	r.position = Vector2.ZERO
+	r.size = Vector2(_ancho, DISENO.y)
+	var tex := _difuminada(bg.texture)
+	if r.texture != tex:
+		r.texture = tex
+	var a := marco.modulate.a * bg.modulate.a * bg.self_modulate.a
+	r.modulate = Color(OSCURECER, OSCURECER, OSCURECER, a)
+	r.visible = true
+
+func _difuminada(tex: Texture2D) -> Texture2D:
+	## Versión muy desenfocada de una textura: se reduce a la mitad una y otra vez (cada paso
+	## promedia píxeles) hasta ~48 px de ancho y se vuelve a ampliar con interpolación cúbica.
+	## Se calcula una sola vez por textura; si no se puede leer la imagen se usa la original.
+	if tex == null:
+		return null
+	if _difuminadas.has(tex):
+		return _difuminadas[tex]
+	var salida: Texture2D = tex
+	var img := tex.get_image()
+	if img != null and not img.is_empty():
+		if img.is_compressed():
+			img.decompress()
+		if not img.is_compressed():
+			img.convert(Image.FORMAT_RGBA8)
+			while img.get_width() > 48:
+				img.resize(maxi(img.get_width() / 2, 1), maxi(img.get_height() / 2, 1),
+					Image.INTERPOLATE_BILINEAR)
+			img.resize(img.get_width() * 4, img.get_height() * 4, Image.INTERPOLATE_CUBIC)
+			salida = ImageTexture.create_from_image(img)
+	_difuminadas[tex] = salida
+	return salida

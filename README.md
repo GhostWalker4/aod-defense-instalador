@@ -148,14 +148,16 @@ too and can be copied as a backup.
 ### Full screen on current iPhones
 
 The game was designed for the iPhone 4's 3:2 screen and the rebuild kept it that way, with black bars on
-the sides. In this port (`rebuild/scripts/port_pantalla.gd`) the battle uses the whole usable width:
+the sides. In this port (`rebuild/scripts/port_pantalla.gd`) the game uses the whole usable width:
 
 - **The battle shows more of the field** on the sides, up to the edge of the **safe area**. The strips
   level with the Dynamic Island (and the matching one on the other side) are real black bars: nothing is
   drawn there. The camera never goes past the map.
 - **The HUD goes to the edges**: Ash's health, pause and troops on the left; spells on the right; the wave
   bar centred.
-- **Menus** are shown at 3:2, as in the original, with real black bars on the sides.
+- **Menus** also use the full width, so the screen no longer changes size between menus and battle.
+  Their 3:2 layout stays centred and the sides are filled with the same menu background, enlarged,
+  blurred and darkened.
 - The game rotates with the phone: it can be played with the iPhone turned either way.
 
 On a 3:2 screen everything stays exactly as in the original.

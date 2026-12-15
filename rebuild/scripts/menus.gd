@@ -365,19 +365,21 @@ func _build_upgrades() -> void:
 		b.add_child(lb)
 
 	var region := TextureRect.new()
+	# port: expand_mode antes que la textura; si no, el tamaño mínimo de la textura (776 px)
+	# lo ensancha y en pantalla panorámica se sale del menú por la derecha
+	region.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	region.texture = _tex(MENU_ART + "scroll_region.webp")
 	region.position = Vector2(228, 70)
 	region.size = Vector2(712, 498)
-	region.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	region.stretch_mode = TextureRect.STRETCH_SCALE
 	region.modulate = Color(1, 1, 1, 0.55)
 	region.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(region)
 	var sbar := TextureRect.new()
+	sbar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE  # port: antes que la textura (ver arriba)
 	sbar.texture = _tex(MENU_ART + "scroll_bar.webp")
 	sbar.position = Vector2(923, 72)
 	sbar.size = Vector2(32, 494)
-	sbar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	sbar.stretch_mode = TextureRect.STRETCH_SCALE
 	sbar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(sbar)
