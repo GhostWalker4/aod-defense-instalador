@@ -1,214 +1,220 @@
-# Army of Darkness Defense — instalador del fan rebuild (Godot 4.7)
+# Army of Darkness Defense — modern iOS port (Godot 4.7)
 
-Instalador para el **fan rebuild en Godot** de *Army of Darkness Defense* (Backflip Studios, 2011),
-[Sparky125/aod-rebuild](https://github.com/Sparky125/aod-rebuild) (licencia MIT). El juego original ya no
-funciona en los iPhone actuales: su binario es ARMv7 de 32 bits. El rebuild lo reimplementa en Godot 4.7,
-que sí se puede exportar a iOS moderno.
+**English** · **[Español](README.es.md)**
 
-> **Aviso importante**
-> - Proyecto de fans, **sin fines de lucro y para uso personal**. No tiene relación con Backflip Studios
->   ni con MGM, dueños del juego y de la película.
-> - **Este repositorio no incluye nada del juego**: ni texturas, ni modelos, ni sonidos, ni vídeo, ni
->   iconos. Solo herramientas.
-> - Necesitas **tu propia copia del juego**: el APK de Android, versión **1.1.1**. El instalador saca de
->   ahí todos los assets y los convierte al formato que usa el rebuild.
-> - El instalador descarga el código del rebuild **sin** sus assets (sparse-checkout con
->   `--filter=blob:none`), así que tampoco baja los del repositorio original.
+A fan-made port of *Army of Darkness Defense* (Backflip Studios, 2011) for current iPhones. The original
+game no longer runs on modern iOS: its binary is 32-bit ARMv7. This port builds on the **Godot fan
+rebuild** by [Sparky125/aod-rebuild](https://github.com/Sparky125/aod-rebuild) (MIT license), which
+reimplements the game in Godot 4.7, and adds an installer that extracts every asset from your own APK,
+visual improvements, 120 Hz and an on-phone diagnostic log.
 
----
-
-## Qué hace el instalador
-
-1. Comprueba que tu APK es la versión 1.1.1 (por su huella SHA-256).
-2. Descarga el código del rebuild en un commit fijo (`ea762ba`), sin assets.
-3. Reconstruye `rebuild/assets` desde el APK:
-   - **Sonido**: los 178 OGG se copian tal cual (idénticos byte a byte al rebuild). Un efecto se pasa a WAV.
-   - **Texturas**: 230 PNG del APK pasan a **WebP sin pérdida**. El rebuild original usa WebP con pérdida
-     (calidad 0,85), así que aquí las texturas quedan algo mejor.
-   - **Modelos 3D**: los 33 modelos Granny `.gr2` (comprimidos con Oodle1) se convierten a los 38 `.glb`
-     que usa el juego, con los mismos huesos, mallas y animaciones.
-   - **Vídeo de introducción**: `retina.mp4` del APK a Theora/Vorbis (`.ogv`) con ffmpeg.
-   - **Fuentes, objetos `.obj` e iconos de la app**.
-4. Genera las **piezas que saltan al morir** los esqueletos (`debris`, 132 imágenes).
-5. Genera las **tiras de animación** de cada unidad (`unit_frames`, 400 imágenes) con el propio horneador
-   del rebuild (`tools/render_units.gd`). Para esto se abre una ventana de Godot unos 2 minutos.
-6. Ejecuta la **prueba automática** del rebuild: un bot juega la primera oleada y tiene que ganarla.
-
-### ¿Viene en HD?
-
-Sí. Las texturas «high» del APK tienen la **misma resolución que las de la versión HD para iPad**: lo
-comprobé con 199 imágenes, y 192 son idénticas en tamaño. Los personajes son modelos 3D que se dibujan en
-tiempo real a la resolución de la pantalla.
-
-### ¿Por qué el APK y no el IPA?
-
-El rebuild se hizo a partir de los assets de Android: los sonidos y objetos del APK coinciden byte a byte
-con los del rebuild, y las texturas píxel a píxel. El IPA de iPad usa otra estructura y otros formatos
-(WAV, PVR). Lo que llega a tu iPhone es el proyecto de Godot ya montado, exportado a iOS.
+> **Important**
+> - Fan project, **non-commercial and for personal use only**. It is not affiliated with Backflip Studios
+>   or MGM, who own the game and the film.
+> - **This repository contains nothing from the game**: no textures, models, sounds, video or icons. Only
+>   code (the rebuild's, with my changes) and tools.
+> - You need **your own copy of the game**: the Android APK, version **1.1.1**. The installer extracts
+>   every asset from it and converts it to the format the rebuild uses.
 
 ---
 
-## Guía paso a paso (Windows)
+## What the installer does
 
-### Qué necesitas
+1. Checks that your APK is version 1.1.1 (by its SHA-256 hash).
+2. Copies the Godot project in this repository (`rebuild/`).
+3. Rebuilds `rebuild/assets` from the APK:
+   - **Sound**: the 178 OGG files are copied as they are (byte-identical to the rebuild's). One effect is
+     converted to WAV.
+   - **Textures**: 230 PNGs from the APK become **lossless WebP**. The original rebuild uses lossy WebP
+     (quality 0.85), so textures come out slightly better here.
+   - **3D models**: the 33 Granny `.gr2` models (Oodle1-compressed) are converted to the 38 `.glb` files
+     the game uses, with the same bones, meshes and animations.
+   - **Intro video**: the APK's `retina.mp4` to Theora/Vorbis (`.ogv`) with ffmpeg.
+   - **Fonts, `.obj` props and app icons**.
+4. Generates the **pieces that fly off** when skeletons die (`debris`, 132 images).
+5. Generates each unit's **animation strips** (`unit_frames`, 400 images) with the rebuild's own baker
+   (`tools/render_units.gd`). A Godot window opens for about 2 minutes.
+6. Runs the rebuild's **automatic test**: a bot plays the first wave and has to win it.
 
-| | Para qué |
+### Is it HD?
+
+Yes. The APK's "high" textures have **the same resolution as the iPad HD version**: I checked 199 images
+and 192 are the same size. Characters are 3D models drawn in real time at the screen's resolution.
+
+### Why the APK and not the IPA?
+
+The rebuild was made from the Android assets: the APK's sounds and props match the rebuild byte for
+byte, and its textures pixel for pixel. The iPad IPA uses a different layout and formats (WAV, PVR). What
+reaches your iPhone is the assembled Godot project, exported to iOS.
+
+---
+
+## Step-by-step guide (Windows)
+
+### What you need
+
+| | What for |
 |---|---|
-| **Un PC con Windows 10 u 11** | Reconstruir el proyecto. Unos 2 GB libres. |
-| **Git para Windows** | Trae **Git Bash**, donde se ejecuta el instalador: <https://git-scm.com/download/win> |
-| **Python 3.9 o superior** | Las conversiones. Al instalarlo, marca «Add python.exe to PATH». El instalador añade Pillow y NumPy si faltan. |
-| **ffmpeg (compilación «full»)** | El vídeo. En PowerShell: `winget install Gyan.FFmpeg` |
-| **Godot 4.7.2 estándar** (no .NET) | Importar, hornear animaciones y probar: <https://godotengine.org/download> |
-| **El APK 1.1.1 del juego** | Tu copia. Aquí no se incluye. |
+| **A Windows 10 or 11 PC** | Rebuilding the project. About 2 GB free. |
+| **Git for Windows** | Provides **Git Bash**, where the installer runs: <https://git-scm.com/download/win> |
+| **Python 3.9 or later** | The conversions. When installing, tick "Add python.exe to PATH". The installer adds Pillow and NumPy if missing. |
+| **ffmpeg ("full" build)** | The video. In PowerShell: `winget install Gyan.FFmpeg` |
+| **Godot 4.7.2 standard** (not .NET) | Importing, baking animations and testing: <https://godotengine.org/download> |
+| **The game's 1.1.1 APK** | Your copy. Not included here. |
 
-**Cómo saber si tu APK es el correcto:** su huella SHA-256 es
-`4800eac5d52807a7c0d0b4f3e41489a1ce68de7baa0d50b8aa79c4207ebf6bf4`. En PowerShell:
+**How to tell your APK is the right one:** its SHA-256 hash is
+`4800eac5d52807a7c0d0b4f3e41489a1ce68de7baa0d50b8aa79c4207ebf6bf4`. In PowerShell:
 
 ```powershell
-Get-FileHash "C:\Users\TU_USUARIO\Downloads\army-of-darkness-defense-1-1-1.apk"
+Get-FileHash "C:\Users\YOUR_USER\Downloads\army-of-darkness-defense-1-1-1.apk"
 ```
 
-### Ejecutar
+### Run it
 
-1. Descarga este repositorio (botón **Code › Download ZIP**) y descomprímelo en una ruta corta, por ejemplo
-   `C:\AoD`.
-2. En esa carpeta, clic derecho › **Open Git Bash here**.
-3. Pega este comando cambiando las rutas por las tuyas:
+1. Download this repository (**Code › Download ZIP**) and unzip it to a short path, for example `C:\AoD`.
+2. In that folder, right-click › **Open Git Bash here**.
+3. Paste this command, changing the paths to yours:
 
 ```bash
-bash instalar.sh --apk "C:/Users/TU_USUARIO/Downloads/army-of-darkness-defense-1-1-1.apk" --godot "C:/Users/TU_USUARIO/Desktop/Godot_v4.7.2-stable_win64.exe"
+bash instalar.sh --apk "C:/Users/YOUR_USER/Downloads/army-of-darkness-defense-1-1-1.apk" --godot "C:/Users/YOUR_USER/Desktop/Godot_v4.7.2-stable_win64.exe"
 ```
 
-Tarda unos 5 minutos. Al final debe aparecer:
+It takes about 5 minutes. At the end you should see:
 
 ```
 ==> Prueba automática: una oleada jugada por un bot
     [smoke] PASS: wave 1 cleared, killed=6/6, ...
 ```
 
-El proyecto queda en `aod-rebuild/aod-rebuild/rebuild`. Opciones: `--destino CARPETA` para cambiar dónde
-se crea, `--sin-prueba` para saltar la prueba automática y `--sin-mejoras` para dejar el código del
-rebuild tal cual (sin las mejoras visuales de abajo).
+The project ends up in `instalado/rebuild`. Options: `--destino FOLDER` to change where it is created and
+`--sin-prueba` to skip the automatic test. (The installer's messages are in Spanish.)
 
-### Mejoras visuales (activadas por defecto)
+### Visual improvements
 
-El instalador aplica `parches/mejoras_visuales.patch` al código del rebuild:
+Compared with the original rebuild:
 
-- **Personajes 3D a la resolución de la pantalla.** El rebuild dibuja cada personaje en una imagen de
-  2 píxeles por unidad y luego la amplía; en un iPhone eso deja bordes en escalera. Con el parche la imagen
-  se dibuja a 1×, 2× o 3× según el tamaño de la pantalla (2× en un iPhone actual).
-- **Antialiasing MSAA 4×** en esas imágenes y bordes de recorte suaves (*alpha to coverage*) en lugar de
-  cortes de todo o nada.
-- **Filtrado lineal con mipmaps** en vez de «vecino más cercano», que pixelaba las texturas al escalarlas.
+- **3D characters at the screen's resolution.** The rebuild draws each character into an image at 2 pixels
+  per unit and then scales it up; on an iPhone that leaves stair-stepped edges. In this port the image is
+  drawn at 1×, 2× or 3× depending on the screen size (2× on a current iPhone).
+- **4× MSAA antialiasing** on those images and soft cut-out edges (*alpha to coverage*) instead of
+  all-or-nothing cuts.
+- **Linear filtering with mipmaps** instead of "nearest neighbour", which pixelated textures when scaled.
 
-No cambia la jugabilidad: la prueba automática pasa igual. Cuesta algo más de GPU: medido en un PC a la
-resolución de un iPhone (2556×1179) y sin límite de FPS, la mediana baja de unos 1300 a unos 1180 FPS
-(≈0,08 ms más por fotograma, un 10 %). El juego va a 60 FPS, así que en un iPhone reciente no debería
-notarse; no está medido en un teléfono real.
+Gameplay does not change: the automatic test passes the same. It costs a little more GPU: measured on a PC
+at an iPhone's resolution (2556×1179) with no FPS cap, the median drops from about 1300 to about 1180 FPS
+(≈0.08 ms more per frame, 10%). The game runs at 60 FPS, so it should not be noticeable on a recent
+iPhone; it has not been measured on a real phone.
 
-### Registro de diagnóstico (activado por defecto)
+### Diagnostic log
 
-El instalador añade `parches/diagnostico.patch`: un módulo que trabaja de fondo y guarda en la carpeta
-`Registros` de la app todo lo necesario para corregir fallos después. En el iPhone se ve en la app
-**Archivos → En mi iPhone → AOD Defense → Registros**; desde ahí se comparte por AirDrop o correo. Nada se
-envía por internet. Se guardan las 20 sesiones más recientes.
+`rebuild/scripts/port_diagnostico.gd` is a background module that saves everything needed to fix problems
+later in the app's `Registros` folder. On the iPhone it is in the **Files app → On My iPhone → AOD Defense →
+Registros**; share it from there by AirDrop or email. Nothing is sent over the internet. The 20 most recent
+sessions are kept.
 
-| Archivo | Qué contiene |
+| File | Contents |
 |---|---|
-| `sesion_<fecha>.log` | Modelo de iPhone, iOS, GPU, pantalla y Hz; cada error y aviso con archivo, línea y pila de llamadas; tirones (fotogramas de más de 100 ms); toques y qué control los recibe; cambios de pantalla y oleada; app en segundo plano; avisos de memoria baja del sistema |
-| `rendimiento_<fecha>.csv` | Una fila cada 5 s: FPS, peor fotograma, fotogramas por debajo de 30 FPS, memoria, memoria libre del sistema, memoria de vídeo y de texturas, draw calls, nodos y unidades en pantalla |
-| `diagnostico_<...>.txt` y `.png` | Captura de pantalla y lista de todo lo que se está dibujando (texturas, posiciones, tamaños). Se generan al empezar cada oleada (hasta 6 por sesión), en los tres primeros errores y al tocar la pantalla con **cuatro dedos** |
-| `godot.log` | El registro del propio Godot |
+| `sesion_<date>.log` | iPhone model, iOS, GPU, screen and Hz; every error and warning with file, line and call stack; hitches (frames over 100 ms); touches and which control receives them; screen and wave changes; app sent to background; low-memory warnings from the system |
+| `rendimiento_<date>.csv` | One row every 5 s: FPS, worst frame, frames below 30 FPS, memory, free system memory, video and texture memory, draw calls, nodes and units on screen |
+| `diagnostico_<...>.txt` and `.png` | A screenshot and a list of everything being drawn (textures, positions, sizes). Created when each wave starts (up to 6 per session), on the first three errors and when you tap the screen with **four fingers** |
+| `godot.log` | Godot's own log |
 
-Tocar con **tres dedos** muestra u oculta un contador en pantalla (FPS, memoria, draw calls). En el PC,
-F2 y F3 hacen lo mismo que tres y cuatro dedos. `--sin-diagnostico` instala el juego sin este módulo.
+Tapping with **three fingers** shows or hides an on-screen counter (FPS, memory, draw calls). On the PC, F2
+and F3 do the same as three and four fingers.
 
-La exportación activa además que la carpeta de la app se vea en Archivos, así que ahí también aparece la
-partida guardada (`save.json`), que se puede copiar como respaldo.
+The export also makes the app's folder visible in Files, so your save game (`save.json`) shows up there
+too and can be copied as a backup.
 
-### 120 Hz en iPhone (ProMotion)
+### 120 Hz on iPhone (ProMotion)
 
-No hace falta tocar nada: Godot 4.7 añade `CADisableMinimumFrameDurationOnPhone` al `Info.plist` de la
-exportación iOS y pide 120 FPS al sistema cuando `display/window/ios/allow_high_refresh_rate` está activo,
-que es su valor por defecto (el rebuild no lo cambia ni pone límite de FPS). En un iPhone con ProMotion
-(13 Pro y posteriores, incluido el 16 Pro) el juego irá a 120 FPS si el teléfono puede mantenerlos; iOS
-baja a 60 con el modo de bajo consumo activado.
+Nothing to change: Godot 4.7 adds `CADisableMinimumFrameDurationOnPhone` to the iOS export's `Info.plist`
+and asks the system for 120 FPS when `display/window/ios/allow_high_refresh_rate` is on, which is its
+default (the rebuild does not change it or cap FPS). On a ProMotion iPhone (13 Pro and later, including the
+16 Pro) the game runs at 120 FPS if the phone can sustain it; iOS drops to 60 in Low Power Mode.
 
-La lógica del juego usa el tiempo transcurrido entre fotogramas, así que a 120 FPS no va más rápido: la
-prueba automática pasa igual limitada a 30, 60 y 120 FPS.
+Game logic uses the time elapsed between frames, so it does not run faster at 120 FPS: the automatic test
+passes the same when capped at 30, 60 and 120 FPS.
 
-### Jugar en el PC
+### Play on the PC
 
-Abre Godot 4.7.2, pulsa **Importar**, elige `aod-rebuild/aod-rebuild/rebuild/project.godot` y pulsa **F5**.
+Open Godot 4.7.2, click **Import**, choose `instalado/rebuild/project.godot` and press **F5**.
 
-### Pasarlo al iPhone
+### Put it on the iPhone
 
-La exportación se hace en Windows; la Mac solo compila. No hace falta instalar Godot en la Mac.
+The export is done on Windows; the Mac only compiles. You don't need Godot on the Mac.
 
-1. **En Windows**, instala las plantillas de exportación de Godot 4.7.2 (en el editor: *Editor →
-   Gestionar plantillas de exportación → Descargar e instalar*; basta con la de iOS) y ejecuta:
+1. **On Windows**, install the Godot 4.7.2 export templates (in the editor: *Editor → Manage Export
+   Templates → Download and Install*; only the iOS one is needed) and run:
 
    ```bash
    bash exportar_ios.sh
    ```
 
-   Deja la carpeta `Xcode/` (unos 420 MB) con `AoDDefense.xcodeproj`, el juego empaquetado y
-   `crear_ipa.sh`. El identificador de la app pasa a ser `com.port.aoddefense` (`--bundle` para otro).
-2. **Copia `Xcode/` a la Mac** (por ejemplo en una memoria USB).
-3. **En la Mac**, con Xcode instalado, abre la Terminal en esa carpeta y ejecuta:
+   It creates the `Xcode/` folder (about 420 MB) with `AoDDefense.xcodeproj`, the packed game and
+   `crear_ipa.sh`. The app identifier becomes `com.port.aoddefense` (`--bundle` for another).
+2. **Copy `Xcode/` to the Mac** (for example on a USB stick).
+3. **On the Mac**, with Xcode installed, open Terminal in that folder and run:
 
    ```bash
    bash crear_ipa.sh
    ```
 
-   Compila sin firmar y deja `AoDDefense.ipa` (si falla, el detalle queda en `build.log`).
-4. **Instala la IPA** en el iPhone con iLoader, SideStore o AltStore, que la firman con tu Apple ID.
-   Conserva el identificador `com.port.aoddefense` o el iPhone la tratará como otra app y no verá la
-   partida guardada.
+   It compiles unsigned and leaves `AoDDefense.ipa` (if it fails, the details are in `build.log`).
+4. **Install the IPA** on the iPhone with iLoader, SideStore or AltStore, which sign it with your Apple ID.
+   Keep the identifier `com.port.aoddefense`, or the iPhone will treat it as another app and won't see the
+   save game.
 
 ---
 
-## Qué tan fiel es la reconstrucción
+## How faithful is the rebuild
 
-Comparé cada archivo generado con el del rebuild original:
+I compared every generated file with the original rebuild's:
 
-| Assets | Resultado |
+| Assets | Result |
 |---|---|
-| 178 OGG, 2 JPG, 13 OBJ (+13 `.obj.txt`) | **Idénticos byte a byte** (el instalador lo verifica con SHA-256). |
-| 2 TTF | Idénticos salvo la fecha de modificación interna. |
-| 230 texturas WebP | Mismos píxeles que el PNG original del APK (el rebuild los guardó con pérdida). |
-| 38 modelos `.glb` | Mismos nodos, geometría, índices, pieles y matrices. Animaciones: rotación exacta y traslación con un error típico de 10⁻⁶; como máximo, 0,12 unidades en el último fotograma de algunos clips. |
-| 400 tiras `unit_frames` | 399 prácticamente idénticas (diferencia media de 0,9 sobre 255). `vortex_book` sale con otro encuadre, porque el autor lo ajustó a mano; el instalador actualiza su entrada en `data/unit_anims.json`. |
-| 132 piezas `debris` | Mismo tamaño y contenido. Son algo más suaves porque se dibujan con filtrado bilineal. En `horseback_skeleton` (Plane08/Plane16) el original repite la misma imagen; aquí cada pieza sale con su malla. |
-| Vídeo de introducción | Recodificado del MP4 del APK (480×320, 30 fps): mismo contenido, no idéntico byte a byte. |
-| Iconos (`icon.ico`, `icon_1024.png`) | Se componen con el logo del juego sobre fondo negro. Similares, no idénticos. |
+| 178 OGG, 2 JPG, 13 OBJ (+13 `.obj.txt`) | **Byte-identical** (the installer checks them with SHA-256). |
+| 2 TTF | Identical except for the internal modification date. |
+| 230 WebP textures | Same pixels as the APK's original PNG (the rebuild saved them lossy). |
+| 38 `.glb` models | Same nodes, geometry, indices, skins and matrices. Animations: exact rotation and translation with a typical error of 10⁻⁶; at most 0.12 units on the last frame of some clips. |
+| 400 `unit_frames` strips | 399 practically identical (mean difference 0.9 out of 255). `vortex_book` comes out with a different framing, because the author tuned it by hand; the installer updates its entry in `data/unit_anims.json`. |
+| 132 `debris` pieces | Same size and content. Slightly softer because they are drawn with bilinear filtering. In `horseback_skeleton` (Plane08/Plane16) the original repeats the same image; here each piece gets its own mesh. |
+| Intro video | Re-encoded from the APK's MP4 (480×320, 30 fps): same content, not byte-identical. |
+| Icons (`icon.ico`, `icon_1024.png`) | Composed from the game's logo on a black background. Similar, not identical. |
 
-Los `.aabb.json` (cajas envolventes) y los `.import` son datos del rebuild, no arte, y se conservan del
-repositorio original.
+The `.aabb.json` files (bounding boxes) and the `.import` files are rebuild data, not art, and are kept from
+the original rebuild.
 
-## Cómo funciona por dentro
+## How it works inside
 
-- `herramientas/oodle1.py`: descompresor Oodle1 para las secciones de los `.gr2`. Es un port a Python del
-  de [opengr2](https://github.com/arves100/opengr2), derivado a su vez de
-  [nwn2mdk](https://github.com/Arbos/nwn2mdk). **Licencia MPL-2.0.**
-- `herramientas/gr2.py`: lector genérico de Granny 2 (v7, 32 bits). El formato se autodescribe con sus
-  tipos.
-- `herramientas/curves.py`: decodifica los 13 formatos de curva de animación de Granny y evalúa las
-  B-splines (de Boor con nudos anclados). Comprobado contra el muestreo del runtime oficial de Granny que
-  usó el autor (error p99 de 3·10⁻⁶).
-- `herramientas/gr2_to_glb.py`: escribe el `.glb` con la estructura que espera
-  `rebuild/scripts/granny_actor_3d.gd`.
-- `herramientas/construir_assets.py`: aplica `datos/manifiesto_assets.json` (qué archivo del APK va a cada
-  ruta y con qué conversión).
-- `herramientas/hornear_debris.py`: rasteriza las piezas de los esqueletos.
-- `herramientas/finalizar_horneado.py`: convierte las tiras horneadas por Godot a WebP.
-- `parches/diagnostico.patch`: el módulo `scripts/port_diagnostico.gd` (autoload) y los ajustes de registro de
+- `herramientas/oodle1.py`: Oodle1 decompressor for the `.gr2` sections. A Python port of the one in
+  [opengr2](https://github.com/arves100/opengr2), itself derived from
+  [nwn2mdk](https://github.com/Arbos/nwn2mdk). **MPL-2.0 license.**
+- `herramientas/gr2.py`: generic Granny 2 reader (v7, 32-bit). The format describes its own types.
+- `herramientas/curves.py`: decodes Granny's 13 animation curve formats and evaluates the B-splines (de Boor
+  with clamped knots). Checked against the official Granny runtime sampling the author used (p99 error
+  3·10⁻⁶).
+- `herramientas/gr2_to_glb.py`: writes the `.glb` with the structure `rebuild/scripts/granny_actor_3d.gd`
+  expects.
+- `herramientas/construir_assets.py`: applies `datos/manifiesto_assets.json` (which APK file goes to each
+  path and with which conversion).
+- `herramientas/hornear_debris.py`: rasterizes the skeleton pieces.
+- `herramientas/finalizar_horneado.py`: converts the strips baked by Godot to WebP.
+- `rebuild/`: the rebuild's Godot project (commit `ea762ba` of Sparky125/aod-rebuild) without its assets and
+  with my changes: `scripts/granny_actor_3d.gd` (character resolution, MSAA and edges), texture filtering
+  in `main.gd`, `menus.gd` and `unit.gd`, and `scripts/port_diagnostico.gd` with its settings in
   `project.godot`.
-- `parches/mejoras_visuales.patch`: las mejoras visuales, como parche de `git apply` sobre el commit fijado
-  del rebuild (`scripts/granny_actor_3d.gd`, más el filtrado de texturas en `main.gd`, `menus.gd` y
-  `unit.gd`).
 
-## Licencias
+## Credits
 
-El código de este repositorio es MIT (ver `LICENSE`), salvo `herramientas/oodle1.py`, que es MPL-2.0. El
-rebuild es MIT. El juego, su arte, su audio y su vídeo pertenecen a sus dueños; por eso no están aquí.
+- **[Sparky125](https://github.com/Sparky125/aod-rebuild)** and the fan rebuild contributors: the Godot
+  reimplementation of the game this port is built on.
+- **Backflip Studios**: the original game. **MGM**: *Army of Darkness*.
+- [opengr2](https://github.com/arves100/opengr2) and [nwn2mdk](https://github.com/Arbos/nwn2mdk): the
+  Oodle1 decompressor `herramientas/oodle1.py` is based on.
+
+## Licenses
+
+- Installer and tools: MIT (`LICENSE`), except `herramientas/oodle1.py`, which is MPL-2.0.
+- `rebuild/`: MIT, © The Army of Darkness Defense: Fan Rebuild Contributors
+  (`rebuild/LICENSE-rebuild.txt`). My changes to it are released under the same license.
+- The game, its art, audio and video belong to their owners; that is why they are not here.

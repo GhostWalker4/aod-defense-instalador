@@ -4,7 +4,7 @@
 #
 # Uso (Git Bash en Windows, después de instalar.sh):
 #   bash exportar_ios.sh [--godot "C:/ruta/Godot_v4.7.2-stable_win64.exe"] \
-#        [--proyecto aod-rebuild/aod-rebuild/rebuild] [--salida Xcode] \
+#        [--proyecto instalado/rebuild] [--salida Xcode] \
 #        [--bundle com.port.aoddefense]
 #
 # Requiere las plantillas de exportación de Godot 4.7.2 instaladas (Editor > Gestionar
@@ -15,7 +15,7 @@ set -euo pipefail
 ruta() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s' "$1"; fi; }
 AQUI="$(ruta "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)")"
 GODOT="${USERPROFILE:-$HOME}/Desktop/Godot_v4.7.2-stable_win64.exe"
-PROY="$AQUI/aod-rebuild/aod-rebuild/rebuild"
+PROY="$AQUI/instalado/rebuild"
 SALIDA="$AQUI/Xcode"
 BUNDLE="com.port.aoddefense"
 
