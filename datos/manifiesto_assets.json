@@ -2609,6 +2609,120 @@
    "dest": "../icon.ico",
    "src": "diffuse.high.en-jrsohqz6cjvojjnimekw36664vosrapm.png",
    "op": "icono_ico"
+  },
+  {
+   "dest": "ui/menu/blank_button_locale.webp",
+   "src": "diffuse.high.en-3iurekvyx3vm3panzhwq74rfmuvj2vet.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/hud/boom_blast_locale.webp",
+   "src": "diffuse.high.en-rpxnxjw6zk4zph7udoeojsyufenb4qhf.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/hud/continue_button_locale.webp",
+   "src": "diffuse.high.en-6msxmruw5dwzeyzfiuumg3ww57y6jmyf.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/hud/danger_popup_locale.webp",
+   "src": "diffuse.high.en-dq2jpmejamgi7azm6rd3jrsvvlak35ln.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/banner_deadites_win_locale.webp",
+   "src": "diffuse.high.en-inkpn5ux5mqnfefwskdu4wmbagefgp2m.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/menu/endless_button_locale.webp",
+   "src": "diffuse.high.en-hr7kideghp3ct6dqlpz2o6oezg2gwzs3.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/menu/music_button_locale.webp",
+   "src": "diffuse.high.en-f66yerwmf6ukk3o3wvjfitmc2yilnqai.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/menu/new_plaque_locale.webp",
+   "src": "diffuse.high.en-eofgqlpxw5jp3iilyrcsm4skx3u7hbj7.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/menu/options_button_locale.webp",
+   "src": "diffuse.high.en-bj7ckkbeiwtxldjkl2ozg374yablvvuz.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/menu/options_screen_bg_locale.webp",
+   "src": "diffuse.high.en-lvnbstd3sbhvyoad4ajutnnz3dfeo7nw.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/hud/paused_locale.webp",
+   "src": "diffuse.high.en-smzg5cqxzyvyurvq2vph4hgvnop3cmbw.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/menu/play_button_locale.webp",
+   "src": "diffuse.high.en-dzabhovulekjhegaddo5sc7iuk7joekx.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/hud/quit_button_locale.webp",
+   "src": "diffuse.high.en-hqedislbchkwy4c3jdwh7uvlvuhe4jus.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/hud/resume_button_locale.webp",
+   "src": "diffuse.high.en-23gwavajvlvaymjgo2fclj5aopcozorl.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/hud/smith_upgrade_bar_locale.webp",
+   "src": "diffuse.high.en-ldba7k4c37b7d6h64ggecadfjxe34pe3.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/menu/upgrade_background_locale.webp",
+   "src": "diffuse.high.en-s72htbdprdrx7sk57bijhzpzwczt2j7f.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "ui/banner_victory_locale.webp",
+   "src": "diffuse.high.en-xpz3wxjypbbhfqhbvhkriakwpez2czja.png",
+   "op": "png_a_webp",
+   "idioma": true
+  },
+  {
+   "dest": "idiomas/en.json",
+   "src": "lstrings-ilmq3lrdh2fugqtavx5xcoollsduii4a.lstrings",
+   "op": "lstrings_a_json",
+   "idioma": true
+  },
+  {
+   "dest": "idiomas/es.json",
+   "src": "lstrings-lbc7fpzom25b7bv3kgggkbe6c54avoaz.lstrings",
+   "op": "lstrings_a_json",
+   "idioma": true
   }
  ],
  "horneados": [

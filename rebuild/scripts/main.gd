@@ -206,7 +206,9 @@ func _ready() -> void:
 
 	# Mouse filter IGNORE — with the default STOP this backdrop swallowed every field tap above the castle art.
 	var sky := ColorRect.new()
-	sky.color = Color(0.02, 0.02, 0.03)
+	# negro puro como el clear_color del original (constants.lua): la luna es opaca con fondo negro
+	# (Material.default_opaque) y sobre un cielo gris oscuro se veía su recuadro.
+	sky.color = Color.BLACK
 	sky.position = world_rect.position
 	sky.size = world_rect.size
 	sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -246,7 +248,9 @@ func _ready() -> void:
 		music_player.bus = "Music"
 		music_player.volume_db = -10.0
 		add_child(music_player)
-	_flash_hint("Muted — press M for sound" if AudioServer.is_bus_mute(0) else "Sound on")
+	# Port: el aviso habla de la tecla M; en el móvil no hay teclado y el original no lo mostraba
+	if not DisplayServer.is_touchscreen_available():
+		_flash_hint("Muted — press M for sound" if AudioServer.is_bus_mute(0) else "Sound on")
 
 	spawner = WaveSpawner.new()
 	spawner.main = self
@@ -1470,7 +1474,7 @@ func buy_castle_upgrade(type_name: String) -> bool:
 		return false
 	var unlock: Variant = entry.get("unlock_wave", 1)
 	if GameState.current_wave < int(unlock):
-		hud.flash_message("%s unlocks at wave %d" % [str(entry.get("title", type_name)), int(unlock)])
+		hud.flash_message(Idioma.de_ingles("%s unlocks at wave %d") % [Idioma.ficha(type_name, "title", str(entry.get("title", type_name))), int(unlock)])
 		return false
 	var levels: Array = entry.get("level_stat", [])
 	var next := GameState.get_castle_level(type_name) + 1
@@ -1479,7 +1483,7 @@ func buy_castle_upgrade(type_name: String) -> bool:
 		return false
 	var cost := int(levels[next - 1].get("cost", 0))
 	if GameState.gold < cost:
-		hud.flash_message("Need %d gold for %s" % [cost, str(entry.get("title", type_name))])
+		hud.flash_message(Idioma.de_ingles("Need %d gold for %s") % [cost, Idioma.ficha(type_name, "title", str(entry.get("title", type_name)))])
 		return false
 	GameState.add_gold(-cost)
 	GameState.set_type_level(type_name, next)
@@ -1489,7 +1493,7 @@ func buy_castle_upgrade(type_name: String) -> bool:
 		_spawn_catapults()
 	elif type_name == "the_pit":
 		_update_pit_visibility()  # the pit art stands up the moment it is bought
-	hud.flash_message("%s upgraded to level %d" % [str(entry.get("title", type_name)), next])
+	hud.flash_message(Idioma.de_ingles("%s upgraded to level %d") % [Idioma.ficha(type_name, "title", str(entry.get("title", type_name))), next])
 	return true
 
 func _try_buy_fixture(screen: Vector2) -> bool:
@@ -2652,7 +2656,7 @@ func upgrade_iron_cap() -> bool:
 	var prices: Array = DB.table("globals").get("iron_level_cap_upgrade_price", [30, 50, 75])
 	var price := int(prices[iron_level - 1])
 	if iron < price:
-		hud.flash_message("Need %d iron to raise the cap" % price)
+		hud.flash_message(Idioma.de_ingles("Need %d iron to raise the cap") % price)
 		return false
 	iron -= price
 	iron_level += 1
@@ -2839,8 +2843,17 @@ func _spawn_smoke_puff(pos: Vector2) -> void:
 func _spawn_boom_cloud(pos: Vector2) -> void:
 	## BOOM cloud pops in at the muzzle, then fades over 1.2 s.
 	var cloud := Sprite2D.new()
-	cloud.texture = load("res://assets/ui/hud/boom_blast.webp")
+	cloud.texture = load(Idioma.imagen("res://assets/ui/hud/boom_blast.webp"))
 	cloud.position = pos
+	if not Idioma.es_ingles():
+		# super_boomstick_weapon.lua:54-63: "BOOM!" traducido, negro con contorno blanco
+		var caja := Control.new()
+		caja.size = cloud.texture.get_size()
+		caja.position = -caja.size * 0.5
+		caja.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cloud.add_child(caja)
+		Idioma.rotulo(caja, Idioma.t("super_boom_effect"), "Gothic_Large", 70.0, Color.BLACK, 130.0,
+			"centro", -12.0, 6.0, false, Color.WHITE, "centro", 1.0 / EFFECT_TEXEL)
 	cloud.scale = Vector2.ZERO
 	cloud.z_index = 50
 	fx_layer.add_child(cloud)

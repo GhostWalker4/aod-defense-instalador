@@ -49,12 +49,18 @@ func _ready() -> void:
 	if ResourceLoader.exists("res://assets/fonts/DroidSerif-Bold.ttf"):
 		wave.add_theme_font_override("font", load("res://assets/fonts/DroidSerif-Bold.ttf"))
 
-	_root.add_child(_plate(HUD_ART + "paused", Vector2(480.0 - 170.0 * ART_PX, 130.0),
-		Vector2(340.0, 146.0) * ART_PX))
+	var pausa := _plate(HUD_ART + "paused", Vector2(480.0 - 170.0 * ART_PX, 130.0),
+		Vector2(340.0, 146.0) * ART_PX)
+	_root.add_child(pausa)
+	if not Idioma.es_ingles():
+		# pausewindow.lua:61-75: en otros idiomas no hay imagen, solo el texto
+		pausa.texture = null
+		Idioma.rotulo(pausa, Idioma.t("paused"), "Gothic_HD", 50.0, Color(1.0, 0.1, 0.1), 400.0)
 
 	var resume := _button(HUD_ART + "resume_button", Vector2(269.0, 138.0) * ART_PX,
 		Vector2(480.0 - 134.5 * ART_PX, 330.0 - 69.0 * ART_PX))
 	resume.pressed.connect(_on_resume)
+	Idioma.placa(resume, "unpause", "Gothic", 25.0, Color.WHITE, 90.0, "centro", -1.0, 3.0)
 	_root.add_child(resume)
 
 	var restart := _button(HUD_ART + "restart", Vector2(174.0, 138.0) * ART_PX,
@@ -65,6 +71,7 @@ func _ready() -> void:
 	var quit := _button(HUD_ART + "quit_button", Vector2(191.0, 98.0) * ART_PX,
 		Vector2(500.0, 470.0 - 49.0 * ART_PX))
 	quit.pressed.connect(_on_quit)
+	Idioma.placa(quit, "quit", "Gothic", 28.0, Color.WHITE, 68.0, "centro", 0.0, 3.0)
 	_root.add_child(quit)
 
 	_music_btn = _button(MENU_ART + "music_button", Vector2(260.0, 112.0) * ART_PX,
@@ -74,6 +81,9 @@ func _ready() -> void:
 	_sound_btn = _button(MENU_ART + "sound_button", Vector2(260.0, 112.0) * ART_PX,
 		Vector2(480.0 + 10.0 * ART_PX, 588.0 - 56.0 * ART_PX))
 	_sound_btn.pressed.connect(_on_sound)
+	for par: Array in [[_music_btn, "options_music"], [_sound_btn, "options_sound"]]:
+		Idioma.placa(par[0], par[1], "Gothic_Large", 25.0, Color.WHITE, 65.0, "centro", -12.0, 3.0,
+			true, MENU_ART + "music_button_locale.webp")
 	_root.add_child(_sound_btn)
 	_music_check = _check_mark(_music_btn)
 	_sound_check = _check_mark(_sound_btn)

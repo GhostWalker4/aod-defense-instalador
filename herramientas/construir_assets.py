@@ -18,6 +18,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gr2_to_glb  # noqa: E402
+import lstrings  # noqa: E402
 
 
 def sha256(p):
@@ -57,6 +58,11 @@ def main(apk_dir, rebuild, manifest_path):
             elif op == 'mp4_a_ogv':
                 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-c:v', 'libtheora', '-q:v', '8',
                                 '-c:a', 'libvorbis', '-q:a', '5', dest], check=True)
+            elif op == 'lstrings_a_json':
+                # textos oficiales del juego en un idioma: {clave: texto}
+                _idioma, textos = lstrings.leer(src)
+                with open(dest, 'w', encoding='utf-8', newline='\n') as f:
+                    json.dump(textos, f, ensure_ascii=False, indent=1, sort_keys=True)
             elif op in ('icono_png', 'icono_ico'):
                 logo = Image.open(src).convert('RGBA')
                 lado = 1024

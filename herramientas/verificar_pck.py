@@ -2,8 +2,9 @@
 
 Godot solo empaqueta por defecto los recursos que reconoce. Los modelos de los objetos
 (`assets/items/*.obj.txt`: cabezas, escudos y armas de los esqueletos, la escoba y la horca
-de las aldeanas...) se leen con FileAccess y hay que incluirlos con el filtro del preset. Si
-faltan, el juego no falla: simplemente dibuja a los personajes sin esas piezas.
+de las aldeanas...) y los textos traducidos (`assets/idiomas/*.json`) se leen con FileAccess y
+hay que incluirlos con el filtro del preset. Si faltan, el juego no falla: dibuja a los
+personajes sin esas piezas o se queda en inglés.
 
 Uso: python verificar_pck.py JUEGO.pck CARPETA_DEL_PROYECTO
 """
@@ -41,7 +42,8 @@ def main() -> None:
     pck, proyecto = Path(sys.argv[1]), Path(sys.argv[2])
     dentro = listar_pck(pck)
     faltan = []
-    for patron in ("assets/items/*.obj.txt", "data/*.json", "assets/video/*.ogv"):
+    for patron in ("assets/items/*.obj.txt", "data/*.json", "assets/video/*.ogv",
+                   "assets/idiomas/*.json"):
         for f in sorted(proyecto.glob(patron)):
             rel = f.relative_to(proyecto).as_posix()
             if rel not in dentro:
@@ -52,7 +54,11 @@ def main() -> None:
             print("   ", f)
         raise SystemExit(1)
     objs = sum(1 for r in dentro if r.endswith(".obj.txt"))
-    print(f"    Paquete correcto: {len(dentro)} archivos, {objs} modelos de objetos incluidos.")
+    idiomas = sorted(r.rsplit("/", 1)[-1][:-5] for r in dentro if r.startswith("assets/idiomas/"))
+    if "es" not in idiomas:
+        print("Aviso: el paquete no lleva el español (reinstala los assets con instalar.sh).")
+    print(f"    Paquete correcto: {len(dentro)} archivos, {objs} modelos de objetos incluidos, "
+          f"idiomas: {', '.join(['en'] + [i for i in idiomas if i != 'en'])}.")
 
 
 if __name__ == "__main__":

@@ -22,6 +22,7 @@ DB="*res://scripts/data_db.gd"
 GameState="*res://scripts/game_state.gd"
 Dbg="*res://scripts/dbg.gd"
 PortPantalla="*res://scripts/port_pantalla.gd"
+Idioma="*res://scripts/idioma.gd"
 PortDiagnostico="*res://scripts/port_diagnostico.gd"
 
 [display]

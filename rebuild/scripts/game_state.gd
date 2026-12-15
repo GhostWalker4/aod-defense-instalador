@@ -143,8 +143,8 @@ func record_endless_score(score: int) -> void:
 func wave_label() -> String:
 	## the single wave-text source; past FINAL_WAVE renders "Wave ∞" — a > gate so stale past-50 saves show the sentinel too.
 	if current_wave > FINAL_WAVE:
-		return "Wave ∞"
-	return "Wave %d" % maxi(current_wave, 1)
+		return Idioma.t("wave", ["∞"])
+	return Idioma.t("wave", [maxi(current_wave, 1)])
 
 func is_endless_unlocked() -> bool:
 	return endless_unlocked or current_wave > FINAL_WAVE

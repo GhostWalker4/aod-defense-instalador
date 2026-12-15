@@ -26,6 +26,10 @@ const TEXT := {
 	"so_he_works_faster": "so he works faster",
 }
 
+## Port: en otro idioma, el texto oficial con la misma clave (lstrings del original)
+static func _txt(clave: String) -> String:
+	return TEXT[clave] if Idioma.es_ingles() else Idioma.t(clave)
+
 var main: Node2D
 
 # layer 20 sits above the HUD (10), below the pause menu (40); PROCESS_MODE_ALWAYS keeps the wave-1 hurt modal alive while the tree is paused.
@@ -130,7 +134,7 @@ func _wave1_start() -> void:
 			flash.scale = Vector2(0.5, 0.5)  # 2px/world fallback (skippable-safe)
 		main.gate.add_child(flash)
 		_pulse_alpha(flash, 0.6)
-	var banner := _mk_banner([TEXT["protect_the_book"]], "top")
+	var banner := _mk_banner([_txt("protect_the_book")], "top")
 	_track(banner)
 	if main.gate != null and is_instance_valid(main.gate):
 		var arrow := _mk_arrow("left", banner.size * 0.0 + Vector2(60.0, 6.0))
@@ -162,7 +166,7 @@ func _wave1_part1() -> void:
 		_w1_stage = 3
 		return
 	_w1_stage = 2
-	var banner := _mk_banner([TEXT["touch_screen"], TEXT["to_move_ash"]], "top")
+	var banner := _mk_banner([_txt("touch_screen"), _txt("to_move_ash")], "top")
 	_track(banner)
 	var left := _mk_arrow("left", Vector2.ZERO)
 	left.position = banner.position + Vector2(banner.size.x * 0.5 + 40.0, banner.size.y + 6.0)
@@ -200,7 +204,7 @@ func _wave1_tick() -> void:
 		_wave1_ash_hit()
 
 func _wave1_part2() -> void:
-	var banner := _mk_banner([TEXT["ash_attacks_auto"]], "top")
+	var banner := _mk_banner([_txt("ash_attacks_auto")], "top")
 	_track(banner)
 	get_tree().create_timer(3.0).timeout.connect(func() -> void:
 		if _wave != 1 or main.wave_over:
@@ -218,7 +222,7 @@ func _first_enemy_hurt() -> bool:
 
 func _wave1_part3() -> void:
 	hud().set_spell_button_visible(0, true)
-	var banner := _mk_banner([TEXT["tap_skill_button"], TEXT["for_powerful_attack"]], "top")
+	var banner := _mk_banner([_txt("tap_skill_button"), _txt("for_powerful_attack")], "top")
 	_track(banner)
 	var btn: Control = _spell_button(0)
 	if btn != null:
@@ -249,7 +253,7 @@ func _wave1_ash_hit() -> void:
 	_layer.add_child(dim)
 	var tw := dim.create_tween()
 	tw.tween_property(dim, "color:a", 0.5, FADE)
-	var banner := _mk_banner([TEXT["ash_is_hurt"], TEXT["run_left"]], "top")
+	var banner := _mk_banner([_txt("ash_is_hurt"), _txt("run_left")], "top")
 	var arrow := _mk_arrow("right", Vector2.ZERO)
 	arrow.position = banner.position - Vector2(arrow.size.x + 8.0, 0.0)
 	arrow.mouse_entered.connect(_dismiss_wave1_hurt.bind(dim, banner, arrow))
@@ -291,7 +295,7 @@ func _wave2_start() -> void:
 	_wave2_part1()
 
 func _wave2_part1() -> void:
-	var banner := _mk_banner([TEXT["smithy_makes_iron"], TEXT["to_summon_allies"]], "bottom-right")
+	var banner := _mk_banner([_txt("smithy_makes_iron"), _txt("to_summon_allies")], "bottom-right")
 	_track(banner)
 	var chip: Control = hud().smith_chip
 	if chip != null:
@@ -320,7 +324,7 @@ func _wave2_tick() -> void:
 		_wave2_ash_hit()
 
 func _wave2_part2() -> void:
-	var banner := _mk_banner([TEXT["tap_peasant"], TEXT["to_summon_him"]], "bottom-right")
+	var banner := _mk_banner([_txt("tap_peasant"), _txt("to_summon_him")], "bottom-right")
 	_track(banner)
 	var btn: Control = hud().unit_buttons.get("peasant", {}).get("btn", null)
 	if btn == null:
@@ -337,7 +341,7 @@ func _wave2_part2() -> void:
 	_track(arrow)
 
 func _wave2_ash_hit() -> void:
-	var banner := _mk_banner([TEXT["ash_is_hurt"], TEXT["you_lose_if_fall"]], "top")
+	var banner := _mk_banner([_txt("ash_is_hurt"), _txt("you_lose_if_fall")], "top")
 	_track(banner)
 	var lb: Control = _ash_lifebar_anchor()
 	if lb != null:
@@ -367,14 +371,14 @@ func _wave3_start() -> void:
 		if _wave != 3 or main.wave_over or _w3_iron_shown:
 			return
 		_w3_iron_shown = true
-		_w3_iron_banner = _mk_banner([TEXT["grab_iron"], TEXT["for_smithy"]], "top")
+		_w3_iron_banner = _mk_banner([_txt("grab_iron"), _txt("for_smithy")], "top")
 		_track(_w3_iron_banner)
 		_mk_circle_on_coin(get_meta("w3_iron_bar", null)))
 
 func _wave3_tick() -> void:
 	if not _w3_gold_shown and ash_x() > 750.0:
 		_w3_gold_shown = true
-		var banner := _mk_banner([TEXT["grab_coins"], TEXT["for_upgrades"]], "top")
+		var banner := _mk_banner([_txt("grab_coins"), _txt("for_upgrades")], "top")
 		_track(banner)
 		_mk_circle_on_coin(get_meta("w3_gold_coin", null))
 	if _w3_iron_shown and ash_x() > 400.0:
@@ -390,7 +394,7 @@ func _smithy_tick() -> void:
 	if _smithy_prompt == null:
 		if main.iron >= IRON_TRIGGER:
 			_smithy_prompt = _mk_banner(
-				[TEXT["upgrade_smithy"], TEXT["so_he_works_faster"]], "top")
+				[_txt("upgrade_smithy"), _txt("so_he_works_faster")], "top")
 			_track(_smithy_prompt)
 			var chip: Control = hud().smith_chip
 			if chip != null:

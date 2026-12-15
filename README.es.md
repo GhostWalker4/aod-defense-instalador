@@ -115,6 +115,25 @@ notarse; no está medido en un teléfono real.
 - **Galope «doble» en el menú principal.** El original pone un galope en bucle mientras el caballo camina
   y lo para al detenerse; el rebuild relanzaba el clip de 4 s cada 1,4 s (y dos veces al arrancar), así
   que se oían 3 o 4 galopes solapados.
+- **Botones que se quedaban oscurecidos tras tocarlos** (pausa, herrero, menú de pausa). En pantallas
+  táctiles Godot deja el «ratón» encima del botón al levantar el dedo; ahora se aparta al soltar.
+- **La batalla seguía al bajar el Centro de notificaciones o cambiar de app**, y al volver daba un salto
+  de varios segundos. Como el original en iPhone, ahora se abre la pausa.
+- **Recuadro alrededor de la luna.** La luna es una imagen opaca con fondo negro; el original borra la
+  pantalla en negro puro y el rebuild pintaba el cielo gris muy oscuro, así que se veía el recuadro.
+- **Aviso «Sound on / press M»** al empezar cada batalla: ya no sale en el móvil (no hay teclado).
+
+### Español
+
+El juego original trae su traducción oficial a 9 idiomas además del inglés (300 textos cada uno) y el
+rebuild solo usaba el inglés. El instalador extrae ahora del APK el inglés y el español
+(`assets/idiomas/`) y las imágenes **en blanco** de los botones y carteles con texto: en cualquier idioma
+que no fuera el inglés, el original usaba esas versiones sin texto y escribía encima el texto traducido,
+con su fuente, tamaño y color. El port hace lo mismo (`rebuild/scripts/idioma.gd`).
+
+El idioma sigue al del sistema, como el original, y se puede cambiar en **Opciones** (botón debajo de
+«Legal»). Las voces y el vídeo de introducción siguen en inglés. Nada de esto se sube al repositorio:
+todo sale del APK de cada uno.
 
 ### Registro de diagnóstico
 

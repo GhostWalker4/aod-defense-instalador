@@ -115,6 +115,16 @@ iPhone; it has not been measured on a real phone.
   stops it when it halts; the rebuild retriggered the 4 s clip every 1.4 s (and twice on start), so 3 or 4
   overlapping gallops were heard.
 
+### Spanish
+
+The original game ships its official translation into 9 languages besides English (300 strings each);
+the rebuild only used English. The installer now extracts English and Spanish from the APK
+(`assets/idiomas/`) together with the **blank** versions of the buttons and banners that carry text: for
+any language other than English the original used those blank versions and drew the translated text on
+top with its own font, size and colour. The port does the same (`rebuild/scripts/idioma.gd`). The
+language follows the system, like the original, and can be switched in **Options**. Voices and the intro
+video stay in English. None of it is committed: it all comes from each user's APK.
+
 ### Diagnostic log
 
 `rebuild/scripts/port_diagnostico.gd` is a background module that saves everything needed to fix problems

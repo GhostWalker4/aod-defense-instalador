@@ -172,9 +172,13 @@ func _tex(path: String) -> Texture2D:
 func _menu_bg(title2: String) -> void:
 	## the shop art has "UPGRADES" baked into its header band -- no title strip for the shop; other callers get a strip
 	var bg := TextureRect.new()
-	bg.texture = _tex(MENU_ART + "upgrade_background.webp")
+	bg.texture = _tex(Idioma.imagen(MENU_ART + "upgrade_background.webp"))
 	bg.size = Vector2(960, 640)
 	_root.add_child(bg)
+	if not Idioma.es_ingles() and state == "upgrades":
+		# upgradeunitmenuwindow.lua: Georgia Bold 23, anclado a la derecha (-75, 147)
+		Idioma.rotulo(bg, Idioma.t("UPGRADES"), "Georgia Bold", 23.0, Color.WHITE, 150.0,
+			"der", -75.0, 147.0)
 	if state != "upgrades":
 		var strip := ColorRect.new()
 		strip.color = Color(0.02, 0.02, 0.04, 0.92)
@@ -224,6 +228,24 @@ func _menu_bg(title2: String) -> void:
 	cont.pressed.connect(_on_continue)
 	_root.add_child(cont)
 
+## Port: texto de las placas en otros idiomas, con el formato del Lua original
+## (mainmenuwindow, optionsmenuwindow, selectunitwindow, upgradeunitmenuwindow...):
+## [clave, estilo, alto, color, ancho_max, alineación, dx, dy, ancho original en puntos, imagen]
+## imagen: "" = su versión en blanco (*_locale), BLANCO = blank_button_locale, "-" = solo texto
+const BLANCO := MENU_ART + "blank_button_locale.webp"
+const PLACAS := {
+	"play_button": ["play", "Gothic_Large", 45.0, Color(1, 0, 0), 62.0, "izq", 15.0, 3.0, 153.75, ""],
+	"options_button": ["options", "Gothic_Large", 30.0, Color.WHITE, 75.0, "der", -14.0, 1.0, 153.75, ""],
+	"endless_button": ["endless", "Gothic_Large", 35.0, Color(0.63, 0.27, 1.0), 115.0, "centro", 0.0, 5.0, 153.75, ""],
+	"back_button": ["options_back", "Georgia Bold", 16.0, Color.WHITE, 44.0, "centro", 0.0, 2.4, 65.2, BLANCO],
+	"menu_button": ["menu", "Georgia Bold", 18.0, Color.WHITE, 45.0, "centro", 0.0, 2.5, 65.2, BLANCO],
+	"continue_button": ["continue", "Georgia Bold", 25.0, Color.WHITE, 95.0, "centro", 0.0, 4.0, 118.1, ""],
+	"credits_button": ["options_credits", "Gothic_Large", 25.0, Color.WHITE, 250.0, "der", -5.0, 0.0, 0.0, "-"],
+	"reset_game_button": ["options_reset_game", "Gothic_Large", 25.0, Color.WHITE, 250.0, "der", -5.0, 0.0, 0.0, "-"],
+	"intro_button": ["options_intro", "Gothic_Large", 25.0, Color.WHITE, 250.0, "der", -5.0, 0.0, 0.0, "-"],
+	"restore_purchases_button": ["options_restore_purchases", "Gothic_Large", 25.0, Color.WHITE, 275.0, "der", -5.0, 0.0, 0.0, "-"],
+}
+
 func _plate_btn(art: String, base: String, sz: Vector2) -> TextureButton:
 	var b := TextureButton.new()
 	b.texture_normal = _tex(base + art + ".webp")
@@ -231,7 +253,23 @@ func _plate_btn(art: String, base: String, sz: Vector2) -> TextureButton:
 	b.stretch_mode = TextureButton.STRETCH_SCALE
 	b.custom_minimum_size = sz
 	b.size = sz
+	_localizar_placa(b, art)
 	return b
+
+func _localizar_placa(b: TextureButton, art: String) -> void:
+	if Idioma.es_ingles() or not PLACAS.has(art):
+		return
+	var f: Array = PLACAS[art]
+	var escala := 2.0 if f[8] == 0.0 else b.size.x / float(f[8])
+	match str(f[9]):
+		"-":
+			b.texture_normal = null  # el original deja solo el texto
+		"":
+			b.texture_normal = _tex(Idioma.imagen(b.texture_normal.resource_path))
+		var ruta:
+			b.texture_normal = _tex(ruta)
+	Idioma.rotulo(b, Idioma.t(f[0]), f[1], f[2], f[3], f[4], f[5], f[6], f[7], true,
+		Color(0, 0, 0, 0), "centro", escala)
 
 func _mk_label(text: String, sz: int, col: Color) -> Label:
 	var l := Label.new()
@@ -564,7 +602,7 @@ func _make_row(id: String, tab: String) -> Control:
 	if entry.is_empty():
 		return row
 
-	var title: String = str(entry.get("title", id))
+	var title: String = Idioma.ficha(id, "title", str(entry.get("title", id)))
 	var lvl := GameState.get_type_level(id)
 	if is_castle:
 		# unbought castle upgrades sit at level 0 (leveled separately from the lock)
@@ -584,7 +622,7 @@ func _make_row(id: String, tab: String) -> Control:
 		var tl := _mk_label(title, 26, Color.WHITE)
 		tl.position = Vector2(215, 14)
 		row.add_child(tl)
-		var ul := _mk_label("Unlocked At Wave %d" % unlock, 20, Color(0.9, 0.9, 0.9))
+		var ul := _mk_label(Idioma.t("unlocked_at", [unlock]), 20, Color(0.9, 0.9, 0.9))
 		ul.position = Vector2(215, 56)
 		row.add_child(ul)
 		return row
@@ -700,7 +738,7 @@ func _make_row(id: String, tab: String) -> Control:
 	# an unbought castle upgrade (level 0) shows NO level label
 	if not (is_castle and lvl < 1):
 		var lv := _mk_label(("MELEE" if is_melee_weapon
-			else ("MAX" if next > levels.size() else "LEVEL %d" % lvl)), 22,
+			else (Idioma.t("MAX") if next > levels.size() else Idioma.t("level_caps", [lvl]))), 22,
 			Color(0.9, 0.9, 0.9))
 		lv.position = Vector2(215, 56)
 		row.add_child(lv)
@@ -757,11 +795,11 @@ func _make_row(id: String, tab: String) -> Control:
 func _detail_subtitle(entry: Dictionary, id: String, tab: String, cat: String) -> String:
 	## the locale renders the subtitle dash-wrapped ("- Skill -"); the original never says "Unit"
 	if cat == "spells":
-		return "- Skill -"
+		return Idioma.de_ingles("- Skill -")
 	if cat == "weapons":
-		return "- Weapon -"
+		return Idioma.t("Weapon")
 	var fallback := "Castle Upgrade" if tab == "castle" else "Troop"
-	return "- %s -" % str(entry.get("unit_type", fallback))
+	return Idioma.tipo(str(entry.get("unit_type", fallback)), true)
 
 func _detail_rows(entry: Dictionary, id: String, lvl: int) -> Array:
 	## stat rows top->bottom: info_text alone, else damage (heal icon + |value| for healers) -> ash-only melee weapon -> health
@@ -835,7 +873,7 @@ func _open_detail(id: String, tab: String) -> void:
 	var entry: Dictionary = DB.entry(cat, id)
 	if entry.is_empty():
 		return
-	var title: String = str(entry.get("title", id))
+	var title: String = Idioma.ficha(id, "title", str(entry.get("title", id)))
 
 	var icon := _entry_icon(_cell_icon_uri(entry, id), Vector2(88, 88))
 	icon.position = Vector2(38, 42)
@@ -880,7 +918,7 @@ func _open_detail(id: String, tab: String) -> void:
 		var col_colors := [Color.WHITE, Color(0, 1, 0)]  # next level pure green (:279)
 		var col_rows := [cur_rows, nxt_rows]
 		for ci in 2:
-			var lv2 := _mk_label("Lvl %d" % (lvl + ci), 28, col_colors[ci])
+			var lv2 := _mk_label(Idioma.t("level", [lvl + ci]), 28, col_colors[ci])
 			lv2.position = Vector2(170 + ci * 100, 130)
 			lv2.size = Vector2(120, 40)
 			lv2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -903,7 +941,7 @@ func _open_detail(id: String, tab: String) -> void:
 			ii.size = Vector2(32, 32)
 			card.add_child(ii)
 
-	var desc: String = str(entry.get("description", ""))
+	var desc: String = Idioma.ficha(id, "description", str(entry.get("description", "")))
 	if desc != "":
 		var dl := _mk_label(desc, 22, Color(1.0, 0.85, 0.3))
 		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -916,7 +954,7 @@ func _open_detail(id: String, tab: String) -> void:
 			dl.size = Vector2(480, 130)
 		dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		card.add_child(dl)
-	var flavor: String = str(entry.get("flavor_text", ""))
+	var flavor: String = Idioma.ficha(id, "flavor", str(entry.get("flavor_text", "")))
 	if flavor != "" and not has_stats:
 		var fl := _mk_label('"%s"' % flavor, 17, Color.WHITE)
 		fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1089,6 +1127,9 @@ func _build_troops() -> void:
 			np.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			np.stretch_mode = TextureRect.STRETCH_SCALE
 			cell.add_child(np)
+			# selectunitwindow.lua:270-280: new_plaque_locale + "NUEVO" en negro
+			Idioma.placa(np, "new_plaque", "Helvetica", 12.0, Color.BLACK, 25.0, "centro",
+				-7.8, 7.8, false, "", np.size.x / 30.0)
 		# the attack row ALWAYS renders for an available troop (heal icon + |damage| for healers, 0 weaponless); labels x=114 = R10-06 nudge (see Ash note)
 		var dmg := _unit_damage(t, maxi(lvl, 1))
 		var ai := TextureRect.new()
@@ -1363,6 +1404,9 @@ func _build_spells() -> void:
 			np.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			np.stretch_mode = TextureRect.STRETCH_SCALE
 			cell.add_child(np)
+			# selectunitwindow.lua:270-280: new_plaque_locale + "NUEVO" en negro
+			Idioma.placa(np, "new_plaque", "Helvetica", 12.0, Color.BLACK, 25.0, "centro",
+				-7.8, 7.8, false, "", np.size.x / 30.0)
 
 		# picked: gold edge + dimmed icon; click toggles
 		var selected: bool = id in GameState.selected_spells
@@ -1467,19 +1511,19 @@ func _show_unlock_card() -> void:
 			cl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			icon.add_child(cl)
 
-	var tl := _mk_label(str(entry.get("title", id)), 30, Color.WHITE)
+	var tl := _mk_label(Idioma.ficha(id, "title", str(entry.get("title", id))), 30, Color.WHITE)
 	tl.position = Vector2(162, 56)
 	tl.size = Vector2(370, 40)
 	tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(tl)
-	var sub: String = "Skill" if bool(item.get("is_spell", false)) \
-		else str(entry.get("unit_type", ""))
+	var sub: String = Idioma.de_ingles("Skill") if bool(item.get("is_spell", false)) \
+		else Idioma.tipo(str(entry.get("unit_type", "")))
 	var sl := _mk_label(sub, 20, Color(0.75, 0.75, 0.75))
 	sl.position = Vector2(162, 96)
 	sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(sl)
 
-	var desc: String = str(entry.get("description", ""))
+	var desc: String = Idioma.ficha(id, "description", str(entry.get("description", "")))
 	if desc != "":
 		var dl := _mk_label(desc, 21, Color(1.0, 0.92, 0.55))
 		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1496,7 +1540,7 @@ func _show_unlock_card() -> void:
 			mb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			card.add_child(mb)
 
-	var flavor: String = str(entry.get("flavor_text", ""))
+	var flavor: String = Idioma.ficha(id, "flavor", str(entry.get("flavor_text", "")))
 	if flavor != "":
 		var fl := _mk_label('"%s"' % flavor, 17, Color.WHITE)
 		fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1684,10 +1728,14 @@ func reset_popup_open() -> bool:
 func _build_options() -> void:
 	## the EN background art ships the "OPTIONS" header baked in
 	var bg := TextureRect.new()
-	bg.texture = _tex(MENU_ART + "options_screen_bg.webp")  # :33-36, 480x320 world
+	bg.texture = _tex(Idioma.imagen(MENU_ART + "options_screen_bg.webp"))  # :33-36, 480x320 world
 	bg.size = Vector2(960, 640)
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root.add_child(bg)
+	if not Idioma.es_ingles():
+		# optionsmenuwindow.lua:68-80: Gothic_HD 65 morado con contorno, arriba a la izquierda (10, -2)
+		Idioma.rotulo(bg, Idioma.t("options_options"), "Gothic_HD", 65.0, Color(0.63, 0.27, 1.0),
+			250.0, "izq", 10.0, 2.0, true, Color(0, 0, 0, 1), "arriba")
 
 	# TOP-RIGHT corner flush with the window -- a bottom-right subtraction put the plate at y=-70, fully off-screen
 	var back := _plate_btn("back_button", MENU_ART, Vector2(139, 75) * ART_PX)
@@ -1718,6 +1766,8 @@ func _build_options() -> void:
 	ll.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	legal.add_child(ll)
 
+	_add_language_toggle()
+
 	# right column plates, labels baked into the art; INTRO is live, RESTORE PURCHASES stays inert
 	var intro := TextureButton.new()
 	intro.texture_normal = _tex(MENU_ART + "intro_button.webp")
@@ -1725,6 +1775,7 @@ func _build_options() -> void:
 	intro.stretch_mode = TextureButton.STRETCH_SCALE
 	intro.size = Vector2(168, 89) * ART_PX
 	intro.position = Vector2(940 - intro.size.x, 356 - intro.size.y)
+	_localizar_placa(intro, "intro_button")
 	# the plate ALWAYS replays (no has_seen_intro gate); the options screen never closes
 	intro.pressed.connect(_play_intro.bind("options"))
 	_root.add_child(intro)
@@ -1746,6 +1797,7 @@ func _build_options() -> void:
 	restore.stretch_mode = TextureButton.STRETCH_SCALE
 	restore.size = Vector2(512, 114) * ART_PX
 	restore.position = Vector2(940 - restore.size.x, 640 - restore.size.y)
+	_localizar_placa(restore, "restore_purchases_button")
 	restore.disabled = true
 	restore.modulate = Color(1, 1, 1, 0.45)  # IAP: inert in the rebuild
 	_root.add_child(restore)
@@ -1764,7 +1816,7 @@ func _build_options() -> void:
 		var grouped := ""
 		for i in range(0, 9, 3):
 			grouped += digits.substr(i, 3) + " "
-		var sc := _bold_label("Score: %s" % grouped.strip_edges(), 40, Color.WHITE)
+		var sc := _bold_label(Idioma.t("endless_score", [grouped.strip_edges()]), 40, Color.WHITE)
 		sc.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 1))
 		sc.add_theme_constant_override("shadow_offset_x", 4)
 		sc.add_theme_constant_override("shadow_offset_y", -4)
@@ -1785,6 +1837,12 @@ func _add_options_toggle(art: String, off_world: Vector2, on_now: bool,
 	btn.position = Vector2(off_world.x * 2.0,
 		(160.0 - off_world.y) * 2.0 - btn.size.y / 2.0)
 	btn.pressed.connect(press)
+	if not Idioma.es_ingles():
+		# optionsmenuwindow.lua:100-105: las dos placas usan music_button_locale + texto
+		btn.texture_normal = _tex(MENU_ART + "music_button_locale.webp")
+		Idioma.rotulo(btn, Idioma.t("options_music" if art.contains("music") else "options_sound"),
+			"Gothic_Large", 25.0, Color.WHITE, 65.0, "centro", -12.0, 3.0, true,
+			Color(0, 0, 0, 0), "centro", btn.size.x / (260.0 * 0.46875))
 	_root.add_child(btn)
 	var ck := TextureRect.new()
 	ck.texture = _tex(MENU_ART + "check.webp")  # textures.check_mark 84x82
@@ -1799,6 +1857,22 @@ func _add_options_toggle(art: String, off_world: Vector2, on_now: bool,
 	btn.pressed.connect(func() -> void:
 		var pm: PauseMenu = main.pause_menu
 		ck.visible = pm.music_on if art.contains("music") else pm.sound_on)
+
+## Port: selector de idioma (inglés / español) debajo de «Legal». El original seguía el
+## idioma del sistema; aquí también es el valor por defecto, pero se puede cambiar.
+func _add_language_toggle() -> void:
+	var btn := TextureButton.new()
+	btn.texture_normal = _tex(MENU_ART + "music_button_locale.webp")
+	btn.ignore_texture_size = true
+	btn.stretch_mode = TextureButton.STRETCH_SCALE
+	btn.size = Vector2(260, 112) * ART_PX
+	btn.position = Vector2(0, 392)
+	_root.add_child(btn)
+	var nombre := "ESPAÑOL" if not Idioma.es_ingles() else "ENGLISH"
+	Idioma.rotulo(btn, nombre, "Gothic_Large", 22.0, Color.WHITE, 100.0, "centro", 0.0, 3.0)
+	btn.pressed.connect(func() -> void:
+		Idioma.cambiar("en" if not Idioma.es_ingles() else "es")
+		get_tree().reload_current_scene())
 
 func _on_options_back() -> void:
 	main.play_sfx("ui_button_02")
@@ -1842,8 +1916,7 @@ func _open_reset_popup() -> void:
 	card.add_child(tl)
 
 	# font 24, not the faithful 32: the DroidSans stand-in wraps to ~8 lines that run under the bottom plates; 24 keeps the 6-line budget
-	var ml := _bold_label("All awarded gold, item upgrades, and the current "
-		+ "wave will be reset.\n\nAre you sure you want to continue?", 24,
+	var ml := _bold_label(Idioma.t("RESET_MESSAGE").strip_edges(), 24,
 		Color.WHITE)
 	ml.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ml.position = Vector2(32, 86)

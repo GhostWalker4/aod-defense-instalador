@@ -1,53 +1,42 @@
 # Pendientes del port
 
-## 1. Traducción al español (siguiente fase)
+## 1. Español (hecho el 2026-12-14, falta probar en el iPhone)
 
-**Buena noticia: el juego original ya trae la traducción oficial al español.** El APK 1.1.1 incluye
-`assets.archondb/lstrings-*.lstrings` en 10 idiomas (en, es, fr, de, it, pt, ja, ko, zh-Hans, zh-Hant).
-El rebuild de Godot no los usa: tiene los textos en inglés escritos en el código.
+El original trae la traducción oficial a 9 idiomas (300 textos cada uno: `assets.archondb/lstrings-*`,
+protobuf, ver `herramientas/lstrings.py`). Para los botones y carteles con texto, en cualquier idioma
+que no fuera el inglés usaba versiones **en blanco** de las imágenes (`*_locale`, 20 en el APK) y
+escribía el texto encima (`util.lua createButtonWithDefaultOrLocale`). Los demás idiomas hacen lo mismo
+que el español: no hay imágenes traducidas en el APK porque no hacían falta.
 
-- **Formato** (comprobado el 2026-12-14): protobuf. Campo 1 = código de idioma; campo 3 = una entrada
-  por texto, con campo 1 = clave (el texto inglés o un identificador como
-  `catapults_spell_description`) y campo 2 = el texto traducido como lista de códigos Unicode (varint).
-  El de español tiene 300 entradas. Ejemplos: `BUY` → «COMPRAR», `Hero` → «- Héroe -»,
-  `catapults_spell_description` → «Lanza municiones de catapulta frente a Ash: el daño se dispersa
-  entre los enemigos».
-- **Plan**:
-  1. Herramienta que extraiga los `.lstrings` del APK a un CSV/JSON de Godot (`TranslationServer`),
-     generado por el instalador desde la copia del usuario (no se publica el texto).
-  2. Cambiar los textos fijos del rebuild (`menus.gd`, `hud.gd`, `pause_menu.gd`,
-     `tutorial_controller.gd`, `data/*.json`) por `tr("clave")` con las mismas claves del original.
-  3. Idioma del iPhone por defecto y selector en Opciones (como en Blood and Glory).
-  4. Fuentes: comprobar que `DroidSerif-Bold.ttf` y la fuente del HUD tienen á é í ó ú ñ ¡ ¿.
-  5. **Imágenes con texto en inglés «horneado»**: PLAY, OPTIONS, UPGRADES, PAUSED, UNPAUSE, QUIT,
-     MUSIC/SOUND, BACK, continue, banners de victoria y derrota, etc. El APK solo trae estas texturas en
-     inglés (550 texturas `.en.`, ninguna `.es.`), así que hay que rehacerlas: borrar el texto del arte
-     y escribirlo encima con la fuente del juego. En Blood and Glory se hizo así con los cómics.
-  6. Vídeo de introducción: está narrado en inglés → subtítulos en español (o doblaje, punto 2).
+Hecho: el instalador extrae `assets/idiomas/{en,es}.json` y las imágenes en blanco; `idioma.gd` traduce
+los textos, pone las imágenes en blanco con el texto encima con el formato del Lua original, sigue el
+idioma del sistema y tiene un botón en Opciones. Erratas oficiales corregidas («Legale», «hiero»).
 
-## 2. Voces en español con un modelo local (opcional, después de la traducción)
+Queda:
+- El vídeo de introducción está narrado en inglés (se podrían añadir subtítulos).
+- Añadir más idiomas sería casi gratis (francés, alemán, italiano, portugués); japonés, coreano y chino
+  necesitan la fuente ARIALUNI del APK (23 MB).
 
-Es posible. Ya tienes instalado **Qwen3-TTS** (Apache 2.0) con su herramienta en
-`Desktop\Eloi\herramientas\voz\qwen_gen.py` (y Chatterbox): clona una voz a partir de una muestra y
-puede leer cualquier texto en español.
+## 2. Voces en español (opcional, sin empezar)
 
-- **Qué hay que doblar**: 127 audios de voz, pero unos 70 son gritos, golpes y muertes (no llevan
-  palabras y se dejan igual). Quedan ~55 frases: intros y finales de oleada (Ash, Arturo, el sabio,
-  la bruja, soldados), frases de hechizos de Ash y las de victoria/derrota. Más la narración del vídeo
-  de introducción.
-- **Cómo**: para cada personaje, una muestra limpia de sus propias frases en inglés como referencia
-  (clonación entre idiomas), traducción de cada frase adaptada a la duración original, generación por
-  lotes, revisión a oído y normalización de volumen. Se guardan con el mismo nombre de archivo, así que
-  el juego no cambia.
-- **Limitaciones**: la clonación entre idiomas pierde parte del parecido y de la actuación (gritos,
-  sarcasmo de Ash); habrá que generar varias tomas por frase y escoger. Como son voces de actores
-  reales, el resultado es solo para uso personal y no se publica (el instalador lo generaría en el PC
-  de cada uno, igual que el resto de assets).
+Técnicamente es posible con **Qwen3-TTS** (ya instalado en `Desktop\Eloi\herramientas\voz`): ~55 frases
+(el resto de los 127 audios son gritos y golpes) más la narración del vídeo.
+
+Recomendación para un proyecto que va a GitHub: **no clonar las voces de los actores** (Ash es la voz
+de Bruce Campbell). Una imitación de la voz de una persona real no se debe publicar ni repartir, y
+tampoco conviene que el repositorio traiga una herramienta para generarla. Opción razonable si se hace:
+- Voces en español **genéricas** (no imitan a nadie), generadas en el PC de cada usuario por el
+  instalador, como el resto de assets; nada de audio en el repositorio.
+- Un ajuste «Voces: inglés / español» en Opciones, visible solo con el juego en español, como propuso
+  el usuario. Por defecto, inglés (las originales).
+- Calidad: generar varias tomas por frase y elegir a oído; las frases cortas de Ash («Groovy»,
+  «Hail to the king, baby») pierden mucho fuera de la voz original.
 
 ## 3. Otros
 
 - **Probar en el iPhone** los arreglos del 2026-12-14 (piezas de los esqueletos y las aldeanas,
-  pantalla panorámica, 120 FPS con Metal, galope) y revisar los nuevos registros.
+  pantalla panorámica, 120 FPS con Metal, galope, botones táctiles, pausa al perder el foco, español)
+  y revisar los nuevos registros.
 - Tirones largos del registro (2,3 s y 6,4 s): coinciden con toques en el borde superior de la
   pantalla (Centro de notificaciones/Control). El registro ahora apunta cuándo la app pierde el foco
   para confirmarlo.

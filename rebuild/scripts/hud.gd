@@ -217,6 +217,9 @@ func _ready() -> void:
 	push_art.size = Vector2(816, 254)
 	push_art.modulate.a = 0.0
 	add_child(push_art)
+	# maingamewindow.lua:1034-1046: danger_popup_locale + "INCOMING ENEMY HORDE" traducido
+	Idioma.placa(push_art, "incoming_horde", "Gothic_Large", 30.0, Color(1, 0, 0), 470.0,
+		"centro", 0.0, 28.0, true, "", 816.0 / (565.0 * 0.46875))
 
 	push_label = _mk_label(20, Color(1, 0.4, 0.3))
 	push_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
@@ -253,6 +256,9 @@ func _ready() -> void:
 	overlay_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.add_child(overlay_banner)
 	overlay_button = _tb("continue_button", CONTINUE_POS, CONTINUE_SIZE)
+	# maingamewindow.lua:729-731
+	Idioma.placa(overlay_button, "continue", "Georgia Bold", 25.0, Color.WHITE, 95.0, "centro",
+		0.0, 4.0)
 	overlay_button.modulate.a = 0.0
 	overlay_button.pressed.connect(_on_overlay_button)
 	overlay.add_child(overlay_button)
@@ -477,6 +483,9 @@ func _rebuild_unit_bar() -> void:
 	smith_popout.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	smith_popout.visible = false
 	chip.add_child(smith_popout)
+	# maingamewindow.lua:267-269: smith_upgrade_bar_locale + "UPGRADE" azul, sin sombra
+	Idioma.placa(smith_popout, "upgrade", "Helvetica-Bold", 18.0, Color(0.2, 0.2, 1.0), 62.0,
+		"der", -13.0, 2.0, false)
 
 func _on_smith_chip() -> void:
 	main.upgrade_iron_cap()
@@ -563,7 +572,7 @@ func _process(dt: float) -> void:
 		var grouped := ""
 		for i in range(0, s.length(), 3):
 			grouped += s.substr(i, 3) + " "
-		score_label.text = "Score: %s" % grouped.strip_edges()
+		score_label.text = Idioma.t("endless_score", [grouped.strip_edges()])
 	else:
 		wave_bar.visible = true
 		score_plate.visible = false
@@ -698,6 +707,20 @@ func _on_spell_button(slot: int) -> void:
 	if slot < equipped.size():
 		main.cast_spell(equipped[slot])
 
+## Como el original en iPhone: si la app pierde el foco en plena batalla (Centro de
+## notificaciones, Centro de control, una llamada, cambiar de app) se abre la pausa. Si no,
+## al volver el primer fotograma trae segundos de golpe y la batalla avanza sin el jugador.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_APPLICATION_FOCUS_OUT and what != NOTIFICATION_APPLICATION_PAUSED:
+		return
+	if not OS.has_feature("mobile"):
+		return
+	if not visible or main == null or main.pause_menu == null or Dbg.args.has("smoke-test"):
+		return
+	if get_tree().paused or (main.menus != null and main.menus.is_open()) or main.wave_over:
+		return
+	main.pause_menu.toggle()
+
 func _unhandled_input(event: InputEvent) -> void:
 	## keys emit the same pressed signals as clicks, so the handlers' own gating applies; the extra guards cover what a click's environment provides (upgrade_iron_cap/cast_spell do NOT self-gate wave_over) — and _unhandled_input (not _input) so keys a focused Control eats never double-fire.
 	if not visible or main == null:
@@ -818,13 +841,21 @@ func show_wave_over(won: bool, awarded := 0, collected := 0) -> void:
 	overlay_dim.modulate.a = 0.0
 	_set_tray_input(false)  # FINAL-09: plates must not steal CONTINUE clicks
 	var bsize := VICTORY_BANNER_SIZE if won else DEFEAT_BANNER_SIZE
-	overlay_banner.texture = load("res://assets/ui/banner_victory.webp" if won
-		else "res://assets/ui/banner_deadites_win.webp")
+	overlay_banner.texture = load(Idioma.imagen("res://assets/ui/banner_victory.webp" if won
+		else "res://assets/ui/banner_deadites_win.webp"))
 	overlay_banner.size = bsize
+	for viejo in overlay_banner.get_children():
+		viejo.queue_free()
+	if won:  # maingamewindow.lua:634-645
+		Idioma.placa(overlay_banner, "victory", "Gothic_HD", 65.0, Color(0.8, 0.7, 0.0), 150.0,
+			"centro", 0.0, 13.0)
+	else:
+		Idioma.placa(overlay_banner, "defeat", "Gothic_HD", 53.0, Color(1, 0, 0), 200.0,
+			"centro", 0.0, 13.0)
 	overlay_banner.position = Vector2(480.0 - bsize.x * 0.5,
 		BANNER_BOTTOM_Y - bsize.y)
 	overlay_banner.modulate.a = 0.0
-	overlay_button.texture_normal = load(HUD_ART + "continue_button.webp")
+	overlay_button.texture_normal = load(Idioma.imagen(HUD_ART + "continue_button.webp"))
 	overlay_button.modulate.a = 0.0
 	overlay_button.visible = true
 	if not won:

@@ -79,6 +79,21 @@ func _recalcular() -> void:
 
 # ------------------------------------------------------------------ medidas
 
+## En pantallas táctiles Godot convierte el toque en un clic y deja el «ratón» encima del
+## botón al levantar el dedo (iOS no manda salida del ratón). Los botones que se oscurecen
+## con el ratón encima (pausa, herrero, menú de pausa) se quedaban oscuros tras tocarlos.
+## Al soltar el dedo se aparta el ratón emulado fuera de la pantalla.
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and not event.pressed \
+			and DisplayServer.is_touchscreen_available():
+		_apartar_raton.call_deferred()
+
+func _apartar_raton() -> void:
+	var m := InputEventMouseMotion.new()
+	m.position = Vector2(-10000.0, -10000.0)
+	m.global_position = m.position
+	Input.parse_input_event(m)
+
 func ancho() -> float:
 	## ancho del lienzo en unidades de diseño (960 en 3:2, ~1390 en un iPhone actual)
 	return _ancho
