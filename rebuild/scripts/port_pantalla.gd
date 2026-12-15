@@ -1,18 +1,17 @@
 extends Node
 ## Pantalla panorámica del port (autoload «PortPantalla»).
 ##
-## El rebuild está diseñado a 960x640 (3:2, el iPhone 4 del original). Con
-## `window/stretch/aspect="expand"` el lienzo sigue midiendo 640 de alto, pero en un
-## iPhone actual (19,5:9) pasa a medir unos 1390 de ancho. Este módulo reparte ese
-## espacio extra:
-## - la cámara de la batalla ve más campo (main.gd usa `extra_camara()`);
-## - el HUD pega sus grupos a los bordes, dentro de la zona segura (Dynamic Island):
-##   `anclar_hijos()` cada fotograma;
-## - los menús y la pausa quedan centrados en un «marco» de 960x640 (`registrar_marco()`)
-##   y, si el menú tiene un fondo a pantalla completa, los lados se rellenan con ese
-##   mismo fondo ampliado, oscurecido y difuminado.
+## El rebuild está diseñado a 960x640 (3:2, el iPhone 4 del original). En un iPhone
+## actual (19,5:9) sobra ancho. Este módulo usa franjas negras NATIVAS de Godot
+## (`content_scale_aspect = KEEP`): lo que queda fuera del área de juego no se dibuja.
+## - Batalla: el área de juego es todo el ancho de la zona segura; las franjas negras
+##   quedan donde está la Dynamic Island (y su simétrico), así nada queda debajo de ella.
+##   La cámara ve más campo (main.gd usa `extra_camara()`) y el HUD pega sus grupos a los
+##   bordes de esa área (`anclar_hijos()`).
+## - Menús con fondo a pantalla completa: el área de juego es el 960x640 original y el
+##   resto son franjas negras, como el juego original en un iPhone panorámico.
 ##
-## En una pantalla 3:2 todos los desplazamientos son 0 y el juego queda como antes.
+## En una pantalla 3:2 todo queda como antes.
 
 signal cambio  # el tamaño del lienzo o la zona segura cambiaron
 
@@ -22,58 +21,39 @@ var _ancho := 960.0
 var _seguro_izq := 0.0
 var _seguro_der := 0.0
 var _marcos: Array[Control] = []
-var _rellenos := {}  # marco -> TextureRect de relleno
-
-var _sombreador_difuso: Shader
+var _modo_menu := true  # true: 960x640 con franjas; false: batalla a lo ancho de la zona segura
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	process_priority = 100  # después de que los menús y el HUD coloquen sus cosas
-	_sombreador_difuso = Shader.new()
-	_sombreador_difuso.code = """
-shader_type canvas_item;
-// relleno lateral de los menús: el fondo ampliado, difuminado y oscurecido
-uniform float oscuro = 0.45;
-void fragment() {
-	vec2 d = vec2(0.012, 0.018);
-	vec4 c = vec4(0.0);
-	float w = 0.0;
-	for (int x = -3; x <= 3; x++) {
-		for (int y = -3; y <= 3; y++) {
-			float k = 1.0 / (1.0 + float(x * x + y * y));
-			c += textureLod(TEXTURE, UV + vec2(float(x), float(y)) * d, 2.0) * k;
-			w += k;
-		}
-	}
-	c /= w;
-	COLOR = vec4(c.rgb * oscuro, 1.0);
-}
-"""
-	get_viewport().size_changed.connect(_recalcular)
+	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	get_window().size_changed.connect(_recalcular)
 	_recalcular()
 
 func _recalcular() -> void:
 	var antes := Vector3(_ancho, _seguro_izq, _seguro_der)
-	var vis := get_viewport().get_visible_rect().size
-	_ancho = maxf(vis.x, DISENO.x)
-	# zona segura del sistema (Dynamic Island / notch), de píxeles de pantalla a unidades del lienzo
-	_seguro_izq = 0.0
-	_seguro_der = 0.0
-	var ventana := DisplayServer.window_get_size()
-	if ventana.x > 0 and ventana.y > 0 and OS.has_feature("mobile"):
+	var ventana := Vector2(DisplayServer.window_get_size())
+	if ventana.x <= 0.0 or ventana.y <= 0.0:
+		return
+	var f := ventana.y / DISENO.y  # píxeles de pantalla por unidad del diseño
+	# zona segura del sistema (Dynamic Island / notch) en píxeles de pantalla; las franjas
+	# son simétricas porque Godot centra el área de juego, así que se toma el lado mayor
+	var lado := 0.0
+	if OS.has_feature("mobile"):
 		var segura := DisplayServer.get_display_safe_area()
-		var f := vis.y / float(ventana.y)
-		_seguro_izq = maxf(0.0, float(segura.position.x)) * f
-		_seguro_der = maxf(0.0, float(ventana.x - segura.end.x)) * f
+		lado = maxf(float(segura.position.x), ventana.x - float(segura.end.x))
 	# prueba en el PC: --zona-segura=N simula N unidades por lado
 	var dbg := get_node_or_null("/root/Dbg")
-	if dbg != null:
-		if dbg.args.has("zona-segura"):
-			_seguro_izq = float(str(dbg.args["zona-segura"]))
-			_seguro_der = _seguro_izq
-	# nunca más de lo que sobra: en 3:2 el diseño ya llega al borde
-	_seguro_izq = minf(_seguro_izq, margen())
-	_seguro_der = minf(_seguro_der, margen())
+	if dbg != null and dbg.args.has("zona-segura"):
+		lado = float(str(dbg.args["zona-segura"])) * f
+	var ancho_batalla := floorf((ventana.x - 2.0 * maxf(lado, 0.0)) / f)
+	_ancho = DISENO.x if _modo_menu else maxf(ancho_batalla, DISENO.x)
+	# las franjas ya dejan fuera la Dynamic Island: nada más que apartar
+	_seguro_izq = 0.0
+	_seguro_der = 0.0
+	var tam := Vector2i(int(_ancho), int(DISENO.y))
+	if get_window().content_scale_size != tam:
+		get_window().content_scale_size = tam
 	if antes != Vector3(_ancho, _seguro_izq, _seguro_der):
 		cambio.emit()
 
@@ -159,14 +139,19 @@ func registrar_marco(marco: Control) -> void:
 	marco.position = Vector2(margen(), 0.0)
 	if not _marcos.has(marco):
 		_marcos.append(marco)
-		marco.tree_exiting.connect(func() -> void:
-			_marcos.erase(marco)
-			if _rellenos.has(marco):
-				if is_instance_valid(_rellenos[marco]):
-					_rellenos[marco].queue_free()
-				_rellenos.erase(marco))
+		marco.tree_exiting.connect(func() -> void: _marcos.erase(marco))
 
 func _process(_dt: float) -> void:
+	# un menú con fondo a pantalla completa (principal, opciones, mejoras, carga...) usa el
+	# 960x640 original; si no hay ninguno, la batalla ocupa toda la zona segura
+	var menu := false
+	for marco in _marcos:
+		if is_instance_valid(marco) and _tiene_fondo(marco):
+			menu = true
+			break
+	if menu != _modo_menu:
+		_modo_menu = menu
+		_recalcular()
 	var m := margen()
 	for marco in _marcos:
 		if not is_instance_valid(marco):
@@ -180,37 +165,13 @@ func _process(_dt: float) -> void:
 				if c.offset_left != -m or c.offset_right != m:
 					c.offset_left = -m
 					c.offset_right = m
-		_actualizar_relleno(marco, m)
 
-func _actualizar_relleno(marco: Control, m: float) -> void:
-	var fondo: TextureRect = null
-	if m > 0.5 and marco.is_visible_in_tree():
-		for n in marco.get_children():
-			var t := n as TextureRect
-			if t != null and t.visible and t.texture != null and not t.is_queued_for_deletion() \
-					and t.position.x <= 1.0 and t.size.x >= DISENO.x - 2.0 and t.size.y >= DISENO.y - 2.0:
-				fondo = t
-				break
-	var relleno: TextureRect = _rellenos.get(marco, null)
-	if fondo == null:
-		if relleno != null and is_instance_valid(relleno):
-			relleno.visible = false
-		return
-	if relleno == null or not is_instance_valid(relleno):
-		relleno = TextureRect.new()
-		relleno.name = "RellenoLateral"
-		relleno.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		relleno.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		relleno.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		relleno.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		var mat := ShaderMaterial.new()
-		mat.shader = _sombreador_difuso
-		relleno.material = mat
-		var padre := marco.get_parent()
-		padre.add_child(relleno)
-		padre.move_child(relleno, marco.get_index())  # justo detrás del marco
-		_rellenos[marco] = relleno
-	relleno.texture = fondo.texture
-	relleno.position = Vector2(0.0, 0.0)
-	relleno.size = Vector2(_ancho, DISENO.y)
-	relleno.visible = true
+func _tiene_fondo(marco: Control) -> bool:
+	if not marco.is_visible_in_tree():
+		return false
+	for n in marco.get_children():
+		var t := n as TextureRect
+		if t != null and t.visible and t.texture != null and not t.is_queued_for_deletion() \
+				and t.position.x <= 1.0 and t.size.x >= DISENO.x - 2.0 and t.size.y >= DISENO.y - 2.0:
+			return true
+	return false

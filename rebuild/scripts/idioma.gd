@@ -195,17 +195,22 @@ func rotulo(nodo: Control, texto: String, estilo: String, alto: float, color: Co
 	l.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var ox := dx * escala
 	var oy := -dy * escala
+	# si el texto es más ancho que el botón, la etiqueta crece hacia el lado de su anclaje
+	# (a la izquierda si va alineada a la derecha), como el Text del original
 	match alin:
 		"izq":
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			l.offset_left = ox
+			l.grow_horizontal = Control.GROW_DIRECTION_END
 		"der":
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			l.offset_right = ox
+			l.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 		_:
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			l.offset_left = ox
 			l.offset_right = ox
+			l.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	match vert:
 		"arriba":
 			l.vertical_alignment = VERTICAL_ALIGNMENT_TOP

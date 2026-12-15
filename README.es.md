@@ -158,14 +158,15 @@ partida guardada (`save.json`), que se puede copiar como respaldo.
 ### Pantalla completa en iPhone actuales
 
 El juego se diseñó para la pantalla 3:2 del iPhone 4 y el rebuild la dejaba así, con bandas negras a los
-lados. En este port (`rebuild/scripts/port_pantalla.gd`) llena la pantalla:
+lados. En este port (`rebuild/scripts/port_pantalla.gd`) la batalla usa todo el ancho útil:
 
-- **La batalla ve más campo** a los lados. La cámara no se sale del mapa.
+- **La batalla ve más campo** a los lados, hasta el borde de la **zona segura**. Lo que queda a la
+  altura de la Dynamic Island (y su simétrico) son franjas negras reales: ahí no se dibuja nada. La
+  cámara no se sale del mapa.
 - **El HUD va a los bordes**: la vida de Ash, la pausa y las tropas a la izquierda; los hechizos a la
-  derecha; la barra de la oleada, centrada. Respeta la **zona segura**, así que la Dynamic Island no tapa
-  nada.
-- **Los menús** quedan centrados con su fondo ampliado y difuminado a los lados. El vídeo de
-  introducción conserva su proporción.
+  derecha; la barra de la oleada, centrada.
+- **Los menús** se ven a 3:2, como en el original, con franjas negras reales a los lados.
+- El juego gira con el teléfono: se puede jugar con el iPhone girado hacia cualquiera de los dos lados.
 
 En una pantalla 3:2 todo queda exactamente como en el original.
 

@@ -83,7 +83,19 @@ func on_wave_started(n: int) -> void:
 		_smithy_watch = n < 7 and not main.endless_mode \
 			and not GameState.seen_smithy_tutorial
 
+## Port: los temporizadores del tutorial capturan carteles; si la batalla se abandona antes de
+## que salten (salir desde la pausa en los primeros segundos), los carteles ya no existen y Godot
+## registra «Lambda capture ... was freed». Cada cancel_all() invalida los temporizadores pendientes.
+var _generacion := 0
+
+func _despues(segundos: float, f: Callable) -> void:
+	var gen := _generacion
+	get_tree().create_timer(segundos).timeout.connect(func() -> void:
+		if gen == _generacion:
+			f.call())
+
 func cancel_all() -> void:
+	_generacion += 1
 	_wave = 0
 	_w1_stage = 0
 	_w1_p2_done = false
@@ -141,7 +153,7 @@ func _wave1_start() -> void:
 		var gp: Vector2 = main.gate.global_position + Vector2(0.0, -70.0)
 		arrow.position = _world_to_screen(gp) + Vector2(60.0, 0.0)
 		_bounce(arrow, Vector2(-1.0, 0.0))
-	get_tree().create_timer(3.5).timeout.connect(func() -> void:
+	_despues(3.5, func() -> void:
 		if _wave != 1 or main.wave_over:
 			return
 		_fade_out_free(banner)
@@ -206,7 +218,7 @@ func _wave1_tick() -> void:
 func _wave1_part2() -> void:
 	var banner := _mk_banner([_txt("ash_attacks_auto")], "top")
 	_track(banner)
-	get_tree().create_timer(3.0).timeout.connect(func() -> void:
+	_despues(3.0, func() -> void:
 		if _wave != 1 or main.wave_over:
 			return
 		_fade_out_free(banner)
@@ -263,7 +275,7 @@ func _wave1_ash_hit() -> void:
 		if ev is InputEventMouseButton and ev.pressed:
 			_dismiss_wave1_hurt(dim, banner, arrow))
 	# failsafe: the modal can never hold the game paused for long
-	get_tree().create_timer(6.0).timeout.connect(func() -> void:
+	_despues(6.0, func() -> void:
 		if is_instance_valid(arrow):
 			_dismiss_wave1_hurt(dim, banner, arrow))
 	var pulse := arrow.create_tween()
@@ -311,7 +323,7 @@ func _wave2_tick() -> void:
 			if main.iron > 4.5:
 				_w2_stage = 2
 				_clear_tracked()
-				get_tree().create_timer(FADE + 0.5).timeout.connect(func() -> void:
+				_despues(FADE + 0.5, func() -> void:
 					if _wave == 2 and not main.wave_over and _w2_stage == 2:
 						_wave2_part2())
 		2:
@@ -351,7 +363,7 @@ func _wave2_ash_hit() -> void:
 			arrow.position = lb.global_position + Vector2(48.0 + float(i) * 22.0, -arrow.size.y * 0.3 - 2.0)
 			_bounce(arrow, Vector2(0.0, -1.0), 0.5, 0.2)
 			_track(arrow)
-	get_tree().create_timer(5.0).timeout.connect(func() -> void:
+	_despues(5.0, func() -> void:
 		if _wave != 2 or main.wave_over:
 			return
 		_clear_tracked())
@@ -367,7 +379,7 @@ func _wave3_start() -> void:
 		var coin2: Variant = main.spawn_coin_at(gx, false, 5)
 		if i == 1:
 			set_meta("w3_gold_coin", coin2)
-	get_tree().create_timer(1.25).timeout.connect(func() -> void:
+	_despues(1.25, func() -> void:
 		if _wave != 3 or main.wave_over or _w3_iron_shown:
 			return
 		_w3_iron_shown = true
@@ -492,7 +504,7 @@ func show_hero_banner(text: String) -> void:
 	tw.tween_property(panel, "modulate:a", 1.0, FADE)
 	_hero_banner = panel
 	_track(panel)
-	get_tree().create_timer(FADE + 3.0).timeout.connect(func() -> void:
+	_despues(FADE + 3.0, func() -> void:
 		if not is_instance_valid(panel):
 			return
 		_fade_out_free(panel)

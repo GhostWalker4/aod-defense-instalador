@@ -484,8 +484,30 @@ func _rebuild_unit_bar() -> void:
 	smith_popout.visible = false
 	chip.add_child(smith_popout)
 	# maingamewindow.lua:267-269: smith_upgrade_bar_locale + "UPGRADE" azul, sin sombra
-	Idioma.placa(smith_popout, "upgrade", "Helvetica-Bold", 18.0, Color(0.2, 0.2, 1.0), 62.0,
-		"der", -13.0, 2.0, false)
+	if Idioma.placa(smith_popout, "upgrade", "Helvetica-Bold", 18.0, Color(0.0, 0.31, 1.0), 62.0,
+			"der", -13.0, 0.0, false) != null:
+		# port: la barra «en blanco» oficial es gris con una raya; se borra la palabra de la
+		# barra inglesa para que en otros idiomas se vea igual que en inglés
+		smith_popout.texture = _barra_sin_palabra(load(HUD_ART + "smith_upgrade_bar.webp"))
+
+## Copia la columna limpia del interior (justo antes de «UPGRADE») sobre la palabra.
+static func _barra_sin_palabra(tex: Texture2D) -> Texture2D:
+	if tex == null:
+		return tex
+	var img := tex.get_image()
+	if img == null:
+		return tex
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	var sx := img.get_width() / 257.0
+	var sy := img.get_height() / 82.0
+	var ref := int(85.0 * sx)
+	for y in range(int(25.0 * sy), int(62.0 * sy)):
+		var c := img.get_pixel(ref, y)
+		for x in range(ref + 1, int(230.0 * sx)):
+			img.set_pixel(x, y, c)
+	return ImageTexture.create_from_image(img)
 
 func _on_smith_chip() -> void:
 	main.upgrade_iron_cap()
